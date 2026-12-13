@@ -7,13 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UMIST · Staff House</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?atlas=fin-88e4b66b-v5">
+  <link rel="stylesheet" href="style.css?atlas=fin-88e4b66b-v7">
 </head>
 <body class="cad-backdrop select-none">
 
   <!-- 3D 渲染画布容器 -->
   <div id="canvas-container" class="fixed inset-0 w-full h-full z-0">
 
+  <div id="load-pin" hidden><span></span></div>
   <button type="button" id="pv-pin" hidden><span>Roof PV</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></button>
   <svg id="section-gizmo" aria-label="Section plane" style="display:none">
     <path class="section-edge" />
@@ -211,8 +212,8 @@
       <div id="scene"></div><span id="annotation" hidden></span>
       <div id="notice" role="status">Loading window components…</div>
       <div id="playbar" class="playback-card">
-        <div class="playback-heading"><button id="play" aria-label="Play assembly sequence" disabled>▶</button><strong>Assembly</strong><output id="step-count">5 / 5</output></div>
-        <div class="playback-track"><span>Original window</span><input id="timeline" type="range" min="0" max="4" step=".005" value="4" aria-label="Assembly progress" disabled><span>Fitted</span></div>
+        <div class="playback-heading"><button id="play" aria-label="Play assembly sequence" disabled>▶</button><strong>Assembly</strong><output id="step-count">1 / 5</output></div>
+        <div class="playback-track"><span>Original window</span><input id="timeline" type="range" min="0" max="4" step=".005" value="0" autocomplete="off" aria-label="Assembly progress" disabled><span>Fitted</span></div>
       </div>
     </section>
     <section id="reuse-panel" aria-label="Window components">
@@ -251,6 +252,20 @@
     </div>
     <div class="study-layout" aria-label="Curtain wall studies"><button data-study-layout="exploded" id="study-exploded" aria-pressed="true">Explode</button><button data-study-layout="retracted" aria-pressed="false">Reassemble</button><button data-study-layout="environment" id="study-assembled" aria-pressed="false">Climate section</button></div>
       <div class="study-layers" id="study-measures" hidden><label><input id="study-light" type="checkbox" checked> Sunlight</label><label><input id="study-air" type="checkbox" checked> Ventilation</label><label><input id="study-shades" type="checkbox" checked> Shading</label></div>
+    <section class="load-path">
+      <div class="load-tools">
+        <button type="button" id="load-toggle" aria-controls="load-info" aria-pressed="false">Load path</button>
+        <div id="load-controls" hidden>
+          <output id="load-step"></output>
+          <button type="button" id="load-play">Pause</button>
+          <button type="button" id="load-next">Next</button>
+        </div>
+      </div>
+      <div id="load-info" hidden>
+        <p>The frame hangs from the top steel beam. The beam transfers the load to the existing column.</p>
+        <p>Proposed support system. Existing load capacity requires verification.</p>
+      </div>
+    </section>
     <section class="pv-study">
       <div class="pv-heading"><strong>Photovoltaic skylight</strong><button type="button" data-study-view="pv" aria-pressed="false">View roof ↗</button></div>
       <div class="pv-path"><span>Sunlight</span><i>→</i><span>PV dots</span><i>→</i><span>Electricity</span><i>→</i><span>Actuators</span></div>
@@ -259,29 +274,6 @@
     </section>
     <div id="study-construction">
       <p>Outside to inside: fixings and cables, glazing and frames, then west-facing louvres and supports.</p>
-      <details class="load-path">
-        <summary>Load path</summary>
-        <svg viewBox="0 0 330 144" role="img" aria-label="Curtain wall weight passes through the frame and hangers to the top beam, columns and foundations">
-          <defs><marker id="load-tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ac503c"/></marker></defs>
-          <g fill="#c9c7bf" stroke="#888780" stroke-width="1">
-            <rect x="83" y="31" width="157" height="8"/><rect x="219" y="39" width="12" height="79"/>
-            <path d="M209 118h32v9h7v7h-46v-7h7Z"/>
-          </g>
-          <path d="M92 39v41" fill="none" stroke="#67716e" stroke-width="2"/>
-          <rect x="85" y="80" width="14" height="44" rx="1" fill="#dce9e8" stroke="#697979"/>
-          <g fill="none" stroke="#ac503c" stroke-width="2" marker-end="url(#load-tip)">
-            <path d="M104 88V43"/><path d="M107 35h102"/><path d="M225 45v65"/>
-          </g>
-          <g fill="#373934" font-size="12">
-            <text x="144" y="21" text-anchor="middle">Top steel beam</text>
-            <text x="78" y="63" text-anchor="end">Hanger</text>
-            <text x="78" y="104" text-anchor="end">Curtain wall</text>
-            <text x="238" y="76">Existing column</text>
-            <text x="252" y="134">Foundation</text>
-          </g>
-        </svg>
-        <p>Proposed support system. Existing load capacity requires verification.</p>
-      </details>
     </div>
     <p class="climate-actuators" id="study-actuators"></p>
     <div id="study-environment" hidden>
@@ -399,5 +391,5 @@
     <a href="https://demopage.space" class="project-site">demopage.space</a>
     <div><button id="language-toggle" type="button" aria-label="Switch to Chinese">EN</button><a href="mailto:louis_wangqi@163.com">louis_wangqi@163.com</a></div>
   </footer>
-  <script type="module" src="viewer.js?atlas=fin-88e4b66b-v6"></script>
+  <script type="module" src="viewer.js?atlas=fin-88e4b66b-v7"></script>
 </body></html>

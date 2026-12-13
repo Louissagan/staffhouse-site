@@ -471,11 +471,21 @@ export const scenes = [
     "pages": [
       {
         "key": "S01-01",
-        "subject": "Plot C · building identified for proposed demolition",
+        "subject": "Staff House in the Plot C proposal",
         "source": "https://arcusbe.manchester.gov.uk/pr/sfc/servlet.shepherd/version/download/068Sl00000QKUwmIAH",
         "sourceLabel": "Demolition drawing · P01",
-        "image": "tour-v3/plates/drone1.webp",
-        "offset": 0
+        "image": "tour-v3/analysis/s01-plot-c-demolition.svg",
+        "offset": 0,
+        "layout": "research",
+        "study": {
+          "heading": "Staff House in the Plot C proposal",
+          "note": "The hatching identifies the former Manchester Meeting Place. Our reasons for retaining it are set out alongside the planning evidence.",
+          "sheet": "Project team diagram after Plot C drawing 07001, revision P01 (25 April 2025)"
+        },
+        "analysis": {
+          "full": "tour-v3/analysis/s01-plot-c-demolition.svg",
+          "series": "plot-c"
+        }
       },
       {
         "key": "S01-02",
@@ -1139,15 +1149,25 @@ export const scenes = [
       },
       {
         "key": "O04-02",
-        "subject": "A more open Ground Floor",
-        "image": "tour-v3/plates/cam-BL06.webp",
-        "offset": 9.767
+        "subject": "Lowering the Ground Floor",
+        "image": "tour-v3/analysis/o04-ground-level-plaza.svg",
+        "offset": 9.767,
+        "layout": "research",
+        "study": {
+          "heading": "Lowering the Ground Floor",
+          "note": "The two sections use the same cut and existing level. The lower drawing shows the proposed floor and seated steps.",
+          "sheet": "Existing and proposed ground levels · schematic section"
+        },
+        "analysis": {
+          "full": "tour-v3/analysis/o04-ground-level-plaza.svg",
+          "series": "ground-section"
+        }
       },
       {
         "key": "O04-03",
-        "subject": "A sunken public space",
+        "subject": "Sunken plaza · proposal model",
         "image": "tour-v3/plates/cam-BL07.webp",
-        "offset": 16.907
+        "offset": 22.454
       }
     ]
   },
@@ -1551,7 +1571,9 @@ export const scenes = [
         "key": "O10-03",
         "subject": "Retained eastern circulation",
         "image": "tour-v3/plates/cam-east.webp",
-        "offset": 8.871
+        "offset": 8.871,
+        "source": "?view=free",
+        "sourceLabel": "Explore the building model"
       },
       {
         "key": "O10-04",
@@ -1559,7 +1581,7 @@ export const scenes = [
         "source": "https://documents.manchester.ac.uk/display.aspx?DocID=13903",
         "sourceLabel": "University campus map",
         "image": "tour-v3/plates/cam-BL03.webp",
-        "offset": 14.37
+        "offset": 12.693
       }
     ]
   },
@@ -2117,24 +2139,24 @@ export const scenes = [
       },
       {
         "key": "T06-03",
-        "subject": "Fit the wheeled base",
-        "image": "tour-v3/plates/v8-reuse2.webp",
+        "subject": "Clamp the retained frame",
+        "image": "tour-v3/plates/v8-reuse3.webp",
         "motion": {
           "assembly": [
-            1,
-            2
+            3,
+            3
           ]
         },
         "offset": 13.392
       },
       {
         "key": "T06-04",
-        "subject": "Clamp the retained frame",
-        "image": "tour-v3/plates/v8-reuse3.webp",
+        "subject": "Fit the wheeled base",
+        "image": "tour-v3/plates/v8-reuse2.webp",
         "motion": {
           "assembly": [
             2,
-            3
+            2
           ]
         },
         "offset": 17.71
@@ -2285,53 +2307,67 @@ export const scenes = [
     ],
     "pages": [
       {
-        "key": "R02-01",
-        "subject": "Student lobby",
-        "image": "tour-v3/plates/v8-lobby.webp",
-        "slot": "R02-01",
+        "key": "R02-06",
+        "subject": "Workshop",
+        "image": "tour-v3/plates/v8-workshop.webp",
+        "slot": "R02-06",
         "offset": 0
-      },
-      {
-        "key": "R02-02",
-        "subject": "Red stair",
-        "image": "tour-v3/plates/cam-11.webp",
-        "slot": "R02-02",
-        "offset": 2.43
-      },
-      {
-        "key": "R02-03",
-        "subject": "UMIST museum",
-        "image": "tour-v3/plates/v8-museum.webp",
-        "slot": "R02-03",
-        "offset": 4.86
       },
       {
         "key": "R02-04",
         "subject": "Student gallery",
         "image": "tour-v3/plates/cam-15.webp",
         "slot": "R02-04",
-        "offset": 7.324
-      },
-      {
-        "key": "R02-05",
-        "subject": "Meeting spaces",
-        "image": "tour-v3/plates/cam-seminar.webp",
-        "slot": "R02-05",
-        "offset": 9.72
-      },
-      {
-        "key": "R02-06",
-        "subject": "Workshop",
-        "image": "tour-v3/plates/v8-workshop.webp",
-        "slot": "R02-06",
-        "offset": 12.115
+        "offset": 2.45
       },
       {
         "key": "R02-07",
         "subject": "Staff office",
         "image": "tour-v3/plates/cam-office.webp",
         "slot": "R02-07",
-        "offset": 14.58
+        "offset": 4.87
+      },
+      {
+        "key": "R02-02",
+        "subject": "Red stair",
+        "image": "tour-v3/plates/cam-11.webp",
+        "slot": "R02-02",
+        "offset": 7.324
+      },
+      {
+        "key": "R03-02",
+        "subject": "Cross-storey stair",
+        "image": "tour-v3/plates/cam-03.webp",
+        "slot": "R03-02",
+        "offset": 9.25
+      },
+      {
+        "key": "R03-01",
+        "subject": "Environmental void",
+        "image": "tour-v3/plates/detail-floor.webp",
+        "slot": "R03-01",
+        "offset": 11.05
+      },
+      {
+        "key": "R02-01",
+        "subject": "Student lobby",
+        "image": "tour-v3/plates/v8-lobby.webp",
+        "slot": "R02-01",
+        "offset": 12.95
+      },
+      {
+        "key": "R02-03",
+        "subject": "UMIST museum",
+        "image": "tour-v3/plates/v8-museum.webp",
+        "slot": "R02-03",
+        "offset": 14.35
+      },
+      {
+        "key": "R02-05",
+        "subject": "Meeting spaces",
+        "image": "tour-v3/plates/cam-seminar.webp",
+        "slot": "R02-05",
+        "offset": 15.74
       }
     ]
   },
@@ -2369,60 +2405,32 @@ export const scenes = [
     ],
     "pages": [
       {
-        "key": "R03-01",
-        "subject": "Environmental void",
-        "image": "tour-v3/plates/detail-floor.webp",
-        "slot": "R03-01",
-        "offset": 0
-      },
-      {
-        "key": "R03-02",
-        "subject": "Cross-storey stair",
-        "image": "tour-v3/plates/cam-03.webp",
-        "slot": "R03-02",
-        "offset": 2.125
-      },
-      {
-        "key": "R03-03",
-        "subject": "Viewing balcony",
-        "image": "tour-v3/plates/cam-balcony.webp",
-        "slot": "R03-03",
-        "offset": 4.288
-      },
-      {
         "key": "R03-04",
         "subject": "Large multipurpose hall",
         "image": "tour-v3/plates/hall.webp",
         "slot": "R03-04",
-        "offset": 6.375
+        "offset": 0
       },
       {
         "key": "R03-05",
         "subject": "Small academic lecture theatre",
         "image": "tour-v3/plates/v8-theatre.webp",
         "slot": "R03-05",
-        "offset": 8.326
+        "offset": 3.2
       },
       {
         "key": "R03-06",
         "subject": "Roof garden",
         "image": "tour-v3/plates/cam-roof.webp",
         "slot": "R03-06",
-        "offset": 10.625
+        "offset": 5.9
       },
       {
-        "key": "R03-07",
-        "subject": "Façade detail",
-        "image": "tour-v3/plates/cam-06.webp",
-        "slot": "R03-07",
-        "offset": 12.614
-      },
-      {
-        "key": "R03-08",
-        "subject": "Window furniture",
-        "image": "tour-v3/plates/v8-reuse-layout.webp",
-        "slot": "R03-08",
-        "offset": 14.875
+        "key": "R03-03",
+        "subject": "Viewing balcony",
+        "image": "tour-v3/plates/cam-balcony.webp",
+        "slot": "R03-03",
+        "offset": 8.326
       }
     ]
   },
@@ -2474,6 +2482,20 @@ export const scenes = [
         "sourceLabel": "Historic England",
         "image": "tour-v3/plates/drone1.webp",
         "offset": 6.442
+      },
+      {
+        "key": "R03-07",
+        "subject": "Façade detail",
+        "image": "tour-v3/plates/cam-06.webp",
+        "slot": "R03-07",
+        "offset": 9.2
+      },
+      {
+        "key": "R03-08",
+        "subject": "Window furniture",
+        "image": "tour-v3/plates/v8-reuse-layout.webp",
+        "slot": "R03-08",
+        "offset": 10.371
       },
       {
         "key": "R04-03",

@@ -1,5 +1,5 @@
 import {chapterPicker} from "./chapter-picker.js?v=spoken1";
-import {scenes} from "./story.js?v=spoken1";
+import {scenes} from "./story.js?v=evidence2";
 import {createEditorialStage} from "./editorial.js?v=spoken1";
 
 const pageList = scenes.flatMap((scene, sceneIndex) => scene.pages.map((page, index) => ({

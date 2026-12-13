@@ -1,4 +1,4 @@
-import {createGuidedTour as createCsotrTour} from "./tour-v3/player.js?v=spoken1";
+import {createGuidedTour as createCsotrTour} from "./tour-v3/player.js?v=evidence2";
 /**
  * @license
  * Copyright 2010-2026 Three.js Authors

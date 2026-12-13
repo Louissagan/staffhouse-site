@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UMIST · Staff House</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?atlas=fin-88e4b66b-v7">
+  <link rel="stylesheet" href="style.css?atlas=fin-88e4b66b-v8">
 </head>
 <body class="cad-backdrop select-none">
 
@@ -69,10 +69,11 @@
         <header><span class="space-kicker">STAFF HOUSE / PROGRAMME</span><h1>Spaces and areas</h1></header>
         <div class="circulation-tools" aria-label="Circulation">
           <button type="button" data-circulation="cores" aria-pressed="false"><i class="core-symbol"></i>Cores</button>
-          <button type="button" data-circulation="main" aria-pressed="false"><i class="main-symbol"></i>Main entrance</button>
-          <button type="button" data-circulation="secondary" aria-pressed="false"><i class="secondary-symbol"></i>South entrance</button>
-          <button type="button" data-circulation="end" aria-pressed="false"><i class="end-symbol"></i>East entrance</button>
+          <button type="button" data-circulation="main" aria-pressed="false"><i class="main-symbol"></i>Students</button>
+          <button type="button" data-circulation="secondary" aria-pressed="false"><i class="secondary-symbol"></i>Visitor entrance</button>
+          <button type="button" data-circulation="end" aria-pressed="false"><i class="end-symbol"></i>Staff entrance</button>
           <button type="button" id="explode-storeys" aria-pressed="false" disabled>Separate floors</button>
+          <button type="button" id="reveal-halls" aria-pressed="true" hidden>See inside both halls</button>
         </div>
         <div class="plan-tools">
           <div><strong>Floor views</strong><div class="floor-views" role="group" aria-label="Floor projection">
@@ -91,7 +92,7 @@
         <section id="route-detail" class="route-detail" hidden aria-live="polite">
           <div class="route-heading"><strong id="route-title"></strong></div>
           <div id="route-choices" class="route-choices"></div><div id="route-notes"></div>
-          <div id="end-destinations" hidden>From the east entrance <button data-destination="3-small">Small auditorium</button><button data-destination="G-office">Ground-floor offices</button><button data-destination="1-office">Upper-floor offices</button></div>
+          <div id="end-destinations" hidden>From the staff entrance <button data-destination="3-small">Small auditorium</button><button data-destination="G-office">Ground-floor offices</button><button data-destination="1-office">Upper-floor offices</button></div>
         </section>
         <div class="schedule-head"><span>Space</span><span>Area · ft²</span></div>
         <div id="room-list"></div>
@@ -391,5 +392,5 @@
     <a href="https://demopage.space" class="project-site">demopage.space</a>
     <div><button id="language-toggle" type="button" aria-label="Switch to Chinese">EN</button><a href="mailto:louis_wangqi@163.com">louis_wangqi@163.com</a></div>
   </footer>
-  <script type="module" src="viewer.js?atlas=fin-88e4b66b-v7"></script>
+  <script type="module" src="viewer.js?atlas=fin-88e4b66b-v8"></script>
 </body></html>

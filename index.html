@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMIST · Staff House</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?atlas=fin-88e4b66b-v2">
+</head>
+<body class="cad-backdrop select-none">
+
+  <!-- 3D 渲染画布容器 -->
+  <div id="canvas-container" class="fixed inset-0 w-full h-full z-0">
+
+  <svg id="section-gizmo" aria-label="Section plane" style="display:none">
+    <path class="section-edge" />
+    <path class="section-edge-hit" />
+    <g class="section-grip" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100">
+      <g class="section-arrow"><path class="section-arrow-hit" d="M-30 0H30"/><path class="section-arrow-line" d="M-29 0H29 M-22 -4L-29 0l7 4 M22 -4l7 4-7 4"/></g>
+      <circle r="12"/><text text-anchor="middle" dy=".35em"></text>
+      <text class="section-readout" y="22"></text>
+    </g>
+  </svg>
+  </div>
+
+  <!-- 顶部状态Toast提示 -->
+  <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toast-text" class="px-4 py-2 rounded-full bg-[#161615] text-[#FAF9F6] text-xs font-medium shadow-lg tracking-wide">
+      Model ready
+    </div>
+  </div>
+
+  <!-- 顶部悬浮导航与模型状态栏 -->
+  <header class="fixed top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <!-- 左上角标题与模型信息胶囊 -->
+    <div class="pointer-events-auto flex items-center gap-2.5 bg-[#FAF9F6]/[0.92] backdrop-blur-md border border-black/[0.12] px-3.5 py-2 rounded-xl shadow-xs">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#C84B31]"></span>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold tracking-tight text-[#161615]">UMIST · Staff House</span>
+          <a id="open-tour" href="?view=tour">▶ Tour</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主视图切换 -->
+    <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 bg-[#FAF9F6]/[0.92] backdrop-blur-md border border-black/[0.12] p-1.5 rounded-xl shadow-xs">
+      <button type="button" id="building-view" class="top-view" aria-pressed="true">Building</button>
+      <button type="button" id="btn-isolate-detail" class="top-view cam-btn" data-cam="detail" aria-pressed="false" disabled>Curtain wall detail</button>
+      <button type="button" id="reuse-view" class="top-view" aria-pressed="false" aria-controls="reuse-study">Window reuse</button>
+      <button type="button" id="open-renderings" class="top-view" aria-haspopup="dialog" aria-controls="renderings">Renderings</button>
+    </div>
+  </header>
+
+  <!-- 右侧可滚动专业建筑分析与渲染调试面板 -->
+  <section id="area-summary" aria-label="Area schedule" hidden>
+    <details id="area-table"><summary><span>Area schedule</span><strong id="area-total"></strong></summary>
+      <div class="area-scroll"><p class="functional-total">Indoor programme <strong id="functional-total"></strong></p><label class="area-category">Use<select id="area-category"><option value="">All spaces</option></select></label><div id="area-groups"></div></div>
+    </details>
+  </section>
+  <button id="panel-toggle" aria-controls="analysis-panel" aria-expanded="false">Spaces and areas</button>
+  <aside id="analysis-panel" class="fixed top-16 right-3 bottom-4 z-20 w-80 max-w-[calc(100vw-24px)] bg-[#FAF9F6]/[0.94] backdrop-blur-md border border-black/[0.12] rounded-2xl shadow-md flex flex-col overflow-hidden">
+    <div class="studio-scroll flex-1 overflow-y-auto p-3.5 space-y-4">
+      <section class="space-panel">
+        <header><span class="space-kicker">STAFF HOUSE / PROGRAMME</span><h1>Spaces and areas</h1></header>
+        <div class="circulation-tools" aria-label="Circulation">
+          <button type="button" data-circulation="cores" aria-pressed="false"><i class="core-symbol"></i>Cores</button>
+          <button type="button" data-circulation="main" aria-pressed="false"><i class="main-symbol"></i>Main entrance</button>
+          <button type="button" data-circulation="secondary" aria-pressed="false"><i class="secondary-symbol"></i>South entrance</button>
+          <button type="button" data-circulation="end" aria-pressed="false"><i class="end-symbol"></i>East entrance</button>
+          <button type="button" id="explode-storeys" aria-pressed="false" disabled>Separate floors</button>
+        </div>
+        <div class="plan-tools">
+          <div><strong>Floor views</strong><div class="floor-views" role="group" aria-label="Floor projection">
+            <button type="button" data-floor-view="axon" aria-pressed="true">Axonometric</button><button type="button" data-floor-view="plan" aria-pressed="false">Plan</button>
+          </div></div>
+          <div id="storey-plans" aria-label="View floor"></div>
+        </div>
+        <section id="hall-modes" class="plan-tools" hidden aria-label="Auditorium layout">
+          <div><strong>Main auditorium · Third floor, north</strong><button type="button" id="view-hall">Interior view ↗</button></div>
+          <div class="hall-options"><button type="button" data-hall-mode="report" aria-pressed="true">Auditorium</button><button type="button" data-hall-mode="event" aria-pressed="false">Banquet / dance hall</button></div>
+          <p id="hall-status" role="status">Tiered seating extended</p>
+        </section>
+        <div class="floor-schedule-label"><span>Areas by floor</span><label><input id="toggle-circulation" type="checkbox" checked> Show access routes</label></div>
+        <div id="floor-filter" aria-label="Select floor"></div>
+        <section id="route-detail" class="route-detail" hidden aria-live="polite">
+          <div class="route-heading"><strong id="route-title"></strong></div>
+          <div id="route-choices" class="route-choices"></div><div id="route-notes"></div>
+          <div id="end-destinations" hidden>From the east entrance <button data-destination="3-small">Small auditorium</button><button data-destination="G-office">Ground-floor offices</button><button data-destination="1-office">Upper-floor offices</button></div>
+        </section>
+        <div class="schedule-head"><span>Space</span><span>Area · ft²</span></div>
+        <div id="room-list"></div>
+        <details id="floor-extra"><summary>Circulation and outdoor spaces</summary><div id="extra-list"></div></details>
+        <div class="space-actions"><button id="btn-reset-floor">Clear selection</button><label><input type="checkbox" checked id="show-site"> Site context</label></div>
+      </section>
+      <details class="model-tools"><summary>Views, sections and lighting</summary><div class="space-y-4 pt-2">
+      <!-- 3. 建筑实时剖切透视 (Section Cut) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#161615]">Section plane controls</span>
+          <span id="section-val-badge" class="font-mono-tech text-[10px] text-[#C84B31] font-semibold">OFF</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1 bg-black/[0.04] p-1 rounded-lg">
+          <button type="button" data-axis="none" class="sec-axis-btn active py-1 rounded text-[10.5px] font-semibold bg-[#161615] text-white cursor-pointer">Off</button>
+          <button type="button" data-axis="z" class="sec-axis-btn py-1 rounded text-[10.5px] font-medium text-[#5C5B57] hover:text-[#161615] cursor-pointer">East–west</button>
+          <button type="button" data-axis="x" class="sec-axis-btn py-1 rounded text-[10.5px] font-medium text-[#5C5B57] hover:text-[#161615] cursor-pointer">North–south</button>
+          <button type="button" data-axis="y" class="sec-axis-btn py-1 rounded text-[10.5px] font-medium text-[#5C5B57] hover:text-[#161615] cursor-pointer">Horizontal</button>
+        </div>
+
+        <div id="section-controls-box" class="hidden space-y-2 pt-1">
+          <div class="flex items-center gap-2">
+            <input id="slider-section" aria-label="Section position" step="0.1" type="range" min="0" max="100" value="55" class="flex-1" />
+            <button type="button" id="btn-flip-section" class="px-2 py-1 rounded bg-white border border-black/15 text-[10px] font-mono-tech font-semibold hover:bg-[#161615] hover:text-white transition-colors cursor-pointer" title="Reverse cut direction">
+              ⇄ Reverse
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-black/10" />
+
+      <div class="space-y-2">
+        <!-- 流线管道与箭头比例调节 -->
+        <div class="pt-1">
+          <div class="flex justify-between text-[10.5px] text-[#5C5B57] mb-1">
+            <span>Route arrow size</span>
+            <span id="val-flow-scale" class="font-mono-tech font-semibold text-[#161615]">0.45x</span>
+          </div>
+          <input id="slider-flow-scale" type="range" min="0.2" max="1.2" step="0.05" value="0.45" class="w-full" />
+        </div>
+      </div>
+
+      <hr class="border-black/10" />
+
+      <!-- 5. 汇报相机视角预设 -->
+      <div class="space-y-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#161615] block">Camera views</span>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" data-cam="axon" class="cam-btn py-1.5 px-2 rounded-lg bg-white hover:bg-[#161615] text-[#161615] hover:text-white border border-black/[0.12] text-[10.5px] font-medium transition-colors cursor-pointer">
+            Building axonometric
+          </button>
+          <button type="button" data-cam="section" class="cam-btn py-1.5 px-2 rounded-lg bg-white hover:bg-[#161615] text-[#161615] hover:text-white border border-black/[0.12] text-[10.5px] font-medium transition-colors cursor-pointer">
+            Section perspective
+          </button>
+          <button type="button" data-cam="courtyard" class="cam-btn py-1.5 px-2 rounded-lg bg-white hover:bg-[#161615] text-[#161615] hover:text-white border border-black/[0.12] text-[10.5px] font-medium transition-colors cursor-pointer">
+            Courtyard view
+          </button>
+        </div>
+        <!-- 局部节点隔离模式退出提示条 -->
+        <div id="detail-isolation-banner" class="hidden items-center justify-between bg-[#C84B31]/10 border border-[#C84B31]/35 px-2.5 py-1.5 rounded-lg text-[10.5px]">
+          <span class="font-semibold text-[#C84B31]">Curtain wall unit</span>
+          <button type="button" id="btn-exit-isolation" class="font-mono-tech text-[10px] underline font-bold text-[#161615] hover:text-[#C84B31] cursor-pointer">
+            Back to building
+          </button>
+        </div>
+      </div>
+
+      <hr class="border-black/10" />
+
+      <!-- 6. 建筑光影与材质微调 -->
+      <div class="space-y-2.5 pb-2">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#161615] block">Light and materials</span>
+
+        <div>
+          <div class="flex justify-between text-[10.5px] text-[#5C5B57] mb-1">
+            <span>Sun azimuth</span>
+            <span id="val-sun" class="font-mono-tech font-semibold text-[#161615]">42°</span>
+          </div>
+          <input id="slider-sun" type="range" min="0" max="360" value="42" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[10.5px] text-[#5C5B57] mb-1">
+            <span>Sky reflections</span>
+            <span id="val-env" class="font-mono-tech font-semibold text-[#161615]">0.65</span>
+          </div>
+          <input id="slider-env" type="range" min="0.2" max="2.2" step="0.05" value="0.65" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[10.5px] text-[#5C5B57] mb-1">
+            <span>Glass opacity</span>
+            <span id="val-glass" class="font-mono-tech font-semibold text-[#161615]">0.16</span>
+          </div>
+          <input id="slider-glass" type="range" min="0.08" max="0.85" step="0.02" value="0.16" class="w-full" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[10.5px] text-[#5C5B57] mb-1">
+            <span>Space highlight opacity</span>
+            <span id="val-block-op" class="font-mono-tech font-semibold text-[#161615]">0.28</span>
+          </div>
+          <input id="slider-block-op" type="range" min="0.05" max="0.75" step="0.02" value="0.28" class="w-full" />
+        </div>
+      </div>
+
+      </div></details>
+    </div>
+  </aside>
+
+  <div id="core-key" hidden><span><i></i>Lifts · 3</span><span><i></i>Stairs · 2</span></div>
+  <output hidden id="space-caption"></output>
+  <!-- 底部悬浮：动态表皮展开进度控制器 -->
+  <section id="reuse-study" hidden aria-label="Window reuse">
+    <section id="stage" aria-label="Window reuse model">
+      <div id="scene"></div><span id="annotation" hidden></span>
+      <div id="notice" role="status">Loading window components…</div>
+      <div id="playbar" class="playback-card">
+        <div class="playback-heading"><button id="play" aria-label="Play assembly sequence" disabled>▶</button><strong>Assembly</strong><output id="step-count">5 / 5</output></div>
+        <div class="playback-track"><span>Original window</span><input id="timeline" type="range" min="0" max="4" step=".005" value="4" aria-label="Assembly progress" disabled><span>Fitted</span></div>
+      </div>
+    </section>
+    <section id="reuse-panel" aria-label="Window components">
+      <header><div><small>STAFF HOUSE / WINDOW REUSE</small><h2>Window reuse</h2></div><button id="reuse-exit">Return to building</button></header>
+      <nav aria-label="Window reuse views"><button data-mode="story" aria-pressed="true">Assembly</button><button data-mode="layout" aria-pressed="false">Layout</button><button data-mode="catalog" aria-pressed="false">Library</button></nav>
+      <div id="view-tools"><button id="home">Axonometric</button><button id="plan" hidden>Top view</button><button id="detail" hidden>Clamp detail</button></div>
+      <div id="story-panel">
+        <div class="steps" id="steps"></div><div class="caption" aria-live="polite"><strong id="caption-title"></strong><p id="caption"></p></div>
+        <div id="story-options" hidden><label for="story-kit">Attachment</label><select id="story-kit"></select></div>
+        <button id="start-build">Open layout</button>
+      </div>
+      <div id="layout-panel" hidden>
+        <div class="arrangement-heading"><strong>Starting layout</strong><button id="reset-arrangement" type="button" hidden>Reset layout</button></div>
+        <div id="arrangements" role="group" aria-label="Starting layout"></div>
+        <p class="intro" id="layout-description"></p>
+        <div class="arrangement-heading"><strong>Add component</strong><button id="open-catalog" type="button">Browse library</button></div>
+        <div id="palette" class="palette"></div>
+        <div class="selection"><strong id="selected-title">No component selected</strong><div class="actions"><button id="left">↶ Rotate 15°</button><button id="right">Rotate 15° ↷</button><button id="remove">Remove</button></div>
+          <label for="replace">Replace component</label><select id="replace"></select></div>
+        <div id="placed-list" aria-label="Placed components"></div>
+      </div>
+      <div id="catalog-panel" hidden>
+        <div class="catalog-heading"><div><strong id="catalog-name"></strong><p id="catalog-size"></p></div><button id="catalog-add"></button></div>
+        <label for="catalog-category">Category</label><select id="catalog-category"></select>
+        <div id="catalog-results"></div>
+      </div>
+    </section>
+  </section>
+  <section id="facade-study" hidden aria-label="Curtain wall analysis">
+    <header><div><small>STAFF HOUSE / FACADE</small><h2>Northwest curtain wall</h2></div><button id="study-exit" type="button">Return to building</button></header>
+    <div class="study-views" aria-label="Detail views">
+      <button data-study-view="corner" aria-pressed="true">Corner view</button><button data-study-view="section" aria-pressed="false">Section</button><button data-study-view="blades" aria-pressed="false">Louvres and rods</button><button data-study-view="floor" aria-pressed="false">Floor exposure</button>
+    </div>
+    <div class="study-layout" aria-label="Curtain wall studies"><button data-study-layout="exploded" id="study-exploded" aria-pressed="true">Explode</button><button data-study-layout="retracted" aria-pressed="false">Reassemble</button><button data-study-layout="environment" id="study-assembled" aria-pressed="false">Climate section</button></div>
+    <div id="study-construction">
+      <p>Outside to inside: fixings and cables, glazing and frames, then west-facing louvres and supports.</p>
+      <details class="load-path">
+        <summary>Load path</summary>
+        <svg viewBox="0 0 330 144" role="img" aria-label="Curtain wall weight passes through the frame and hangers to the top beam, columns and foundations">
+          <defs><marker id="load-tip" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ac503c"/></marker></defs>
+          <g fill="#c9c7bf" stroke="#888780" stroke-width="1">
+            <rect x="83" y="31" width="157" height="8"/><rect x="219" y="39" width="12" height="79"/>
+            <path d="M209 118h32v9h7v7h-46v-7h7Z"/>
+          </g>
+          <path d="M92 39v41" fill="none" stroke="#67716e" stroke-width="2"/>
+          <rect x="85" y="80" width="14" height="44" rx="1" fill="#dce9e8" stroke="#697979"/>
+          <g fill="none" stroke="#ac503c" stroke-width="2" marker-end="url(#load-tip)">
+            <path d="M104 88V43"/><path d="M107 35h102"/><path d="M225 45v65"/>
+          </g>
+          <g fill="#373934" font-size="12">
+            <text x="144" y="21" text-anchor="middle">Top steel beam</text>
+            <text x="78" y="63" text-anchor="end">Hanger</text>
+            <text x="78" y="104" text-anchor="end">Curtain wall</text>
+            <text x="238" y="76">Existing column</text>
+            <text x="252" y="134">Foundation</text>
+          </g>
+        </svg>
+        <p>Proposed support system. Existing load capacity requires verification.</p>
+      </details>
+    </div>
+    <p class="climate-actuators" id="study-actuators"></p>
+    <div id="study-environment" hidden>
+      <div class="study-layers"><label><input id="study-light" type="checkbox" checked> Sunlight</label><label><input id="study-air" type="checkbox" checked> Ventilation</label><label><input id="study-shades" type="checkbox" checked> Shading</label></div>
+      <section class="climate-section">
+        <h3>West walkway · Direct solar irradiance</h3>
+        <p id="study-weather"></p>
+        <div class="heat-key"><span>W/m²</span><i></i><span>0 – 800</span></div>
+        <p id="study-floor-comparison"></p>
+      </section>
+      <section class="climate-section">
+        <h3>West-facing bay · Estimated cooling electricity</h3>
+        <div class="climate-legend"><span>Baseline</span><span>Selected measures</span><output id="chart-scale"></output></div>
+        <svg id="annual-cooling" viewBox="0 0 364 70" preserveAspectRatio="none" role="img" aria-label="Daily cooling electricity and selected date">
+          <path id="climate-baseline"></path><path id="climate-selected"></path><line id="climate-date" y1="0" y2="70"></line>
+        </svg>
+        <div class="chart-months"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></div>
+        <h3 id="study-demand"></h3>
+        <div class="demand-cases" aria-label="Cooling scenarios">
+          <button data-case="0"><span>Baseline</span><i><b></b></i><output></output></button>
+          <button data-case="1"><span>Shading only</span><i><b></b></i><output></output></button>
+          <button data-case="2"><span>Open windows only</span><i><b></b></i><output></output></button>
+          <button data-case="3"><span>Shading and open windows</span><i><b></b></i><output></output></button>
+        </div>
+        <p id="study-savings"></p>
+      </section>
+      <details><summary>Pedestrian shading and sources</summary>
+      <h3>Walkway exposure · Waist to head</h3>
+      <div class="study-energy"><span>Without shading</span><i><b></b></i><output>100%</output></div>
+      <div class="study-energy"><span>With shading</span><i><b id="study-energy-bar"></b></i><output id="study-energy-value"></output></div>
+      <p id="study-solar"></p>
+      <p><a href="https://climate.onebuilding.org/WMO_Region_6_Europe/GBR_United_Kingdom/ENG_England/GBR_ENG_Manchester.AP.033340_TMYx.2009-2023.zip" target="_blank" rel="noopener">Manchester Airport weather data</a> · <a href="https://github.com/NatLabRockies/EnergyPlus/blob/v24.2.0/testfiles/RefBldgSmallOfficeNew2004_Chicago.idf" target="_blank" rel="noopener">Cooling reference model</a></p>
+      </details>
+    </div>
+  </section>
+
+  <section id="model-tools" hidden aria-label="Model detail">
+    <div><label>View <select id="view-choice"><option value="">Overview</option></select></label>
+    <label>Detail <select id="detail-quality"><option value="auto">Auto</option><option value="light">Light</option><option value="fine">Fine</option></select></label></div>
+    <div><span id="detail-status"></span><a href="?view=mechanics">Façade study</a><a href="?view=hall">Seating study</a></div>
+  </section>
+  <div id="facade-controls" class="playback-card fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-[92%] sm:w-[440px] bg-[#FAF9F6]/[0.94] backdrop-blur-md border border-black/[0.14] px-4 py-2.5 rounded-2xl shadow-md">
+    <div class="flex items-center justify-between gap-2 mb-1.5">
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-play-pause" class="w-7 h-7 rounded-full bg-[#161615] hover:bg-[#C84B31] text-white flex items-center justify-center transition-colors cursor-pointer" title="Play or pause facade opening">
+          <span id="play-icon" class="text-[11px] font-bold">❚❚</span>
+        </button>
+        <div>
+          <div class="text-[11px] font-bold text-[#161615] flex items-center gap-1.5">
+            <span id="opening-label">Facade opening</span>
+            <span id="anim-percent-badge" class="font-mono-tech text-[10px] px-1.5 py-0.2 rounded bg-[#C84B31]/[0.12] text-[#C84B31] font-bold">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 font-mono-tech text-[9.5px]">
+        <button type="button" data-prog="0" class="prog-preset-btn px-1.5 py-0.5 rounded bg-black/5 hover:bg-black/15 text-[#161615] cursor-pointer">Winter · closed</button>
+        <button type="button" data-prog="0.5" class="prog-preset-btn px-1.5 py-0.5 rounded bg-black/5 hover:bg-black/15 text-[#161615] cursor-pointer">50%</button>
+        <button type="button" data-prog="1" class="prog-preset-btn px-1.5 py-0.5 rounded bg-black/5 hover:bg-black/15 text-[#161615] cursor-pointer">Summer · open</button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <span id="season-min" class="font-mono-tech text-[9px] text-[#8E8C84]">CLOSED</span>
+      <input id="slider-progress" type="range" min="0" max="1" step="0.005" value="0" class="flex-1" />
+      <span id="season-max" class="font-mono-tech text-[9px] text-[#0D9488] font-semibold">OPEN + AIR</span>
+    </div>
+  </div>
+
+  <section id="tour" lang="en" hidden aria-label="Staff House guided tour">
+    <img id="tour-plate" hidden alt="">
+    <div class="tour-top">
+      <div class="tour-brand">UMIST <span>Staff House</span></div>
+      <button id="tour-gallery">Renderings</button>
+      <button id="tour-free">Explore freely ↗</button>
+    </div>
+    <div class="tour-bottom">
+      <div class="tour-meta"><span id="tour-number"></span><span id="tour-label"></span></div>
+      <h1 id="tour-title"></h1>
+      <p id="tour-caption"></p>
+      <button id="tour-game" hidden>Play window reuse ↗</button>
+      <div class="tour-track">
+        <input type="range" min="0" step=".1" id="tour-position" aria-label="Tour position">
+        <div id="tour-ticks"></div>
+      </div>
+      <div class="tour-controls">
+        <button id="tour-play">Pause</button>
+        <button id="tour-sound" aria-pressed="false">Sound off</button>
+        <span id="tour-clock"></span>
+        <label class="tour-menu">Chapters ⌄<select id="tour-chapter" aria-label="Jump to chapter"></select></label>
+        <button id="tour-replay" aria-label="Replay from start">↺ <span>Restart</span></button>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="renderings" aria-labelledby="renderings-heading">
+    <div class="renderings-bar">
+      <h2 id="renderings-heading">Renderings</h2>
+      <button type="button" id="renderings-all" hidden>All images</button>
+      <button type="button" id="renderings-close" aria-label="Close gallery" autofocus>×</button>
+    </div>
+    <div id="renderings-grid"></div>
+    <figure id="renderings-detail" hidden>
+      <img id="renderings-image" alt="">
+      <figcaption>
+        <strong id="renderings-caption"></strong>
+        <button type="button" id="renderings-prev" aria-label="Previous image">←</button>
+        <span id="renderings-count" aria-live="polite"></span>
+        <button type="button" id="renderings-next" aria-label="Next image">→</button>
+      </figcaption>
+    </figure>
+  </dialog>
+  <footer id="project-footer">
+    <span>Copyright © <a href="https://architect-wang.space" target="_blank" rel="noopener">Louis Wang</a> 2026</span>
+    <a href="https://demopage.space" class="project-site">demopage.space</a>
+    <div><button id="language-toggle" type="button" aria-label="Switch to Chinese">EN</button><a href="mailto:louis_wangqi@163.com">louis_wangqi@163.com</a></div>
+  </footer>
+  <script type="module" src="viewer.js?atlas=fin-88e4b66b-v2"></script>
+</body></html>

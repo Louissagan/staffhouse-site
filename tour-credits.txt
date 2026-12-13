@@ -1,0 +1,8 @@
+Staff House · Architectural tour V01
+English narration synthesised locally with Piper, en_GB-alba-medium.
+Voice model and dataset credit
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium
+University of Edinburgh, https://datashare.ed.ac.uk/handle/10283/3270
+Dataset licensed under Creative Commons Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+Audio generated from the Staff House script and normalised for playback.

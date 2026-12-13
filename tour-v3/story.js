@@ -7,26 +7,17 @@ export const scenes = [
     "title": "Staff House",
     "cues": [
       {
-        "start": 0.45,
-        "end": 1.924,
-        "text": "Staff House."
-      },
-      {
-        "start": 2.124,
-        "end": 6.023,
-        "text": "Our proposal gives an existing campus building a new role:"
-      },
-      {
-        "start": 6.023,
-        "end": 9.532,
-        "text": "a headquarters for the preservation of the UMIST campus."
+        "start": 0.6,
+        "end": 7.127437641723356,
+        "text": "We’ll introduce Staff House in four steps: Collection, Selection, Organisation and Transformation."
       }
     ],
     "pages": [
       {
         "key": "C00-01",
         "subject": "Preserving the Capacity for Change",
-        "image": "renderings/C.jpg"
+        "image": "renderings/C.jpg",
+        "layout": "chapter"
       }
     ]
   },
@@ -76,15 +67,35 @@ export const scenes = [
     "pages": [
       {
         "key": "C01-01",
-        "subject": "The Future of the Already Built",
-        "image": "tour-v3/plates/brief1.webp",
-        "layout": "document"
+        "subject": "A headquarters for preservation",
+        "image": "tour-v3/research/c01-01.webp",
+        "layout": "research",
+        "study": {
+          "number": 13,
+          "heading": "A headquarters for preservation",
+          "note": "The Manchester School of Architecture brief asks how a former staff building could serve the whole campus.",
+          "sheet": "Staff House site plan",
+          "original": "tour-v3/research/study-13.webp",
+          "credit": "Manchester School of Architecture · Project brief"
+        },
+        "source": "tour-v3/research/study-13.webp",
+        "sourceLabel": "Roger’s Group · p. 13 ↗"
       },
       {
         "key": "C01-02",
-        "subject": "Accommodation schedule",
-        "image": "tour-v3/plates/brief2.webp",
-        "layout": "document"
+        "subject": "A building for meeting",
+        "image": "tour-v3/research/c01-02.webp",
+        "layout": "research",
+        "study": {
+          "number": 14,
+          "heading": "A building for meeting",
+          "note": "Lectures and seminars. Exhibitions and offices. A café and shop open to the campus.",
+          "sheet": "Staff House in section",
+          "original": "tour-v3/research/study-14.webp",
+          "credit": "Manchester School of Architecture · Project brief"
+        },
+        "source": "tour-v3/research/study-14.webp",
+        "sourceLabel": "Roger’s Group · p. 14 ↗"
       }
     ]
   },
@@ -129,16 +140,33 @@ export const scenes = [
     "pages": [
       {
         "key": "C02-01",
-        "subject": "Central Manchester",
-        "image": "tour-v3/plates/map.webp",
-        "layout": "document"
+        "subject": "A campus within the city",
+        "image": "tour-v3/research/c02-01.webp",
+        "layout": "research",
+        "study": {
+          "number": 2,
+          "heading": "A campus within the city",
+          "note": "Follow the railway to Piccadilly, then find the red outline of the former UMIST campus.",
+          "sheet": "Urban context",
+          "original": "tour-v3/research/study-02.webp"
+        },
+        "source": "tour-v3/research/study-02.webp",
+        "sourceLabel": "Roger’s Group · p. 2 ↗"
       },
       {
         "key": "C02-02",
-        "subject": "Former UMIST campus · model overview",
-        "source": "https://documents.manchester.ac.uk/display.aspx?DocID=13903",
-        "sourceLabel": "University campus map",
-        "image": "tour-v3/plates/cam-BL03.webp"
+        "subject": "Between two campuses",
+        "source": "tour-v3/research/study-03.webp",
+        "sourceLabel": "Roger’s Group · p. 3 ↗",
+        "image": "tour-v3/research/c02-02.webp",
+        "layout": "research",
+        "study": {
+          "number": 3,
+          "heading": "Between two campuses",
+          "note": "The group’s map pairs the building footprints with the views from the streets between them.",
+          "sheet": "Surrounding buildings and visual context",
+          "original": "tour-v3/research/study-03.webp"
+        }
       }
     ]
   },
@@ -173,10 +201,19 @@ export const scenes = [
     "pages": [
       {
         "key": "C03-01",
-        "subject": "Staff House today · history in the university archive",
-        "source": "https://www.digitalexhibitions.manchester.ac.uk/s/umist/page/staff-house",
-        "sourceLabel": "University archive",
-        "image": "tour-v3/plates/drone1.webp"
+        "subject": "The staff dining rooms",
+        "source": "tour-v3/research/study-57.webp",
+        "sourceLabel": "Roger’s Group · p. 57 ↗",
+        "image": "tour-v3/research/c03-01.webp",
+        "layout": "research",
+        "study": {
+          "number": 57,
+          "heading": "The staff dining rooms",
+          "note": "The 1959 ground-floor drawing records a building organised around a social programme.",
+          "sheet": "1959 archive study",
+          "original": "tour-v3/research/study-57.webp",
+          "credit": "Manchester archive drawing · 000132D0"
+        }
       },
       {
         "key": "C03-02",
@@ -223,24 +260,48 @@ export const scenes = [
     "pages": [
       {
         "key": "C04-01",
-        "subject": "Existing ground-floor colonnade · original building",
-        "source": "https://historicengland.org.uk/listing/the-list/list-entry/1492062",
-        "sourceLabel": "Historic England",
-        "image": "tour-v3/plates/drone2.webp"
+        "subject": "Round below, rectangular above",
+        "source": "tour-v3/research/study-34.webp",
+        "sourceLabel": "Roger’s Group · p. 34 ↗",
+        "image": "tour-v3/research/c04-01.webp",
+        "layout": "research",
+        "study": {
+          "number": 34,
+          "heading": "Round below, rectangular above",
+          "note": "Compare the circular ground-floor support with the rectangular column directly above it.",
+          "sheet": "Circular to rectangular columns",
+          "original": "tour-v3/research/study-34.webp"
+        }
       },
       {
         "key": "C04-02",
-        "subject": "The extended building · present-day site record",
-        "source": "https://historicengland.org.uk/listing/the-list/list-entry/1492062",
-        "sourceLabel": "Historic England",
-        "image": "tour-v3/plates/drone1.webp"
+        "subject": "A frame designed to grow",
+        "source": "tour-v3/research/study-33.webp",
+        "sourceLabel": "Roger’s Group · p. 33 ↗",
+        "image": "tour-v3/research/c04-02.webp",
+        "layout": "research",
+        "study": {
+          "number": 33,
+          "heading": "A frame designed to grow",
+          "note": "Read the two models together. The extension changes both the length and the height of the building.",
+          "sheet": "Two structural states",
+          "original": "tour-v3/research/study-33.webp"
+        }
       },
       {
         "key": "C04-03",
-        "subject": "Reading the concrete frame · site record",
-        "source": "https://historicengland.org.uk/listing/the-list/list-entry/1492062",
-        "sourceLabel": "Historic England",
-        "image": "tour-v3/plates/drone2.webp"
+        "subject": "The 1965 extension drawing",
+        "source": "tour-v3/research/study-58.webp",
+        "sourceLabel": "Roger’s Group · p. 58 ↗",
+        "image": "tour-v3/research/c04-03.webp",
+        "layout": "research",
+        "study": {
+          "number": 58,
+          "heading": "The 1965 extension drawing",
+          "note": "The outline includes both retained fabric and new work. The date belongs to the drawing.",
+          "sheet": "1965 archive study",
+          "original": "tour-v3/research/study-58.webp"
+        }
       }
     ]
   },
@@ -275,8 +336,18 @@ export const scenes = [
       },
       {
         "key": "C05-02",
-        "subject": "The surrounding campus",
-        "image": "tour-v3/plates/drone2.webp"
+        "subject": "Reading the neighbours",
+        "image": "tour-v3/research/c05-02.webp",
+        "layout": "research",
+        "study": {
+          "number": 15,
+          "heading": "Reading the neighbours",
+          "note": "The immediate-context model locates Staff House among the surrounding blocks and open spaces.",
+          "sheet": "Immediate context",
+          "original": "tour-v3/research/study-15.webp"
+        },
+        "source": "tour-v3/research/study-15.webp",
+        "sourceLabel": "Roger’s Group · p. 15 ↗"
       }
     ]
   },
@@ -291,7 +362,8 @@ export const scenes = [
       {
         "key": "S00-01",
         "subject": "Selection",
-        "image": "tour-v3/plates/cam-BL03.webp"
+        "image": "tour-v3/plates/cam-BL03.webp",
+        "layout": "chapter"
       }
     ]
   },
@@ -353,10 +425,18 @@ export const scenes = [
       },
       {
         "key": "S01-02",
-        "subject": "Manchester Meeting Place · site record",
-        "source": "https://arcusbe.manchester.gov.uk/pr/sfc/servlet.shepherd/version/download/068Sl00000QKUwmIAH",
-        "sourceLabel": "Demolition drawing · P01",
-        "image": "tour-v3/plates/drone2.webp"
+        "subject": "What receives protection?",
+        "source": "tour-v3/research/study-22.webp",
+        "sourceLabel": "Roger’s Group · p. 22 ↗",
+        "image": "tour-v3/research/s01-02.webp",
+        "layout": "research",
+        "study": {
+          "number": 22,
+          "heading": "What receives protection?",
+          "note": "Sackville Street Building and Renold are listed. Staff House occupies the ground between them.",
+          "sheet": "Listed buildings around the site",
+          "original": "tour-v3/research/study-22.webp"
+        }
       },
       {
         "key": "S01-03",
@@ -406,18 +486,48 @@ export const scenes = [
     "pages": [
       {
         "key": "S02-01",
-        "subject": "Campus position → public approach",
-        "image": "tour-v3/plates/cam-BL03.webp"
+        "subject": "Routes become entrances",
+        "image": "tour-v3/research/s02-01.webp",
+        "layout": "research",
+        "study": {
+          "number": 5,
+          "heading": "Routes become entrances",
+          "note": "The access study records lines of movement. The proposal gives students, visitors and staff distinct ways in.",
+          "sheet": "Access and movement",
+          "original": "tour-v3/research/study-05.webp"
+        },
+        "source": "tour-v3/research/study-05.webp",
+        "sourceLabel": "Roger’s Group · p. 5 ↗"
       },
       {
         "key": "S02-02",
-        "subject": "Existing frame → perimeter bay",
-        "image": "tour-v3/plates/cam-06.webp"
+        "subject": "The frame sets the module",
+        "image": "tour-v3/research/s02-02.webp",
+        "layout": "research",
+        "study": {
+          "number": 31,
+          "heading": "The frame sets the module",
+          "note": "The repeated ten-foot bay supplies the measure for the new perimeter.",
+          "sheet": "Original structural order",
+          "original": "tour-v3/research/study-31.webp"
+        },
+        "source": "tour-v3/research/study-31.webp",
+        "sourceLabel": "Roger’s Group · p. 31 ↗"
       },
       {
         "key": "S02-03",
-        "subject": "Solar exposure → movable façade",
-        "image": "tour-v3/plates/louvres.webp"
+        "subject": "The façade responds to the sun",
+        "image": "tour-v3/research/s02-03.webp",
+        "layout": "research",
+        "study": {
+          "number": 19,
+          "heading": "The façade responds to the sun",
+          "note": "The orientation study informs the proposed west-facing shading and opening panels.",
+          "sheet": "Sun and shadow",
+          "original": "tour-v3/research/study-19.webp"
+        },
+        "source": "tour-v3/research/study-19.webp",
+        "sourceLabel": "Roger’s Group · p. 19 ↗"
       },
       {
         "key": "S02-04",
@@ -437,7 +547,8 @@ export const scenes = [
       {
         "key": "O00-01",
         "subject": "Organisation",
-        "image": "tour-v3/plates/cam-11.webp"
+        "image": "tour-v3/plates/cam-11.webp",
+        "layout": "chapter"
       }
     ]
   },
@@ -604,10 +715,18 @@ export const scenes = [
     "pages": [
       {
         "key": "O03-01",
-        "subject": "River Medlock · garden interpretation",
-        "source": "https://arcusbe.manchester.gov.uk/pr/sfc/servlet.shepherd/version/download/068Sl00000QKKvUIAX",
-        "sourceLabel": "Heritage Statement · fig. 5",
-        "image": "tour-v3/plates/cam-rear.webp"
+        "subject": "A river remembered",
+        "source": "tour-v3/research/study-43.webp",
+        "sourceLabel": "Roger’s Group · p. 43 ↗",
+        "image": "tour-v3/research/o03-01.webp",
+        "layout": "research",
+        "study": {
+          "number": 43,
+          "heading": "A river remembered",
+          "note": "The group traced the Medlock’s former course. Its bends inform the garden geometry.",
+          "sheet": "Underground river diversion study",
+          "original": "tour-v3/research/study-43.webp"
+        }
       },
       {
         "key": "O03-02",
@@ -662,10 +781,18 @@ export const scenes = [
     "pages": [
       {
         "key": "O04-01",
-        "subject": "Retained concrete frame · site record",
-        "source": "https://historicengland.org.uk/listing/the-list/list-entry/1492062",
-        "sourceLabel": "Historic England",
-        "image": "tour-v3/plates/drone2.webp"
+        "subject": "Keeping the frame",
+        "source": "tour-v3/research/study-32.webp",
+        "sourceLabel": "Roger’s Group · p. 32 ↗",
+        "image": "tour-v3/research/o04-01.webp",
+        "layout": "research",
+        "study": {
+          "number": 32,
+          "heading": "Keeping the frame",
+          "note": "The archive study records the provision for expansion. The new proposal begins with that retained structure.",
+          "sheet": "Was the building designed to grow?",
+          "original": "tour-v3/research/study-32.webp"
+        }
       },
       {
         "key": "O04-02",
@@ -1034,7 +1161,8 @@ export const scenes = [
       {
         "key": "T00-01",
         "subject": "Transformation",
-        "image": "tour-v3/plates/cam-06.webp"
+        "image": "tour-v3/plates/cam-06.webp",
+        "layout": "chapter"
       }
     ]
   },
@@ -1493,7 +1621,8 @@ export const scenes = [
       {
         "key": "R00-01",
         "subject": "Renderings",
-        "image": "tour-v3/plates/cam-BL08.webp"
+        "image": "tour-v3/plates/cam-BL08.webp",
+        "layout": "chapter"
       }
     ]
   },

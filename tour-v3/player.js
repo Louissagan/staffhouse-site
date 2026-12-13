@@ -1,4 +1,5 @@
-import {scenes} from "./story.js";
+import {scenes} from "./story.js?v=study2";
+import {createEditorialStage} from "./editorial.js?v=study2";
 
 const pageList = scenes.flatMap((scene, sceneIndex) => scene.pages.map((page, index) => ({
   ...page, scene, sceneIndex, at: scene.start + index * (scene.end - scene.start) / scene.pages.length,
@@ -14,7 +15,8 @@ export function createGuidedTour({paint, release}) {
   const play = byId("tour-play"), sound = byId("tour-sound"), range = byId("tour-position");
   const mode = byId("tour-mode"), menu = byId("tour-chapter"), clock = byId("tour-clock");
   const previous = byId("tour-prev"), next = byId("tour-next");
-  const audio = new Audio("tour-v3/narration.mp3");
+  const drawEditorial = createEditorialStage(tour);
+  const audio = new Audio("tour-v3/narration.mp3?v=study2");
   audio.preload = "none";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const guided = [null, "", "tour"].includes(new URLSearchParams(location.search).get("view"));
@@ -49,8 +51,8 @@ export function createGuidedTour({paint, release}) {
       byId("tour-label").textContent=page.scene.chapter+" · "+page.subject;
       byId("tour-title").textContent=page.scene.title;
       menu.value=String(page.scene.start);
-      plate.hidden=native;
-      if(!native){plate.src=page.image;plate.alt=page.subject;}
+      plate.hidden=native||page.layout==="chapter"||page.layout==="research";
+      if(!plate.hidden){plate.src=page.image;plate.alt=page.subject;}
       byId("tour-game").hidden=page.scene.id!=="T06";
       const source=byId("tour-source");source.hidden=!page.source;
       if(page.source){source.href=page.source;source.textContent=page.sourceLabel||"Source";}
@@ -59,10 +61,11 @@ export function createGuidedTour({paint, release}) {
       if(pageList[ix+1]&&!navigator.connection?.saveData){const img=new Image();img.src=pageList[ix+1].image;}
       controls();
     }
+    drawEditorial(page,time,reduced.matches);
     const local=time-page.scene.start;
     const cue=page.scene.cues.find(c=>local>=c.start&&local<c.end);
     const lastCue=page.scene.cues.findLast(c=>local>=c.start);
-    const text=cue?.text||lastCue?.text||(pageIndex===0?"Headquarters for the Preservation of the UMIST Campus":page.subject);
+    const text=page.layout==="chapter"?(cue?.text||"") : cue?.text||lastCue?.text||(pageIndex===0?"Headquarters for the Preservation of the UMIST Campus":page.subject);
     const caption=byId("tour-caption");if(caption.textContent!==text)caption.textContent=text;
     range.value=String(time);range.style.setProperty("--position",time/duration*100+"%");
     const stamp=timestamp(time)+" / "+timestamp(duration);
@@ -135,7 +138,7 @@ export function createGuidedTour({paint, release}) {
   if(guided)queueMicrotask(open);
   return {
     get active(){return active;},get moving(){return active&&running&&!reduced.matches;},
-    get showingPlate(){return active&&!plate.hidden;},
+    get showingPlate(){return active&&(!plate.hidden||["chapter","research"].includes(tour.dataset.layout));},
     start(){ready=true;open();if(active)draw(true);},
     renderingsOnly(){failed=true;open();if(active)draw(true);},
     resize(){if(active)draw(true);}

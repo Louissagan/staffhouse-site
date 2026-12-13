@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1588" height="695" viewBox="0 0 1588 695" role="img" font-family="Arial, sans-serif"><title>How an edge becomes an entrance</title><defs><marker id="a-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7L1.8 3.5Z" fill="#a93831"/></marker><marker id="a-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7L1.8 3.5Z" fill="#6c6964"/></marker><g id="site-trace" stroke-linejoin="round" stroke-linecap="round">
+<path d="M90 49L518 45 M90 59L518 55 M90 77L518 73 M91 88L438 84 M92 47V416 M103 95V388 M105 187H191 M106 295H302 M304 295V391 M422 300L475 280 M457 78L450 179Q449 191 464 201 M481 282L514 271 M144 419L339 396L438 391Q478 389 510 349 M302 404Q400 391 510 406" fill="none" stroke="#d2d0cb" stroke-width="1.6"/>
+<g fill="#e2e1dd" stroke="#c0beb9" stroke-width="1.1">
+<path d="M114 100H146V155H139L137 180H114Z"/>
+<path d="M169 99L269 98V165L171 165Z"/>
+<path d="M345 93L424 93V166L347 168Z"/>
+<path d="M460 81H495V160H460Z"/>
+<path d="M113 197H181V193L207 192V273L201 290H112Z"/>
+<path d="M313 192L368 186L370 221L439 210L447 252L324 268Z"/>
+<path d="M205 267L282 266V250H303V292H202Z"/>
+<path d="M485 188L503 188L506 262L485 260Z"/>
+<path d="M422 284L479 282V340H434V374H405V300H421Z"/>
+<path d="M113 332H217V350H209V375H237V398L153 407V417H121Z"/>
+<path d="M253 309H302V357H400V386L252 400Z"/>
+</g>
+<g fill="#ebeae5" stroke="#cfcec8" stroke-width="1">
+<path d="M281 113H339V164H281Z"/><path d="M214 194L277 192V246H214Z"/><path d="M207 246H282V264H207Z"/>
+</g>
+<path d="M283 172L362 169L365 186L312 193L312 209L283 207Z" fill="#f1ddd7" stroke="#a93831" stroke-width="1.5"/>
+<path d="M287 108Q307 89 332 108" fill="none" stroke="#9b9893" stroke-width="3"/>
+<g fill="#575651" font-family="Arial,sans-serif" font-size="11" font-weight="600">
+<text x="338" y="68">Altrincham St</text><text x="193" y="149">Renold</text><text x="357" y="142">Barnes Wallis</text>
+<text x="375" y="239">The Mill</text><text x="217" y="288">Praiser</text><text x="311" y="397">Mancunian Way</text>
+<text x="292" y="184" fill="#92362e" font-weight="700">Staff House</text>
+</g>
+</g></defs><rect width="1588" height="695" fill="#f2f0ea"/><text x="34" y="41" fill="#a93831" font-weight="700" font-size="15" letter-spacing="3">SELECTION  /  CAMPUS ACCESS</text><text x="34" y="90" fill="#22211f" font-size="47" font-weight="700">How an edge becomes an entrance</text><g id="stage-1" data-step="1" transform="translate(34 119)">
+<rect x="0.5" y="0.5" width="497" height="522" rx="14" fill="#faf9f6" stroke="#dfdcd4"/>
+<text x="24" y="37" fill="#a93831" font-size="15" font-weight="700" letter-spacing="2">01</text>
+<text x="24" y="73" fill="#22211f" font-size="29" font-weight="700">See the entrance</text>
+<g transform="translate(46 91) scale(.94) translate(-89 -46)"><use href="#site-trace"/><g id="overlay-1"><path d="M307 80L307 103L308 167" fill="none" stroke="#a93831" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-r)"/><path d="M310 166L316 197" fill="none" stroke="#a93831" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 6"/><circle cx="316" cy="197" r="4.8" fill="#a93831" stroke="#fff" stroke-width="1.5"/><text x="264" y="125" fill="#8f3028" font-family="Arial,sans-serif" font-weight="700" font-size="11.5">Central steps</text><text x="302" y="217" fill="#8f3028" font-family="Arial,sans-serif" font-weight="700" font-size="11.5">Butterfly Staircase</text></g></g>
+<path d="M24 449H474" stroke="#dfdcd4"/><text x="24" y="477" fill="#2f2e2a" font-size="16.5" font-weight="600">The central steps establish the approach.</text><text x="24" y="502" fill="#595650" font-size="16.5">The Butterfly Staircase anchors the sightline.</text>
+</g><g id="stage-2" data-step="2" transform="translate(546 119)">
+<rect x="0.5" y="0.5" width="497" height="522" rx="14" fill="#faf9f6" stroke="#dfdcd4"/>
+<text x="24" y="37" fill="#a93831" font-size="15" font-weight="700" letter-spacing="2">02</text>
+<text x="24" y="73" fill="#22211f" font-size="29" font-weight="700">Give each arrival a route</text>
+<g transform="translate(46 91) scale(.94) translate(-89 -46)"><use href="#site-trace"/><g id="overlay-2"><path d="M304 84L304 114L306 167" fill="none" stroke="#a93831" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-r)"/><path d="M318 84L338 110L340 153L325 170" fill="none" stroke="#a93831" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#a-r)"/><path d="M465 175L424 174L367 177" fill="none" stroke="#a93831" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-r)"/><path d="M185 308L188 300L193 281Q199 260 220 255Q264 246 288 214L290 204" fill="none" stroke="#a93831" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-r)"/><circle cx="306" cy="167" r="4.8" fill="#a93831" stroke="#fff" stroke-width="1.5"/><circle cx="325" cy="170" r="4.8" fill="#a93831" stroke="#fff" stroke-width="1.5"/><circle cx="367" cy="177" r="4.8" fill="#a93831" stroke="#fff" stroke-width="1.5"/><circle cx="290" cy="204" r="4.8" fill="#a93831" stroke="#fff" stroke-width="1.5"/><text x="230" y="92" fill="#8f3028" font-family="Arial,sans-serif" font-weight="700" font-size="11.5">Students</text><text x="343" y="124" fill="#8f3028" font-family="Arial,sans-serif" font-weight="700" font-size="11.5">Step-free</text><text x="415" y="197" fill="#8f3028" font-family="Arial,sans-serif" font-weight="700" font-size="11.5">Staff</text><text x="142" y="321" fill="#8f3028" font-family="Arial,sans-serif" font-weight="700" font-size="11.5">Visitors</text></g></g>
+<path d="M24 449H474" stroke="#dfdcd4"/><text x="24" y="477" fill="#2f2e2a" font-size="16.5" font-weight="600">Students share a north arrival, with a step-free option.</text><text x="24" y="502" fill="#595650" font-size="16.5">Staff arrive from the east; visitors from the south.</text>
+</g><g id="stage-3" data-step="3" transform="translate(1058 119)">
+<rect x="0.5" y="0.5" width="497" height="522" rx="14" fill="#faf9f6" stroke="#dfdcd4"/>
+<text x="24" y="37" fill="#a93831" font-size="15" font-weight="700" letter-spacing="2">03</text>
+<text x="24" y="73" fill="#22211f" font-size="29" font-weight="700">Make a public link</text>
+<g transform="translate(46 91) scale(.94) translate(-89 -46)"><use href="#site-trace"/><g id="overlay-3"><path d="M287 174L361 172L364 184L308 191L308 205L287 205Z" fill="#cf7468" opacity=".4"/><path d="M306 130L306 169L307 183L292 197L290 206" fill="none" stroke="#a93831" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-r)"/><path d="M290 207Q275 219 272 229" fill="none" stroke="#6c6964" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5" marker-end="url(#a-g)"/><circle cx="272" cy="230" r="4.8" fill="#a93831" stroke="#fff" stroke-width="1.5"/><text x="212" y="222" fill="#8f3028" font-family="Arial,sans-serif" font-weight="700" font-size="11.5">Café</text><text x="329" y="205" fill="#8f3028" font-family="Arial,sans-serif" font-weight="700" font-size="11.5">Public passage</text></g></g>
+<path d="M24 449H474" stroke="#dfdcd4"/><text x="24" y="477" fill="#2f2e2a" font-size="16.5" font-weight="600">The narrow building becomes part of the campus route.</text><text x="24" y="502" fill="#595650" font-size="16.5">The internal passage links arrival and café.</text>
+</g><text x="34" y="674" fill="#595650" font-size="16">Base: Roger’s Group, Staff House site plan (Canva p. 13). Design routes are schematic.</text></svg>

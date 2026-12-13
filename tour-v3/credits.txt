@@ -14,3 +14,6 @@ Tour study sheets: pp. 2, 3, 5, 13–15, 19, 22, 31–34, 43, 57 and 58. The fig
 The 1959 drawing in C03 is from the project archive scan 000132D0, cross-referenced on p. 57. The 1965 sheet is dated evidence of the design.
 River geometry in O03 is a design interpretation of the historical course.
 T01 uses five captured states of the accepted Fin V09 façade model (8e898f2). The unseen foundation connection is schematic.
+
+The fifteen study sheets were prepared from the group’s print PDF. New analytical drawings trace the verified site base and distinguish the historical river interpretation from surveyed evidence.
+The three entrance stills were captured independently from the accepted Fin V10 free viewer. The perimeter and air diagrams describe the proposal qualitatively.

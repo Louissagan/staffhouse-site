@@ -8,8 +8,8 @@
   <title>UMIST · Staff House</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?atlas=fin-88e4b66b-v8">
-  <link rel="stylesheet" href="tour-v3/player.css?v=study2">
-  <link rel="stylesheet" href="tour-v3/editorial.css?v=study2">
+  <link rel="stylesheet" href="tour-v3/editorial.css?v=spoken1">
+  <link rel="stylesheet" href="tour-v3/player.css?v=spoken1">
 </head>
 <body class="cad-backdrop select-none">
 
@@ -348,32 +348,46 @@
 
   <section id="tour" lang="en" hidden aria-label="Staff House guided tour">
     <img id="tour-plate" hidden alt="">
-    <div class="tour-top">
-      <div class="tour-brand">UMIST <span>Staff House</span></div>
-      <button id="tour-gallery">Renderings</button>
-      <button id="tour-free">Explore freely ↗</button>
-    </div>
+    <header class="tour-top">
+      <div class="tour-brand tour-glass"><i aria-hidden="true"></i>UMIST · Staff House</div>
+      <nav class="tour-views tour-glass" aria-label="Project views">
+        <button type="button" id="tour-gallery" class="top-view">Renderings</button>
+        <button type="button" id="tour-free" class="top-view">Explore freely ↗</button>
+      </nav>
+    </header>
     <div class="tour-bottom">
-      <div class="tour-public-notes"><a id="tour-source" target="_blank" rel="noopener" hidden></a><span id="tour-placeholder" hidden></span></div>
-      <div class="tour-meta"><span id="tour-number"></span><span id="tour-label"></span></div>
-      <h1 id="tour-title"></h1>
-      <p id="tour-caption"></p>
-      <button id="tour-game" hidden>Play window reuse ↗</button>
-      <div class="tour-track">
-        <input type="range" min="0" step=".1" id="tour-position" aria-label="Tour position">
-        <div id="tour-ticks"></div>
+      <div class="tour-description">
+        <div class="tour-public-notes"><a id="tour-source" target="_blank" rel="noopener" hidden></a><span id="tour-placeholder" hidden></span></div>
+        <div class="tour-meta"><span id="tour-number"></span><span id="tour-label"></span></div>
+        <h1 id="tour-title"></h1>
+        <button id="tour-game" hidden>Play window reuse ↗</button>
       </div>
-      <div class="tour-controls">
-        <button id="tour-play">Pause</button>
-        <button type="button" id="tour-prev" aria-label="Previous page" title="Previous page (Left arrow)">Previous</button>
-        <button type="button" id="tour-next" aria-label="Next page" title="Next page (Right arrow)">Next</button>
-        <button type="button" id="tour-mode" aria-pressed="false">Continuous</button>
-        <button id="tour-sound" aria-pressed="false">Sound off</button>
-        <span id="tour-clock"></span>
-        <label class="tour-menu">Chapters ⌄<select id="tour-chapter" aria-label="Jump to chapter"></select></label>
-        <button id="tour-replay" aria-label="Replay from start">↺ <span>Restart</span></button>
+      <div class="tour-subtitle-space"><p id="tour-caption"><span lang="en" id="caption-en"></span><span lang="zh-Hans" id="caption-zh"></span></p></div>
+      <div class="tour-dock tour-glass" role="group" aria-label="Tour playback">
+        <div class="tour-position-row">
+          <div class="tour-track">
+            <input type="range" min="0" step=".1" id="tour-position" aria-label="Tour position">
+            <div id="tour-ticks"></div>
+          </div>
+          <span id="tour-clock"></span>
+        </div>
+        <div class="tour-controls">
+          <button type="button" id="tour-play">Play</button>
+          <button type="button" id="tour-chapters" aria-haspopup="dialog" aria-controls="tour-chapter-panel" aria-expanded="false">Chapters <span aria-hidden="true">⌃</span></button>
+          <div class="tour-secondary">
+            <button type="button" id="tour-prev" aria-label="Previous page" title="Previous page (Left arrow)">←</button>
+            <button type="button" id="tour-next" aria-label="Next page" title="Next page (Right arrow)">→</button>
+            <button type="button" id="tour-mode" aria-pressed="false">Continuous</button>
+            <button type="button" id="tour-sound" aria-pressed="false">Sound off</button>
+            <button type="button" id="tour-replay" aria-label="Replay from start" title="Restart">↻</button>
+          </div>
+        </div>
       </div>
     </div>
+    <dialog id="tour-chapter-panel" class="tour-glass" aria-labelledby="chapter-panel-title">
+      <header><h2 id="chapter-panel-title">Chapters</h2><button type="button" id="tour-close-chapters" aria-label="Close chapters">×</button></header>
+      <div id="tour-chapter-list"></div>
+    </dialog>
   </section>
 
   <dialog id="renderings" aria-labelledby="renderings-heading">
@@ -398,5 +412,5 @@
     <a href="https://demopage.space" class="project-site">demopage.space</a>
     <div><button id="language-toggle" type="button" aria-label="Switch to Chinese">EN</button><a href="mailto:louis_wangqi@163.com">louis_wangqi@163.com</a></div>
   </footer>
-  <script type="module" src="viewer.js?atlas=fin-v10-csotr-v3-study2-4d29e55df5"></script>
+  <script type="module" src="viewer.js?atlas=fin-v10-csotr-v3-study2-4d29e55df5-spoken1"></script>
 </body></html>

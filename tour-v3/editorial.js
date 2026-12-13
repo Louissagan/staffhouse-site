@@ -37,7 +37,7 @@ export function createEditorialStage(tour) {
   });
   const note = element("p","chapter-note");
   const drawing = element("img","chapter-drawing");
-  drawing.src="tour-v3/research/c01-01.webp";
+
   drawing.alt="The project team’s site plan of Staff House";
   const chapter = element("div","chapter-stage");
   chapter.append(strap,field,note);
@@ -50,12 +50,15 @@ export function createEditorialStage(tour) {
   const figure = element("figure","research-figure");
   const detail = element("img","study-detail");
   const caption = element("figcaption","study-credit");
-  figure.append(detail,caption);
+  const imageWindow=element("div","study-window");
+  const priorDrawing=element("img","prior-drawing");
+  priorDrawing.alt="";priorDrawing.setAttribute("aria-hidden","true");
+  imageWindow.append(priorDrawing,detail);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
 
-  function setPage(page) {
+  function setPage(page,previous) {
     if (activeKey===page.key) return;
     activeKey=page.key;
     const source=document.getElementById("tour-source");
@@ -67,12 +70,23 @@ export function createEditorialStage(tour) {
       title.textContent=study.heading;
       reading.textContent=study.note;
       detail.src=page.image;
+      const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
+      priorDrawing.hidden=!sameSeries;
+      if(sameSeries)priorDrawing.src=previous.image;
+      detail.style.opacity="1";
       detail.alt=study.sheet;
-      caption.replaceChildren(element("span","sheet-label",study.sheet),document.getElementById("tour-source"));
+      const sourceLinks=element("span","study-links");
+      if(page.analysis){
+        const full=element("a","analysis-full","Full diagram ↗");full.href=page.analysis.full;
+        full.target="_blank";full.rel="noopener";sourceLinks.append(full);
+      }
+      sourceLinks.append(document.getElementById("tour-source"));
+      caption.replaceChildren(element("span","sheet-label",study.sheet),sourceLinks);
     } else if (page.layout==="chapter") {
       stage.replaceChildren(chapter);
       index="CSOTR".indexOf(page.scene.id[0]);
       const [name,task]=steps[index];
+      if(index===0&&!drawing.hasAttribute("src"))drawing.src="tour-v3/research/figure-13-print.webp";
       outgoing=index?heading(steps[index-1][0]):null;
       incoming=heading(name);
       field.replaceChildren(...(outgoing?[outgoing]:[grid,drawing]),incoming);
@@ -80,10 +94,16 @@ export function createEditorialStage(tour) {
       note.textContent=task;
     } else stage.replaceChildren();
   }
-  function draw(page,time,reduced) {
-    setPage(page);
+  function draw(page,time,reduced,previous) {
+    setPage(page,previous);
+    if(page.analysis&&!priorDrawing.hidden){
+      const opacity=reduced?1:.72+.28*ramp(time-page.at,0,.42);
+      detail.style.opacity=String(opacity);
+      priorDrawing.style.opacity=reduced?"0":String(.28*(1-ramp(time-page.at,0,.42)));
+    }
     if(page.layout!=="chapter")return;
-    const t=time-page.scene.start;
+    const elapsed=time-page.scene.start;
+    const t=index===0?12*elapsed/(page.scene.end-page.scene.start):elapsed;
     if(index===0) {
       // All positions are functions of the audio clock, including seeks and page holds.
       const select=reduced?Number(t>=7):ramp(t,6.1,7.65);

@@ -1,5 +1,6 @@
-import {scenes} from "./story.js?v=study2";
-import {createEditorialStage} from "./editorial.js?v=study2";
+import {chapterPicker} from "./chapter-picker.js?v=spoken1";
+import {scenes} from "./story.js?v=spoken1";
+import {createEditorialStage} from "./editorial.js?v=spoken1";
 
 const pageList = scenes.flatMap((scene, sceneIndex) => scene.pages.map((page, index) => ({
   ...page, scene, sceneIndex, at: scene.start + (page.offset ?? index * (scene.end - scene.start) / scene.pages.length),
@@ -13,24 +14,50 @@ const byId = id => document.getElementById(id);
 export function createGuidedTour({paint, release}) {
   const tour = byId("tour"), plate = byId("tour-plate"), gallery = byId("renderings");
   const play = byId("tour-play"), sound = byId("tour-sound"), range = byId("tour-position");
-  const mode = byId("tour-mode"), menu = byId("tour-chapter"), clock = byId("tour-clock");
+  const mode = byId("tour-mode"), clock = byId("tour-clock");
   const previous = byId("tour-prev"), next = byId("tour-next");
   const drawEditorial = createEditorialStage(tour);
-  const audio = new Audio("tour-v3/narration.mp3?v=study2");
+  const audio = new Audio("tour-v3/narration.mp3?v=spoken1");
   audio.preload = "none";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const guided = [null, "", "tour"].includes(new URLSearchParams(location.search).get("view"));
   let active = false, ready = false, running = false, step = false, held = false, failed = false;
   let pageIndex = -1, time = 0, frame = 0, serial = 0, resume = false, initialized = false, blocked = false;
   const ticks = byId("tour-ticks");
-  const groups = new Map();
-  for (const s of scenes) {
-    if (!groups.has(s.chapter)) {
-      const g=document.createElement("optgroup");g.label=s.chapter;menu.append(g);groups.set(s.chapter,g);
-      const tick=document.createElement("i");tick.style.left=100*s.start/duration+"%";ticks.append(tick);
+  const chapters = chapterPicker(tour, scenes, {
+    open: suspend,
+    close(start) {
+      if (start !== undefined) {
+        if (step) resume=false;
+        seek(start);
+      }
+      restore();
     }
-    groups.get(s.chapter).append(new Option(s.id+" · "+s.title,s.start));
+  });
+  for (const scene of scenes.filter((s,i)=>i===0||s.chapter!==scenes[i-1].chapter)) {
+    const tick=document.createElement("i");
+    tick.style.left=100*scene.start/duration+"%";
+    ticks.append(tick);
   }
+  const caption=byId("tour-caption");
+  const captionArea=caption.parentElement;
+  const english=byId("caption-en"), chinese=byId("caption-zh");
+  function fitCaption() {
+    caption.style.removeProperty("font-size");
+    if(!caption.textContent || !caption.offsetWidth)return;
+    // Preserve the entire timed sentence on small screens, including long archive names.
+    let size=parseFloat(getComputedStyle(caption).fontSize);
+    while(size>10){
+      const lines=Math.max(...[english,chinese].map(line=>line.offsetHeight/parseFloat(getComputedStyle(line).lineHeight)));
+      if(lines<=2.05)break;
+      size-=.5;caption.style.fontSize=size+"px";
+    }
+  }
+  let captionWidth=0;
+  new ResizeObserver(([entry])=>{
+    if(entry.contentRect.width!==captionWidth){captionWidth=entry.contentRect.width;fitCaption();}
+  }).observe(captionArea);
+  document.fonts.ready.then(fitCaption);
   range.max=duration;
   function controls() {
     play.textContent=running?"Pause":time>=duration?"Replay":held?"Play next page":blocked?"Play with sound":"Play";
@@ -50,7 +77,7 @@ export function createGuidedTour({paint, release}) {
       byId("tour-number").textContent=page.scene.id+"  /  "+String(ix+1).padStart(2,"0")+" of "+pageList.length;
       byId("tour-label").textContent=page.scene.chapter+" · "+page.subject;
       byId("tour-title").textContent=page.scene.title;
-      menu.value=String(page.scene.start);
+      chapters.setCurrent(page.scene.id);
       plate.hidden=native||page.layout==="chapter"||page.layout==="research";
       if(!plate.hidden){plate.src=page.image;plate.alt=page.subject;}
       byId("tour-game").hidden=page.scene.id!=="T06";
@@ -61,14 +88,30 @@ export function createGuidedTour({paint, release}) {
       if(pageList[ix+1]&&!navigator.connection?.saveData){const img=new Image();img.src=pageList[ix+1].image;}
       controls();
     }
-    drawEditorial(page,time,reduced.matches);
+    drawEditorial(page,time,reduced.matches,pageList[ix-1]);
     const local=time-page.scene.start;
-    const cue=page.scene.cues.find(c=>local>=c.start&&local<c.end);
-    const lastCue=page.scene.cues.findLast(c=>local>=c.start);
-    const text=page.layout==="chapter"?(cue?.text||"") : cue?.text||lastCue?.text||(pageIndex===0?"Headquarters for the Preservation of the UMIST Campus":page.subject);
-    const caption=byId("tour-caption");if(caption.textContent!==text)caption.textContent=text;
+    const cue=page.scene.cues.find(c=>local>=c.start&&local<c.end)
+      || page.scene.cues.findLast(c=>c.end<=local&&local-c.end<.18);
+    if(english.textContent!==(cue?.text||"")){
+      english.textContent=cue?.text||"";
+      chinese.textContent=cue?.zh||"";
+      caption.hidden=!cue;
+      fitCaption();
+    }
+    const progress=Math.min(1,Math.max(0,(time-page.at)/(page.end-page.at)));
+    if(!native && page.layout!=="chapter"){
+      const img=page.layout==="research"?tour.querySelector(".study-detail"):plate;
+      if(img){
+        const ease=progress*progress*(3-2*progress);
+        const drawing=page.layout==="research"||page.layout==="document";
+        const travel=page.analysis?0:drawing?Math.sin(Math.PI*progress):ix%2?1-ease:ease;
+        const scale=reduced.matches?1:1+travel*(drawing ? .026 : .055);
+        const dx=reduced.matches?0:(ix%2?1:-1)*travel*(drawing ? .28 : .8);
+        img.style.transform="translateX("+dx+"%) scale("+scale+")";
+      }
+    }
     range.value=String(time);range.style.setProperty("--position",time/duration*100+"%");
-    const stamp=timestamp(time)+" / "+timestamp(duration);
+    const stamp=timestamp(time>=duration?Math.round(duration):time)+" / "+timestamp(Math.round(duration));
     if(clock.textContent!==stamp){clock.textContent=stamp;range.setAttribute("aria-valuetext",stamp);}
     if(native&&(changed||(!reduced.matches&&running))){
       const p=Math.max(0,Math.min(1,(time-page.at)/(page.end-page.at)));
@@ -90,7 +133,7 @@ export function createGuidedTour({paint, release}) {
     time=Math.min(duration,audio.currentTime);draw();frame=requestAnimationFrame(tick);
   }
   async function startPlayback(){
-    if(!active||gallery.open)return;
+    if(!active||gallery.open||chapters.isOpen())return;
     if(time>=duration)seek(0);else if(held)seek(pageList[Math.min(pageIndex+1,pageList.length-1)].at);
     const request=++serial;running=true;blocked=false;controls();
     try{
@@ -105,14 +148,13 @@ export function createGuidedTour({paint, release}) {
   }
   function manual(ix){stop();seek(pageList[Math.max(0,Math.min(pageList.length-1,ix))].at);}
   function suspend(){if(running)resume=true;stop();}
-  function restore(){if(resume&&active&&!document.hidden&&!gallery.open){resume=false;startPlayback();}}
+  function restore(){if(resume&&active&&!document.hidden&&!gallery.open&&!chapters.isOpen()){resume=false;startPlayback();}}
   audio.addEventListener("ended",()=>{stop();time=duration;held=false;draw();controls();});
   audio.addEventListener("error",()=>{stop();play.textContent="Retry audio";});
   play.onclick=()=>running?stop():startPlayback();
   sound.onclick=()=>{audio.muted=!audio.muted;controls();};
   mode.onclick=()=>{step=!step;held=false;controls();};
   previous.onclick=()=>manual(pageIndex-1);next.onclick=()=>manual(pageIndex+1);
-  menu.onchange=()=>{const was=running&&!step;stop();seek(Number(menu.value));if(was)startPlayback();};
   range.oninput=()=>{const was=running;stop();seek(Number(range.value));if(was)startPlayback();};
   byId("tour-replay").onclick=()=>{stop();seek(0);startPlayback();};
   function leave(reuse){
@@ -125,7 +167,7 @@ export function createGuidedTour({paint, release}) {
   gallery.addEventListener("close",restore);
   document.addEventListener("visibilitychange",()=>{if(active){if(document.hidden)suspend();else restore();}});
   document.addEventListener("keydown",event=>{
-    if(!active||gallery.open||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.target.closest("input,select,textarea"))return;
+    if(!active||gallery.open||chapters.isOpen()||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.target.closest("input,select,textarea"))return;
     if(event.key==="ArrowRight"||event.key==="ArrowLeft"){event.preventDefault();manual(pageIndex+(event.key==="ArrowRight"?1:-1));}
     else if(event.code==="Space"&&!event.target.closest("button,a")){event.preventDefault();play.click();}
     else if(event.key==="Escape")leave(false);
@@ -139,6 +181,7 @@ export function createGuidedTour({paint, release}) {
     else draw(true);
     startPlayback();
   }
+  reduced.addEventListener("change",()=>{if(active)draw(true);});
   if(guided)queueMicrotask(open);
   return {
     get active(){return active;},get moving(){return active&&running&&!reduced.matches;},

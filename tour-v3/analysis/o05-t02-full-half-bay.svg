@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Full bay, half bay</title>
+  <desc id="svg-desc">Schematic section of the proposed perimeter bay: First Floor reaches across the full bay, Second and Third floors use half bays, leaving an open upper volume for air movement.</desc>
+  <defs>
+    <marker id="tip-frame" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L7 3L0 6Z" fill="#376e68" />
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f7f6ef" />
+  <text x="48" y="48" class="eyebrow" font-family="Arial,'Noto Sans',sans-serif" fill="#a93126" font-size="19px" font-weight="700" letter-spacing="2.6px">O05 / ORGANISATION  ·  T02 / TRANSFORMATION</text>
+  <text x="48" y="103" class="heading" font-family="Arial,'Noto Sans',sans-serif" fill="#252823" font-size="47px" font-weight="700" letter-spacing="-1.2px">Full bay, half bay</text>
+  <path d="M48 126H1232" class="faint" fill="none" stroke="#d0d0c6" stroke-width="1.4" />
+  <g id="existing-frame">
+    <path d="M201 190V594M443 190V594M201 190H443M201 290H443M201 390H443M201 490H443M201 590H443" class="concrete" fill="none" stroke="#96988f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M201 190H820M201 290H820M201 390H820M201 490H820M201 590H820" class="guide" fill="none" stroke="#8a8c81" stroke-width="1.4" stroke-dasharray="4 5" />
+  </g>
+  <g id="new-perimeter">
+    <path d="M823 190V594" class="new" fill="none" stroke="#a93126" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M443 284H630V296H443ZM443 384H630V396H443ZM443 484H823V496H443Z" class="steel" fill="#b53729" fill-opacity=".11" stroke="#a93126" stroke-width="2" />
+    <rect x="633" y="198" width="186" height="285" fill="#376e68" fill-opacity=".07" />
+    <path d="M722 460V214" fill="none" stroke="#376e68" stroke-width="3.6" stroke-dasharray="7 8" marker-end="url(#tip-frame)" />
+  </g>
+  <text x="47" y="195" class="level" font-family="Arial,'Noto Sans',sans-serif" fill="#252823" font-size="20px" font-weight="700">Roof</text>
+  <text x="47" y="295" class="level" font-family="Arial,'Noto Sans',sans-serif" fill="#252823" font-size="20px" font-weight="700">Third Floor</text>
+  <text x="47" y="395" class="level" font-family="Arial,'Noto Sans',sans-serif" fill="#252823" font-size="20px" font-weight="700">Second Floor</text>
+  <text x="47" y="495" class="level" font-family="Arial,'Noto Sans',sans-serif" fill="#252823" font-size="20px" font-weight="700">First Floor</text>
+  <text x="47" y="595" class="level" font-family="Arial,'Noto Sans',sans-serif" fill="#252823" font-size="20px" font-weight="700">Ground Floor</text>
+  <path d="M443 507V527H823V507M443 306V326H630V306" class="leader" fill="none" stroke="#777972" stroke-width="1.2" />
+  <text x="586" y="551" class="level" font-family="Arial,'Noto Sans',sans-serif" fill="#252823" font-size="20px" font-weight="700">Full bay</text>
+  <text x="492" y="350" class="level" font-family="Arial,'Noto Sans',sans-serif" fill="#252823" font-size="20px" font-weight="700">Half bay</text>
+  <text x="883" y="230" class="title" font-family="Arial,'Noto Sans',sans-serif" fill="#252823" font-size="29px" font-weight="700" letter-spacing="-.55px">The vertical void</text>
+  <text x="883" y="263" class="note" font-family="Arial,'Noto Sans',sans-serif" fill="#6b6e67" font-size="20px">Shorter upper slabs keep the</text>
+  <text x="883" y="290" class="note" font-family="Arial,'Noto Sans',sans-serif" fill="#6b6e67" font-size="20px">outer zone open across levels.</text>
+  <text x="883" y="351" class="level" font-family="Arial,'Noto Sans',sans-serif" fill="#252823" font-size="20px" font-weight="700">Space for air movement</text>
+  <text x="883" y="380" class="note" font-family="Arial,'Noto Sans',sans-serif" fill="#6b6e67" font-size="20px">The arrow is indicative, not</text>
+  <text x="883" y="407" class="note" font-family="Arial,'Noto Sans',sans-serif" fill="#6b6e67" font-size="20px">a simulated airflow result.</text>
+  <path d="M48 644H1232" class="faint" fill="none" stroke="#d0d0c6" stroke-width="1.4" />
+  <text x="48" y="680" class="foot" font-family="Arial,'Noto Sans',sans-serif" fill="#6b6e67" font-size="17px">TYPICAL DESIGN SECTION · NOT TO SCALE</text>
+  <text x="785" y="680" class="foot" font-family="Arial,'Noto Sans',sans-serif" fill="#6b6e67" font-size="17px">Local stairs and balconies are not sectioned here.</text>
+</svg>

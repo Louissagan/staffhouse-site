@@ -10,6 +10,16 @@
   <link rel="stylesheet" href="style.css?atlas=fin-88e4b66b-v8">
   <link rel="stylesheet" href="tour-v3/editorial.css?v=spoken1">
   <link rel="stylesheet" href="tour-v3/player.css?v=spoken1">
+  <style>@media(min-width:1000px){#core-key:not([hidden]){top:16px;bottom:auto;left:302px}}</style>
+  <style id="power-style">
+    .power-tools{display:flex;gap:8px;align-items:center}
+    #facade-study #power-toggle{min-width:34%;display:flex;align-items:center;gap:8px;font-weight:650;color:#532293;border-color:#b79fd3}
+    #power-toggle:before{content:"";width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1px currentColor}
+    #facade-study #power-toggle[aria-pressed=true]{color:white;background:#58209b;border-color:#58209b}
+    #power-toggle[aria-pressed=true]:before{background:#dfc0ff}
+    #facade-study #power-info{font-size:11px;line-height:1.45;color:#472470;padding-left:9px;border-left:2px solid #8d57cc;margin:6px 0 0}
+    #facade-study .power-path [hidden]{display:none}
+  </style>
 </head>
 <body class="cad-backdrop select-none">
 
@@ -207,7 +217,7 @@
     </div>
   </aside>
 
-  <div id="core-key" hidden><span><i></i>Lifts · 3</span><span><i></i>Stairs · 2</span></div>
+  <div id="core-key" hidden><span><i></i>Lifts · 3</span><span><i></i>Stairs · 3</span></div>
   <output hidden id="space-caption"></output>
   <!-- 底部悬浮：动态表皮展开进度控制器 -->
   <section id="reuse-study" hidden aria-label="Window reuse">
@@ -268,6 +278,13 @@
         <p>The outer curtain wall transfers load up the vertical cable and along the inclined stay to the roof anchor. From there, the load travels straight down the supporting post and column.</p>
         <p>Proposed support system. Existing load capacity requires verification.</p>
       </div>
+    </section>
+    <section class="power-path">
+      <div class="power-tools">
+        <button id="power-toggle" type="button" aria-controls="power-info" aria-pressed="false">Power path</button>
+        <button id="power-play" type="button" hidden>Pause</button>
+      </div>
+      <p id="power-info" hidden>Roof PV → four west façade actuators. Rings mark the opening mechanisms. Indicative route only. PV output and actuator loads have not been verified.</p>
     </section>
     <section class="pv-study">
       <div class="pv-heading"><strong>Photovoltaic skylight</strong><button type="button" data-study-view="pv" aria-pressed="false">View roof ↗</button></div>
@@ -412,5 +429,5 @@
     <a href="https://demopage.space" class="project-site">demopage.space</a>
     <div><button id="language-toggle" type="button" aria-label="Switch to Chinese">EN</button><a href="mailto:louis_wangqi@163.com">louis_wangqi@163.com</a></div>
   </footer>
-  <script type="module" src="viewer.js?atlas=fin-v10-csotr-v3-study2-4d29e55df5-editorial3"></script>
+  <script type="module" src="viewer.js?atlas=fin-v11-editorial3-024f5cf020"></script>
 </body></html>

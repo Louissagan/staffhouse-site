@@ -1185,22 +1185,27 @@ export const scenes = [
       },
       {
         "start": 11.827,
-        "end": 16.34,
-        "text": "The proposed load path leads from the curtain wall through the hangers to"
+        "end": 16.149,
+        "text": "The outer curtain wall transfers its load into the vertical cables."
       },
       {
-        "start": 16.34,
-        "end": 20.853,
-        "text": "the head beam, then into an existing column and down towards its foundation."
+        "start": 16.329,
+        "end": 19.594,
+        "text": "The inclined stay takes it up to the roof anchor."
       },
       {
-        "start": 21.053,
-        "end": 25.132,
+        "start": 19.774,
+        "end": 23.991,
+        "text": "From there, the load travels down the connected vertical support."
+      },
+      {
+        "start": 24.171,
+        "end": 28.25,
         "text": "Earlier extensions show that the building has changed before."
       },
       {
-        "start": 25.332,
-        "end": 29.877,
+        "start": 28.45,
+        "end": 32.995,
         "text": "The carrying capacity of the frame still requires verification."
       }
     ],
@@ -1208,32 +1213,88 @@ export const scenes = [
       {
         "key": "T01-01",
         "subject": "Hangers and connections",
-        "image": "tour-v3/plates/cam-06.webp"
+        "image": "tour-v3/plates/cam-06.webp",
+        "offset": 0
       },
       {
         "key": "T01-02",
-        "subject": "1  Curtain wall frame",
-        "image": "tour-v3/plates/v8-load0.webp"
+        "subject": "Outer curtain wall",
+        "image": "tour-v3/research/v9-load-1.webp",
+        "offset": 10.9,
+        "layout": "research",
+        "source": "?view=facade",
+        "sourceLabel": "Explore the façade ↗",
+        "study": {
+          "heading": "Outer curtain wall",
+          "note": "The whole outer curtain wall contributes load to the proposed system.",
+          "sheet": "Proposed load path  /  1 of 5",
+          "credit": "Transformation  /  Façade structure",
+          "original": "?view=facade"
+        }
       },
       {
         "key": "T01-03",
-        "subject": "2  Tension members",
-        "image": "tour-v3/plates/v8-load1.webp"
+        "subject": "Vertical cables",
+        "image": "tour-v3/research/v9-load-2.webp",
+        "offset": 13.85,
+        "layout": "research",
+        "source": "?view=facade",
+        "sourceLabel": "Explore the façade ↗",
+        "study": {
+          "heading": "Vertical cables",
+          "note": "The cables collect the load from the outer skin.",
+          "sheet": "Proposed load path  /  2 of 5",
+          "credit": "Transformation  /  Façade structure",
+          "original": "?view=facade"
+        }
       },
       {
         "key": "T01-04",
-        "subject": "3  Head beam",
-        "image": "tour-v3/plates/v8-load2.webp"
+        "subject": "Inclined stay to roof anchor",
+        "image": "tour-v3/research/v9-load-3.webp",
+        "offset": 16.329,
+        "layout": "research",
+        "source": "?view=facade",
+        "sourceLabel": "Explore the façade ↗",
+        "study": {
+          "heading": "Inclined stay to roof anchor",
+          "note": "Follow the incline upwards to its connection at roof level.",
+          "sheet": "Proposed load path  /  3 of 5",
+          "credit": "Transformation  /  Façade structure",
+          "original": "?view=facade"
+        }
       },
       {
         "key": "T01-05",
-        "subject": "4  Existing column",
-        "image": "tour-v3/plates/v8-load3.webp"
+        "subject": "Connected vertical support",
+        "image": "tour-v3/research/v9-load-4.webp",
+        "offset": 19.774,
+        "layout": "research",
+        "source": "?view=facade",
+        "sourceLabel": "Explore the façade ↗",
+        "study": {
+          "heading": "Connected vertical support",
+          "note": "From the roof anchor, the load descends the adjoining support.",
+          "sheet": "Proposed load path  /  4 of 5",
+          "credit": "Transformation  /  Façade structure",
+          "original": "?view=facade"
+        }
       },
       {
         "key": "T01-06",
-        "subject": "5  Foundation · verification required",
-        "image": "tour-v3/plates/v8-load4.webp"
+        "subject": "Foundation interface",
+        "image": "tour-v3/research/v9-load-5.webp",
+        "offset": 24.171,
+        "layout": "research",
+        "source": "?view=facade",
+        "sourceLabel": "Explore the façade ↗",
+        "study": {
+          "heading": "Foundation interface",
+          "note": "The model ends at the base. The foundation connection is schematic and the existing capacity requires verification.",
+          "sheet": "Proposed load path  /  5 of 5",
+          "credit": "Transformation  /  Façade structure",
+          "original": "?view=facade"
+        }
       }
     ]
   },

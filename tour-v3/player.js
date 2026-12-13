@@ -2,8 +2,8 @@ import {scenes} from "./story.js?v=study2";
 import {createEditorialStage} from "./editorial.js?v=study2";
 
 const pageList = scenes.flatMap((scene, sceneIndex) => scene.pages.map((page, index) => ({
-  ...page, scene, sceneIndex, at: scene.start + index * (scene.end - scene.start) / scene.pages.length,
-  end: scene.start + (index + 1) * (scene.end - scene.start) / scene.pages.length
+  ...page, scene, sceneIndex, at: scene.start + (page.offset ?? index * (scene.end - scene.start) / scene.pages.length),
+  end: scene.start + (scene.pages[index+1]?.offset ?? (index + 1) * (scene.end - scene.start) / scene.pages.length)
 })));
 const duration = scenes.at(-1).end;
 const timestamp = time => Math.floor(time/60) + ":" + String(Math.floor(time%60)).padStart(2,"0");
@@ -133,7 +133,11 @@ export function createGuidedTour({paint, release}) {
   function open(){
     if(initialized||!guided)return;
     initialized=active=true;audio.preload="auto";tour.hidden=false;
-    document.body.classList.remove("tour-loading");document.body.classList.add("touring");draw(true);startPlayback();
+    document.body.classList.remove("tour-loading");document.body.classList.add("touring");
+    const initial = /^#t=(\d+(?:\.\d+)?)$/.exec(location.hash);
+    if (initial && Number(initial[1]) < duration) seek(Number(initial[1]));
+    else draw(true);
+    startPlayback();
   }
   if(guided)queueMicrotask(open);
   return {

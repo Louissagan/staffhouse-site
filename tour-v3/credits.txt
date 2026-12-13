@@ -1,0 +1,10 @@
+Staff House — Preserving the Capacity for Change
+CSOTR guided presentation. Private-review narration adapted for the public project tour.
+The project model, site photographs and interpretation are by the project team.
+External planning, designation and campus records are linked from the relevant pages.
+Proposed excavation, facade load paths and environmental controls remain design studies.
+English narration generated with Piper en_GB-alba-medium. Voice dataset: University of Edinburgh.
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium
+https://datashare.ed.ac.uk/handle/10283/3270
+https://creativecommons.org/licenses/by/4.0/
+

@@ -109,10 +109,10 @@ export function createEditorialStage(tour) {
     <path id="col-line-l" fill="none" stroke="#c83520" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#col-arr)"/>
     <path id="col-line-r" fill="none" stroke="#c83520" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#col-arr)"/>
     <g id="col-tags" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" letter-spacing="2.2">
-      <rect x="506" y="72" width="316" height="44" rx="5" fill="#181816" fill-opacity=".86"/>
-      <text x="664" y="102" text-anchor="middle" fill="#ffffff">RECTANGULAR ABOVE</text>
-      <rect x="526" y="638" width="268" height="44" rx="5" fill="#c83520" fill-opacity=".92"/>
-      <text x="660" y="668" text-anchor="middle" fill="#ffffff">CIRCULAR BELOW</text>
+      <rect x="514" y="64" width="316" height="44" rx="5" fill="#181816" fill-opacity=".86"/>
+      <text x="672" y="94" text-anchor="middle" fill="#ffffff">RECTANGULAR ABOVE</text>
+      <rect x="514" y="654" width="268" height="44" rx="5" fill="#c83520" fill-opacity=".92"/>
+      <text x="648" y="684" text-anchor="middle" fill="#ffffff">CIRCULAR BELOW</text>
     </g>`;
   const colLineL=colSvg.querySelector("#col-line-l");
   const colLineR=colSvg.querySelector("#col-line-r");
@@ -667,14 +667,14 @@ export function createEditorialStage(tour) {
       const drawP=reduced?1:ramp(local,.35,2.95);
       const morph=reduced?Number(local>=3.6):ramp(local,3.3,5.85);
       const lerp=(a,b,k)=>a+(b-a)*k;
-      const pL0x=lerp(381,680,morph), pL0y=lerp(985,849,morph);
-      const pL1x=lerp(408,680,morph), pL1y=lerp(412,487,morph);
-      const pL2x=lerp(394,637,morph), pL2y=lerp(210,398,morph);
-      const pL3x=lerp(402,637,morph), pL3y=lerp(22,119,morph);
-      const pR0x=lerp(486,815,morph), pR0y=lerp(985,849,morph);
-      const pR1x=lerp(501,815,morph), pR1y=lerp(405,487,morph);
-      const pR2x=lerp(474,854,morph), pR2y=lerp(174,398,morph);
-      const pR3x=lerp(476,854,morph), pR3y=lerp(22,119,morph);
+      const pL0x=lerp(371,680,morph), pL0y=lerp(995,849,morph);
+      const pL1x=lerp(371,680,morph), pL1y=lerp(492,487,morph);
+      const pL2x=lerp(345,637,morph), pL2y=lerp(250,398,morph);
+      const pL3x=lerp(345,637,morph), pL3y=lerp(20,119,morph);
+      const pR0x=lerp(476,815,morph), pR0y=lerp(995,849,morph);
+      const pR1x=lerp(476,815,morph), pR1y=lerp(492,487,morph);
+      const pR2x=lerp(476,854,morph), pR2y=lerp(205,398,morph);
+      const pR3x=lerp(476,854,morph), pR3y=lerp(20,119,morph);
       const dL=`M ${pL0x.toFixed(1)} ${pL0y.toFixed(1)} L ${pL1x.toFixed(1)} ${pL1y.toFixed(1)} L ${pL2x.toFixed(1)} ${pL2y.toFixed(1)} L ${pL3x.toFixed(1)} ${pL3y.toFixed(1)}`;
       const dR=`M ${pR0x.toFixed(1)} ${pR0y.toFixed(1)} L ${pR1x.toFixed(1)} ${pR1y.toFixed(1)} L ${pR2x.toFixed(1)} ${pR2y.toFixed(1)} L ${pR3x.toFixed(1)} ${pR3y.toFixed(1)}`;
       colLineL.setAttribute("d",dL);

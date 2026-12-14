@@ -112,9 +112,15 @@ export const scenes = [
       },
       {
         "key": "C00-05",
-        "subject": "Headquarters for Preservation · Preserving the Capacity for Change",
+        "subject": "Headquarters for Preservation · North Facade Transformation",
         "image": "tour-v3/renders/EXT-01.webp",
         "offset": 15.24
+      },
+      {
+        "key": "C00-05B",
+        "subject": "UMIST Campus & Piccadilly Approach · Preserving the Capacity for Change",
+        "image": "tour-v3/renders/EXT-09.webp",
+        "offset": 18.57
       },
       {
         "key": "C00-06",
@@ -514,6 +520,12 @@ export const scenes = [
         "offset": 0
       },
       {
+        "key": "C05-01B",
+        "subject": "Existing Ground-Floor Colonnade & Concrete Grid Rhythm",
+        "image": "tour-v3/plates/drone-25-colonnade.webp",
+        "offset": 4.821
+      },
+      {
         "key": "C05-02",
         "subject": "Round below, rectangular above",
         "source": "tour-v3/research/sheet-34-print.webp",
@@ -535,6 +547,12 @@ export const scenes = [
         "subject": "Existing Curtain Wall & Campus Boundary · High Aerial",
         "image": "tour-v3/plates/drone-21-campus.webp",
         "offset": 18.311
+      },
+      {
+        "key": "C05-03B",
+        "subject": "North Lawn & Neighbouring Campus Threshold · Wide Drone Aerial",
+        "image": "tour-v3/plates/drone-28-north-aerial.webp",
+        "offset": 24.567
       }
     ]
   },
@@ -1163,6 +1181,25 @@ export const scenes = [
         "offset": 0
       },
       {
+        "key": "O04-01B",
+        "subject": "Existing Ground Colonnade · Original 10 ft Clear Height",
+        "image": "tour-v3/plates/drone-25-colonnade.webp",
+        "offset": 5.629
+      },
+      {
+        "key": "O04-01C",
+        "subject": "Excavated −2 ft Perimeter Steps & 12 ft Glazed Ground Floor · Blender Render",
+        "image": "tour-v3/renders/EXT-03.webp",
+        "offset": 9.593
+      },
+      {
+        "key": "O04-01D",
+        "subject": "Orthographic North Elevation · Uniform 12 ft Storey Rhythm",
+        "image": "tour-v3/renders/EXT-25N.webp",
+        "layout": "plate",
+        "offset": 15.523
+      },
+      {
         "key": "O04-02",
         "subject": "R04 P02 Ground Floor · 10 ft N/W/S seasonal perimeter",
         "image": "tour-v3/plates/r04-p02-ground.webp",
@@ -1272,6 +1309,18 @@ export const scenes = [
         "image": "tour-v3/plates/r04-s02-short-section.webp",
         "layout": "plate",
         "offset": 14.779
+      },
+      {
+        "key": "O05-03B",
+        "subject": "Vertical Perimeter Void Along the Upper Facade · Blender Render",
+        "image": "tour-v3/renders/EXT-24.webp",
+        "offset": 19.978
+      },
+      {
+        "key": "O05-03C",
+        "subject": "Cross-Level Stairs & Cantilevered Viewing Balconies · Blender Render",
+        "image": "tour-v3/renders/INT-10B.webp",
+        "offset": 23.148
       }
     ]
   },
@@ -2028,6 +2077,12 @@ export const scenes = [
         "offset": 0
       },
       {
+        "key": "T02-01B",
+        "subject": "Stepped Perimeter Chimney & Glazed Edge · Blender Render",
+        "image": "tour-v3/renders/EXT-24B.webp",
+        "offset": 5.868
+      },
+      {
         "key": "T02-02",
         "subject": "Cross-storey stair in the perimeter void · Blender Render",
         "image": "tour-v3/renders/INT-18.webp",
@@ -2038,6 +2093,12 @@ export const scenes = [
         "subject": "Cantilevered viewing balconies & openable glazing · Blender Render",
         "image": "tour-v3/renders/INT-10B.webp",
         "offset": 16.592
+      },
+      {
+        "key": "T02-03B",
+        "subject": "Campus Outlook Towards Manchester · Blender Render",
+        "image": "tour-v3/renders/EXT-19.webp",
+        "offset": 21.024
       }
     ]
   },
@@ -2234,6 +2295,18 @@ export const scenes = [
         "subject": "Honest exposed ceiling aligned to 10×30 ft bay · Blender Render",
         "image": "tour-v3/renders/INT-14.webp",
         "offset": 0
+      },
+      {
+        "key": "T05-01B",
+        "subject": "Exposed Concrete Frame & Daylit Studio Edge · Blender Render",
+        "image": "tour-v3/renders/INT-17.webp",
+        "offset": 6.397
+      },
+      {
+        "key": "T05-01C",
+        "subject": "Aligned Ventilation Ducts, Linear Lighting & Acoustic Baffles · Blender Render",
+        "image": "tour-v3/renders/INT-13.webp",
+        "offset": 9.711
       },
       {
         "key": "T05-02",
@@ -2794,6 +2867,13 @@ export const scenes = [
         "image": "tour-v3/renders/EXT-25N.webp",
         "offset": 4.222,
         "layout": "plate"
+      },
+      {
+        "key": "R04-02B",
+        "subject": "Orthographic South Elevation · Adaptive Reuse Everyday Practice",
+        "image": "tour-v3/renders/EXT-25S.webp",
+        "layout": "plate",
+        "offset": 8.035
       },
       {
         "key": "R03-07",

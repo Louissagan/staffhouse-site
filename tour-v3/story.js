@@ -3,7 +3,7 @@ export const scenes = [
     "id": "C00",
     "chapter": "Collection",
     "start": 0.0,
-    "end": 29.7661,
+    "end": 32.5661,
     "title": "Staff House",
     "cues": [
       {
@@ -58,18 +58,36 @@ export const scenes = [
     "pages": [
       {
         "key": "C00-01",
-        "subject": "Preserving the Capacity for Change",
+        "subject": "Existing Staff House · Former UMIST Campus (Drone Aerial)",
+        "image": "tour-v3/plates/drone1.webp",
+        "offset": 0
+      },
+      {
+        "key": "C00-02",
+        "subject": "Existing 1960 Concrete Frame & Colonnade",
+        "image": "tour-v3/plates/drone2.webp",
+        "offset": 9.121
+      },
+      {
+        "key": "C00-03",
+        "subject": "Headquarters for Preservation · Preserving the Capacity for Change",
+        "image": "renderings/A.jpg",
+        "offset": 15.24
+      },
+      {
+        "key": "C00-04",
+        "subject": "Four Steps · Collection, Selection, Organisation, Transformation",
         "image": "renderings/C.jpg",
         "layout": "chapter",
-        "offset": 0
+        "offset": 23.239
       }
     ]
   },
   {
     "id": "C01",
     "chapter": "Collection",
-    "start": 29.7661,
-    "end": 60.1999,
+    "start": 32.5661,
+    "end": 62.9999,
     "title": "Project Brief",
     "cues": [
       {
@@ -137,8 +155,8 @@ export const scenes = [
   {
     "id": "C02",
     "chapter": "Collection",
-    "start": 60.1999,
-    "end": 88.0303,
+    "start": 62.9999,
+    "end": 90.8303,
     "title": "Urban Context",
     "cues": [
       {
@@ -222,8 +240,8 @@ export const scenes = [
   {
     "id": "C03",
     "chapter": "Collection",
-    "start": 88.0303,
-    "end": 110.5727,
+    "start": 90.8303,
+    "end": 113.3727,
     "title": "Origins of Staff House",
     "cues": [
       {
@@ -294,8 +312,8 @@ export const scenes = [
   {
     "id": "C04",
     "chapter": "Collection",
-    "start": 110.5727,
-    "end": 139.7706,
+    "start": 113.3727,
+    "end": 142.5706,
     "title": "A frame designed to grow",
     "cues": [
       {
@@ -395,8 +413,8 @@ export const scenes = [
   {
     "id": "C05",
     "chapter": "Collection",
-    "start": 139.7706,
-    "end": 163.6905,
+    "start": 142.5706,
+    "end": 166.4905,
     "title": "Existing Conditions",
     "cues": [
       {
@@ -464,8 +482,8 @@ export const scenes = [
   {
     "id": "S00",
     "chapter": "Selection",
-    "start": 163.6905,
-    "end": 168.2905,
+    "start": 166.4905,
+    "end": 171.0905,
     "title": "Selection",
     "cues": [],
     "pages": [
@@ -481,8 +499,8 @@ export const scenes = [
   {
     "id": "S01",
     "chapter": "Selection",
-    "start": 168.2905,
-    "end": 196.4901,
+    "start": 171.0905,
+    "end": 199.2901,
     "title": "Heritage Value and Demolition",
     "cues": [
       {
@@ -580,8 +598,8 @@ export const scenes = [
   {
     "id": "S02",
     "chapter": "Selection",
-    "start": 196.4901,
-    "end": 232.0036,
+    "start": 199.2901,
+    "end": 234.8036,
     "title": "Selection and Design Position",
     "cues": [
       {
@@ -679,8 +697,8 @@ export const scenes = [
   {
     "id": "O00",
     "chapter": "Organisation",
-    "start": 232.0036,
-    "end": 236.6036,
+    "start": 234.8036,
+    "end": 239.4036,
     "title": "Organisation",
     "cues": [],
     "pages": [
@@ -696,8 +714,8 @@ export const scenes = [
   {
     "id": "O01",
     "chapter": "Organisation",
-    "start": 236.6036,
-    "end": 260.753,
+    "start": 239.4036,
+    "end": 263.553,
     "title": "Urban Movement",
     "cues": [
       {
@@ -793,8 +811,8 @@ export const scenes = [
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 260.753,
-    "end": 284.6623,
+    "start": 263.553,
+    "end": 287.4623,
     "title": "Northern Plaza",
     "cues": [
       {
@@ -867,8 +885,8 @@ export const scenes = [
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 284.6623,
-    "end": 317.2525,
+    "start": 287.4623,
+    "end": 320.0525,
     "title": "Southwestern Plaza",
     "cues": [
       {
@@ -950,8 +968,8 @@ export const scenes = [
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 317.2525,
-    "end": 355.7985,
+    "start": 320.0525,
+    "end": 358.5985,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
@@ -1036,8 +1054,8 @@ export const scenes = [
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 355.7985,
-    "end": 384.3373,
+    "start": 358.5985,
+    "end": 387.1373,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1111,8 +1129,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 384.3373,
-    "end": 412.6872,
+    "start": 387.1373,
+    "end": 415.4872,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1201,8 +1219,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 412.6872,
-    "end": 439.9994,
+    "start": 415.4872,
+    "end": 442.7994,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1290,8 +1308,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 439.9994,
-    "end": 468.0299,
+    "start": 442.7994,
+    "end": 470.8299,
     "title": "Student Programme",
     "cues": [
       {
@@ -1377,8 +1395,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 468.0299,
-    "end": 491.6599,
+    "start": 470.8299,
+    "end": 494.4599,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1461,8 +1479,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 491.6599,
-    "end": 511.0887,
+    "start": 494.4599,
+    "end": 513.8887,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1539,8 +1557,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 511.0887,
-    "end": 515.6887,
+    "start": 513.8887,
+    "end": 518.4887,
     "title": "Transformation",
     "cues": [],
     "pages": [
@@ -1556,8 +1574,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 515.6887,
-    "end": 552.9277,
+    "start": 518.4887,
+    "end": 555.7277,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -1665,8 +1683,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 552.9277,
-    "end": 579.1019,
+    "start": 555.7277,
+    "end": 581.9019,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -1731,8 +1749,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 579.1019,
-    "end": 607.2415,
+    "start": 581.9019,
+    "end": 610.0415,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -1811,8 +1829,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 607.2415,
-    "end": 633.8846,
+    "start": 610.0415,
+    "end": 636.6846,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -1874,8 +1892,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 633.8846,
-    "end": 664.369,
+    "start": 636.6846,
+    "end": 667.169,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -1958,8 +1976,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 664.369,
-    "end": 729.3774,
+    "start": 667.169,
+    "end": 732.1774,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2147,8 +2165,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 729.3774,
-    "end": 733.9774,
+    "start": 732.1774,
+    "end": 736.7774,
     "title": "Renderings",
     "cues": [],
     "pages": [
@@ -2164,8 +2182,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 733.9774,
-    "end": 758.4775,
+    "start": 736.7774,
+    "end": 761.2775,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2242,8 +2260,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 758.4775,
-    "end": 787.4775,
+    "start": 761.2775,
+    "end": 790.2775,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2328,8 +2346,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 787.4775,
-    "end": 803.9775,
+    "start": 790.2775,
+    "end": 806.7775,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2385,8 +2403,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 803.9775,
-    "end": 831.6992,
+    "start": 806.7775,
+    "end": 834.4992,
     "title": "Conclusion",
     "cues": [
       {

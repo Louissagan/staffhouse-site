@@ -102,32 +102,36 @@ export function createEditorialStage(tour) {
       priorDrawing.style.opacity=reduced?"0":String(.28*(1-ramp(time-page.at,0,.42)));
     }
     if(page.layout!=="chapter")return;
-    const elapsed=time-page.scene.start;
-    const t=index===0?12*elapsed/(page.scene.end-page.scene.start):elapsed;
+    const elapsed=Math.max(0,time-page.at);
+    const span=Math.max(.01,page.end-page.at);
+    const t=index===0?12*elapsed/span:elapsed;
     if(index===0) {
-      // All positions are functions of the audio clock, including seeks and page holds.
-      const select=reduced?Number(t>=7):ramp(t,6.1,7.65);
+      // Timed strictly to the chapter card (page.at..page.end):
+      // 0..7.0: C, S, O, T appear in rhythm with "Collection, Selection, Organisation, and Transformation."
+      // 7.1..9.4: S/O/T fade and C expands to COLLECTION.
+      // 9.5..11.5: COLLECTION glides up-left as the site drawing enters on the right.
+      const select=reduced?Number(t>=7.2):ramp(t,7.1,8.45);
       grid.style.opacity=String(select>=1?0:1);
       letters.forEach((cell,i)=>{
-        const arrive=reduced?1:ramp(t,.1+i*.24,1.25+i*.24);
-        cell.style.opacity=String((.56+.44*arrive)*(i?1-select:1-ramp(select,.82,1)));
-        cell.style.transform="translateY("+((1-arrive)*(i%2?-12:12))+"px)";
+        const arrive=reduced?1:ramp(t,1.15+i*1.15,2.25+i*1.15);
+        cell.style.opacity=String((.12+.88*arrive)*(i?1-select:1-ramp(select,.82,1)));
+        cell.style.transform="translateY("+((1-arrive)*(i%2?-14:14))+"px)";
         cell.firstChild.style.transform="translateY("+(i===0?select*12:0)+"px) scale("+(i===0?1+.24*select:1)+")";
       });
       grid.querySelectorAll(".word-label").forEach(label=>label.style.opacity=String(1-select));
       incoming.style.opacity=String(ramp(select,.82,1));
-      const settle=reduced?Number(t>=10.4):ramp(t,9.85,11.55);
+      const settle=reduced?Number(t>=10.2):ramp(t,9.55,11.45);
       if(widthAtMeasurement!==field.clientWidth){
         widthAtMeasurement=field.clientWidth;
         scaleAtSwap=1.24*parseFloat(getComputedStyle(letters[0].firstChild).fontSize)/parseFloat(getComputedStyle(incoming).fontSize);
       }
-      const settleLetter=reduced?1:ramp(t,7.6,8.7);
+      const settleLetter=reduced?1:ramp(t,8.35,9.3);
       const scale=(scaleAtSwap+(1-scaleAtSwap)*settleLetter)*(1-.67*settle);
       incoming.style.transformOrigin="left center";
       incoming.style.transform="translateY("+(-28*settle)+"%) scale("+scale+")";
       drawing.style.opacity=String(settle);
       drawing.style.transform="translateX("+((1-settle)*4)+"%)";
-      const reveal=reduced?select:ramp(t,7.75,9.45);
+      const reveal=reduced?select:ramp(t,8.35,9.65);
       incoming.lastChild.style.clipPath="inset(0 "+(100*(1-reveal))+"% 0 0)";
       note.style.opacity=String(reveal);
       strap.textContent=settle>.75?"01  /  Collection":"Staff House   /   A proposal in four steps";

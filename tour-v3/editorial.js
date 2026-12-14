@@ -55,40 +55,43 @@ export function createEditorialStage(tour) {
   priorDrawing.alt="";priorDrawing.setAttribute("aria-hidden","true");
   const briefStage=element("div","brief-stage");
   briefStage.hidden=true;
-  const briefSpread=element("div","brief-spread");
+  const briefCam=element("div","brief-camera");
   const bp1=element("div","brief-page");
   const bp1Img=element("img","");bp1Img.src="tour-v3/plates/brief-official-1.webp";bp1Img.alt="Staff House: Programme · Page 1";
   bp1.append(bp1Img);
   const bp2=element("div","brief-page");
-  const bp2Img=element("img","");bp2Img.src="tour-v3/plates/brief-official-2.webp";bp2Img.alt="Staff House: Programme · Page 2";
+  const bp2Img=element("img","");bp2Img.src="tour-v3/plates/brief-official-2.webp?v=hybrid9";bp2Img.alt="Staff House: Programme · Page 2";
+  // Four paper masks around the exact Page 2 paragraph (x:11.04..89.40%, y:15.17..30.71%)
+  const masks=[
+    {left:"-2%",top:"-2%",width:"104%",height:"17.2%"},
+    {left:"-2%",top:"31.02%",width:"104%",height:"72%"},
+    {left:"-2%",top:"15%",width:"13.1%",height:"16.3%"},
+    {left:"89.40%",top:"15%",width:"13%",height:"16.3%"},
+  ].map(st=>{const m=element("div","brief-mask");Object.assign(m.style,st);return m;});
   const briefBox=element("div","brief-focus-box");
-  bp2.append(bp2Img,briefBox);
-  briefSpread.append(bp1,bp2);
-  const briefZoom=element("div","brief-zoom");
-  const bzImg=element("img","");bzImg.src="tour-v3/plates/brief-official-2-zoom.webp";bzImg.alt="Programme requirements detail";
-  const briefLines=element("div","brief-lines");
+  // Strictly left-to-right red underlines anchored directly in Page 2 % coordinates!
   const briefMarks=[
-    {x:55.07,y:18.53,w:40.80,h:11.88,a:13.8,b:15.1},
-    {x:3.57,y:30.37,w:15.18,h:11.88,a:15.1,b:15.8},
-    {x:74.75,y:42.21,w:21.12,h:11.88,a:18.6,b:19.6},
-    {x:3.57,y:54.22,w:25.32,h:11.88,a:19.6,b:20.4},
-    {x:30.23,y:54.22,w:15.40,h:11.88,a:20.5,b:21.4},
-    {x:46.97,y:54.22,w:6.58,h:11.88,a:21.5,b:22.2},
-    {x:68.26,y:54.22,w:25.09,h:11.88,a:22.3,b:23.6},
-    {x:54.89,y:54.22,w:12.04,h:11.88,a:24.0,b:24.9},
-    {x:3.57,y:66.06,w:10.66,h:11.88,a:25.0,b:25.9},
-    {x:26.75,y:89.75,w:52.78,h:11.88,a:26.5,b:29.1},
+    {x:54.27,y:17.87,w:32.55,h:1.94,a:13.8,b:15.1},
+    {x:13.18,y:19.81,w:12.11,h:1.94,a:15.1,b:15.8},
+    {x:69.97,y:21.75,w:16.85,h:1.94,a:18.6,b:19.5},
+    {x:13.18,y:23.72,w:20.20,h:1.94,a:19.5,b:20.3},
+    {x:34.45,y:23.72,w:12.29,h:1.94,a:20.4,b:21.3},
+    {x:47.81,y:23.72,w:5.25,h:1.94,a:21.4,b:22.1},
+    {x:54.12,y:23.72,w:9.60,h:1.94,a:22.2,b:23.4},
+    {x:64.79,y:23.72,w:20.02,h:1.94,a:23.6,b:24.8},
+    {x:13.18,y:25.66,w:8.51,h:1.94,a:24.9,b:25.8},
+    {x:31.67,y:29.53,w:42.11,h:1.94,a:26.3,b:29.1},
   ].map(m=>{
     const el=element("div","brief-hl");
     el.style.left=m.x+"%";
-    el.style.top=(m.y-m.h+0.8)+"%";
+    el.style.top=(m.y-m.h+0.25)+"%";
     el.style.width=m.w+"%";
     el.style.height=m.h+"%";
-    briefLines.append(el);
     return {...m,el};
   });
-  briefZoom.append(bzImg,briefLines);
-  briefStage.append(briefSpread,briefZoom);
+  bp2.append(bp2Img,...masks,briefBox,...briefMarks.map(m=>m.el));
+  briefCam.append(bp1,bp2);
+  briefStage.append(briefCam);
 
   // C04-01 Continuous circular-to-rectangular red guide line morph (frontal photo -> figure-34 diagram)
   const colStage=element("div","column-stage");
@@ -172,23 +175,33 @@ export function createEditorialStage(tour) {
     }
     if(page.briefStage){
       const local=time-page.scene.start;
+      const sw=briefStage.clientWidth||800, sh=briefStage.clientHeight||500;
+      const pw=bp2.offsetWidth||320, ph=bp2.offsetHeight||450;
+      const fx=bp2.offsetLeft+pw*.5022, fy=bp2.offsetTop+ph*.2294;
+      const targetScale=Math.min((sw*.94)/(pw*.7836),(sh*.76)/(ph*.1554));
       if(page.briefStage==="spread"){
-        const boxP=reduced?1:ramp(time,page.end-2.4,page.end-.6);
-        briefSpread.style.opacity="1";
-        briefSpread.style.transform="scale(1)";
+        const boxP=reduced?1:ramp(time,page.end-2.2,page.end-.4);
+        briefCam.style.transform="translate3d(0px,0px,0) scale(1)";
         bp1.style.opacity="1";
+        bp2.style.boxShadow="";
+        bp2.style.borderColor="";
+        masks.forEach(m=>m.style.opacity="0");
         briefBox.style.opacity=String(boxP);
-        briefZoom.style.opacity="0";
-        briefZoom.style.transform="scale(.86)";
+        briefBox.style.background="rgba(200,53,32,.06)";
         briefMarks.forEach(m=>{m.el.style.opacity="0";m.el.style.transform="scaleX(0)";});
       } else {
-        const z=reduced?1:ramp(time-page.at,0,1.25);
-        briefSpread.style.opacity=String(Math.max(0,1-z*1.15));
-        briefSpread.style.transform="scale("+(1+z*1.15)+")";
-        bp1.style.opacity=String(Math.max(0,1-z*1.6));
-        briefBox.style.opacity="1";
-        briefZoom.style.opacity=String(z);
-        briefZoom.style.transform="scale("+(.88+.12*z)+")";
+        const z=reduced?1:ramp(time-page.at,0,1.45);
+        const sc=1+(targetScale-1)*z;
+        const tx=(sw/2-fx*sc)*z;
+        const ty=(sh/2-fy*sc)*z;
+        briefCam.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
+        bp1.style.opacity=String(Math.max(0,1-z*1.4));
+        const maskP=ramp(z,.18,.95);
+        masks.forEach(m=>m.style.opacity=String(maskP));
+        bp2.style.boxShadow=z>.5?"none":"";
+        bp2.style.borderColor=z>.5?"transparent":"";
+        briefBox.style.opacity=String(1-.55*maskP);
+        briefBox.style.background="rgba(200,53,32,"+(0.06*(1-maskP)).toFixed(3)+")";
         briefMarks.forEach(m=>{
           const p=reduced?Number(local>=m.a):ramp(local,m.a,m.b);
           m.el.style.opacity=String(p>0.01?1:0);
@@ -230,32 +243,32 @@ export function createEditorialStage(tour) {
     const span=Math.max(.01,page.end-page.at);
     const t=index===0?12*elapsed/span:elapsed;
     if(index===0) {
-      // Timed strictly to the chapter card (page.at..page.end):
-      // 0..7.0: C, S, O, T appear in rhythm with "Collection, Selection, Organisation, and Transformation."
-      // 7.1..9.4: S/O/T fade and C expands to COLLECTION.
-      // 9.5..11.5: COLLECTION glides up-left as the site drawing enters on the right.
-      const select=reduced?Number(t>=7.2):ramp(t,7.1,8.45);
+      // Timed strictly to C00-04 (23.24..35.98s, span=12.74s -> t=0..12):
+      // 0..5.6: "four steps: Collection, Selection, Organisation, and Transformation." -> C S O T arrive & hold
+      // 5.7..7.5: "We begin with Collection—" -> S/O/T fade, C expands to COLLECTION
+      // 7.5..11.4: "reading the brief, the campus, the archive, and the existing building." -> glides left + site plan
+      const select=reduced?Number(t>=5.8):ramp(t,5.65,6.95);
       grid.style.opacity=String(select>=1?0:1);
       letters.forEach((cell,i)=>{
-        const arrive=reduced?1:ramp(t,1.15+i*1.15,2.25+i*1.15);
+        const arrive=reduced?1:ramp(t,.8+i*.95,1.8+i*.95);
         cell.style.opacity=String((.12+.88*arrive)*(i?1-select:1-ramp(select,.82,1)));
         cell.style.transform="translateY("+((1-arrive)*(i%2?-14:14))+"px)";
         cell.firstChild.style.transform="translateY("+(i===0?select*12:0)+"px) scale("+(i===0?1+.24*select:1)+")";
       });
       grid.querySelectorAll(".word-label").forEach(label=>label.style.opacity=String(1-select));
       incoming.style.opacity=String(ramp(select,.82,1));
-      const settle=reduced?Number(t>=10.2):ramp(t,9.55,11.45);
+      const settle=reduced?Number(t>=8.0):ramp(t,7.55,9.35);
       if(widthAtMeasurement!==field.clientWidth){
         widthAtMeasurement=field.clientWidth;
         scaleAtSwap=1.24*parseFloat(getComputedStyle(letters[0].firstChild).fontSize)/parseFloat(getComputedStyle(incoming).fontSize);
       }
-      const settleLetter=reduced?1:ramp(t,8.35,9.3);
+      const settleLetter=reduced?1:ramp(t,6.85,7.65);
       const scale=(scaleAtSwap+(1-scaleAtSwap)*settleLetter)*(1-.67*settle);
       incoming.style.transformOrigin="left center";
       incoming.style.transform="translateY("+(-28*settle)+"%) scale("+scale+")";
       drawing.style.opacity=String(settle);
       drawing.style.transform="translateX("+((1-settle)*4)+"%)";
-      const reveal=reduced?select:ramp(t,8.35,9.65);
+      const reveal=reduced?select:ramp(t,6.8,7.9);
       incoming.lastChild.style.clipPath="inset(0 "+(100*(1-reveal))+"% 0 0)";
       note.style.opacity=String(reveal);
       strap.textContent=settle>.75?"01  /  Collection":"Staff House   /   A proposal in four steps";

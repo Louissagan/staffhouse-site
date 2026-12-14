@@ -381,9 +381,13 @@ export function createEditorialStage(tour) {
       index="CSOTR".indexOf(page.scene.id[0]);
       const [name,task]=steps[index];
       if(index===0&&!drawing.hasAttribute("src"))drawing.src="tour-v3/research/figure-13-print.webp";
-      outgoing=index?heading(steps[index-1][0]):null;
+      outgoing=index===4?heading(steps[3][0]):null;
       incoming=heading(name);
-      field.replaceChildren(...(outgoing?[outgoing]:[grid,drawing]),incoming);
+      if(index>=0&&index<=3){
+        field.replaceChildren(...(index===0?[grid,drawing]:[grid]));
+      } else {
+        field.replaceChildren(outgoing,incoming);
+      }
       strap.textContent=index===0?"Staff House   /   A proposal in four steps":index===4?"Epilogue   /   Staff House":"Design method   /   "+String(index+1).padStart(2,"0")+" of 04";
       note.textContent=task;
     } else stage.replaceChildren();
@@ -671,14 +675,62 @@ export function createEditorialStage(tour) {
       drawing.style.transform = `translateX(${((1 - settle) * 4).toFixed(2)}%)`;
       note.style.opacity = String(ramp(localScene, cRead - 0.1, cRead + 0.85));
       strap.textContent = settle > 0.65 ? "01  /  Collection" : "Staff House   /   A proposal in four steps";
+    } else if (index >= 1 && index <= 3) {
+      // Continuous C -> S -> O -> T typographic baton-pass on the exact same 4-column grid:
+      // 1) 0.08..0.85s: Previous word shrinks suffix (1.0 -> 0.24) & glides from left margin back to its home column
+      // 2) 0.72..1.42s: All other 3 letters (C S O T + small baseline suffixes) reappear in parallel
+      // 3) 1.38..2.12s: Red baton passes (prev red -> charcoal, next charcoal -> red) synced to "Next is Selection/Organisation/Transformation."
+      // 4) 2.15..2.85s: Other 3 letters fade out while next initial glides smoothly to the left margin
+      // 5) 2.55..3.55s: Next small baseline suffix blooms smoothly up (0.24 -> 1.0) + subtitle fades in
+      const prev = index - 1;
+      const curr = index;
+      const shrinkP   = reduced ? 1 : ramp(t, 0.08, 0.85);
+      const reappearP = reduced ? 1 : ramp(t, 0.72, 1.42);
+      const batonP    = reduced ? 1 : ramp(t, 1.38, 2.12);
+      const isolateP  = reduced ? 1 : ramp(t, 2.15, 2.85);
+      const bloomP    = reduced ? 1 : ramp(t, 2.55, 3.55);
+      grid.style.opacity = "1";
+
+      const mixCol = (p) => {
+        const r = Math.round(22 + (194 - 22) * p);
+        const g = Math.round(22 + (66 - 22) * p);
+        const b = Math.round(21 + (46 - 21) * p);
+        return `rgb(${r},${g},${b})`;
+      };
+
+      letters.forEach(({cell, init, rest}, i) => {
+        cell.style.transformOrigin = "left center";
+        rest.style.opacity = "1";
+        rest.style.clipPath = "none";
+
+        if (i === prev) {
+          cell.style.opacity = String(1 - isolateP);
+          init.style.color = mixCol(1 - batonP);
+          const xPct = -prev * 100 * (1 - shrinkP);
+          cell.style.transform = `translateX(${xPct.toFixed(2)}%)`;
+          const sc = 1 - 0.76 * shrinkP;
+          rest.style.transform = `translateX(${(shrinkP * 4).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+        } else if (i === curr) {
+          cell.style.opacity = String(reappearP);
+          init.style.color = mixCol(batonP);
+          const xPct = -curr * 100 * isolateP;
+          cell.style.transform = `translateX(${xPct.toFixed(2)}%)`;
+          const sc = 0.24 + 0.76 * bloomP;
+          rest.style.transform = `translateX(${((1 - bloomP) * 4).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+        } else {
+          cell.style.opacity = String(reappearP * (1 - isolateP));
+          init.style.color = "#161615";
+          cell.style.transform = "";
+          rest.style.transform = "translateX(4px) scale(0.24)";
+        }
+      });
+      note.style.opacity = String(bloomP);
     } else {
-      // Same signature logic for S00, O00, T00, R00:
-      // Outgoing suffix shrinks smoothly down to bottom-right foot (1.0 -> 0.24) & fades out;
-      // Incoming red initial appears with small baseline suffix that blooms smoothly up (0.24 -> 1.0) to full height!
-      const collapse = reduced ? 1 : ramp(t, .20, 1.45);
-      const swap     = reduced ? 1 : ramp(t, 1.35, 2.05);
-      const popIn    = reduced ? 1 : ramp(t, 1.85, 2.55);
-      const bloom    = reduced ? 1 : ramp(t, 2.25, 3.65);
+      // R00 Epilogue: Renderings
+      const collapse = reduced ? 1 : ramp(t, .15, 1.15);
+      const swap     = reduced ? 1 : ramp(t, 1.05, 1.75);
+      const popIn    = reduced ? 1 : ramp(t, 1.55, 2.25);
+      const bloom    = reduced ? 1 : ramp(t, 1.95, 3.25);
 
       outgoing.style.opacity = String(1 - swap);
       const outSc = 1 - 0.76 * collapse;

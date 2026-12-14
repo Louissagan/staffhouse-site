@@ -333,9 +333,9 @@ export function createEditorialStage(tour) {
         briefMarks.forEach(m=>{m.el.style.opacity="0";m.el.style.transform="scaleX(0)";});
       } else {
         const z=reduced?1:ramp(time-page.at,0,1.45);
-        const sc=1+(targetScale-1)*z;
-        const tx=(sw/2-fx*sc)*z;
-        const ty=(sh/2-fy*sc)*z;
+        const sc=Math.pow(targetScale,z);
+        const tx=fx+(sw/2-fx)*z-fx*sc;
+        const ty=fy+(sh/2-fy)*z-fy*sc;
         briefCam.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
         bp1.style.opacity=String(Math.max(0,1-z*1.4));
         const maskP=ramp(z,.18,.95);

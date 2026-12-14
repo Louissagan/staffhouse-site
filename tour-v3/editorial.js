@@ -53,7 +53,43 @@ export function createEditorialStage(tour) {
   const imageWindow=element("div","study-window");
   const priorDrawing=element("img","prior-drawing");
   priorDrawing.alt="";priorDrawing.setAttribute("aria-hidden","true");
-  imageWindow.append(priorDrawing,detail);figure.append(imageWindow,caption);
+  const briefStage=element("div","brief-stage");
+  briefStage.hidden=true;
+  const briefSpread=element("div","brief-spread");
+  const bp1=element("div","brief-page");
+  const bp1Img=element("img","");bp1Img.src="tour-v3/plates/brief-official-1.webp";bp1Img.alt="Staff House: Programme · Page 1";
+  bp1.append(bp1Img);
+  const bp2=element("div","brief-page");
+  const bp2Img=element("img","");bp2Img.src="tour-v3/plates/brief-official-2.webp";bp2Img.alt="Staff House: Programme · Page 2";
+  const briefBox=element("div","brief-focus-box");
+  bp2.append(bp2Img,briefBox);
+  briefSpread.append(bp1,bp2);
+  const briefZoom=element("div","brief-zoom");
+  const bzImg=element("img","");bzImg.src="tour-v3/plates/brief-official-2-zoom.webp";bzImg.alt="Programme requirements detail";
+  const briefLines=element("div","brief-lines");
+  const briefMarks=[
+    {x:55.07,y:18.53,w:40.80,h:11.88,a:13.8,b:15.1},
+    {x:3.57,y:30.37,w:15.18,h:11.88,a:15.1,b:15.8},
+    {x:74.75,y:42.21,w:21.12,h:11.88,a:18.6,b:19.6},
+    {x:3.57,y:54.22,w:25.32,h:11.88,a:19.6,b:20.4},
+    {x:30.23,y:54.22,w:15.40,h:11.88,a:20.5,b:21.4},
+    {x:46.97,y:54.22,w:6.58,h:11.88,a:21.5,b:22.2},
+    {x:68.26,y:54.22,w:25.09,h:11.88,a:22.3,b:23.6},
+    {x:54.89,y:54.22,w:12.04,h:11.88,a:24.0,b:24.9},
+    {x:3.57,y:66.06,w:10.66,h:11.88,a:25.0,b:25.9},
+    {x:26.75,y:89.75,w:52.78,h:11.88,a:26.5,b:29.1},
+  ].map(m=>{
+    const el=element("div","brief-hl");
+    el.style.left=m.x+"%";
+    el.style.top=(m.y-m.h+0.8)+"%";
+    el.style.width=m.w+"%";
+    el.style.height=m.h+"%";
+    briefLines.append(el);
+    return {...m,el};
+  });
+  briefZoom.append(bzImg,briefLines);
+  briefStage.append(briefSpread,briefZoom);
+  imageWindow.append(priorDrawing,detail,briefStage);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
@@ -69,12 +105,19 @@ export function createEditorialStage(tour) {
       credit.textContent=study.credit||page.scene.chapter+" / "+page.scene.title;
       title.textContent=study.heading;
       reading.textContent=study.note;
-      detail.src=page.image;
-      const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
-      priorDrawing.hidden=!sameSeries;
-      if(sameSeries)priorDrawing.src=previous.image;
-      detail.style.opacity="1";
-      detail.alt=study.sheet;
+      const isBrief=Boolean(page.briefStage);
+      briefStage.hidden=!isBrief;
+      detail.hidden=isBrief;
+      if(!isBrief){
+        detail.src=page.image;
+        const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
+        priorDrawing.hidden=!sameSeries;
+        if(sameSeries)priorDrawing.src=previous.image;
+        detail.style.opacity="1";
+        detail.alt=study.sheet;
+      } else {
+        priorDrawing.hidden=true;
+      }
       const sourceLinks=element("span","study-links");
       if(page.analysis){
         const full=element("a","analysis-full","Full diagram ↗");full.href=page.analysis.full;
@@ -100,6 +143,33 @@ export function createEditorialStage(tour) {
       const opacity=reduced?1:.72+.28*ramp(time-page.at,0,.42);
       detail.style.opacity=String(opacity);
       priorDrawing.style.opacity=reduced?"0":String(.28*(1-ramp(time-page.at,0,.42)));
+    }
+    if(page.briefStage){
+      const local=time-page.scene.start;
+      if(page.briefStage==="spread"){
+        const boxP=reduced?1:ramp(time,page.end-2.4,page.end-.6);
+        briefSpread.style.opacity="1";
+        briefSpread.style.transform="scale(1)";
+        bp1.style.opacity="1";
+        briefBox.style.opacity=String(boxP);
+        briefZoom.style.opacity="0";
+        briefZoom.style.transform="scale(.86)";
+        briefMarks.forEach(m=>{m.el.style.opacity="0";m.el.style.transform="scaleX(0)";});
+      } else {
+        const z=reduced?1:ramp(time-page.at,0,1.25);
+        briefSpread.style.opacity=String(Math.max(0,1-z*1.15));
+        briefSpread.style.transform="scale("+(1+z*1.15)+")";
+        bp1.style.opacity=String(Math.max(0,1-z*1.6));
+        briefBox.style.opacity="1";
+        briefZoom.style.opacity=String(z);
+        briefZoom.style.transform="scale("+(.88+.12*z)+")";
+        briefMarks.forEach(m=>{
+          const p=reduced?Number(local>=m.a):ramp(local,m.a,m.b);
+          m.el.style.opacity=String(p>0.01?1:0);
+          m.el.style.transform="scaleX("+p+")";
+        });
+      }
+      return;
     }
     if(page.layout!=="chapter")return;
     const elapsed=Math.max(0,time-page.at);

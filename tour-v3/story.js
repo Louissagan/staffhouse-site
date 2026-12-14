@@ -127,10 +127,11 @@ export const scenes = [
         "subject": "MA Architecture and Adaptive Reuse · Programme Brief",
         "image": "tour-v3/plates/brief-official-1.webp",
         "layout": "research",
+        "briefStage": "spread",
         "study": {
           "heading": "The Future of the Already Built",
           "note": "Adaptation is an opportunity to reorder both architectural space and how people operate within the building.",
-          "sheet": "Staff House: Programme · Page 1",
+          "sheet": "Staff House: Programme · Pages 1–2",
           "original": "tour-v3/plates/brief-official-1.webp",
           "credit": "MSA · MA Architecture and Adaptive Reuse 2026-7"
         },
@@ -139,12 +140,13 @@ export const scenes = [
       {
         "key": "C01-02",
         "subject": "Headquarters for the Preservation of the UMIST Campus",
-        "image": "tour-v3/plates/brief-official-2.webp",
+        "image": "tour-v3/plates/brief-official-2-zoom.webp",
         "layout": "research",
+        "briefStage": "zoom",
         "study": {
           "heading": "Shared and flexible programme",
           "note": "Small-cohort lectures, seminars, offices, exhibition space, café and shop—with activities sharing spaces.",
-          "sheet": "Staff House: Programme · Page 2",
+          "sheet": "Staff House: Programme · Key Requirements",
           "original": "tour-v3/plates/brief-official-2.webp",
           "credit": "MSA · MA Architecture and Adaptive Reuse 2026-7"
         },

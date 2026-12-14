@@ -69,9 +69,10 @@
 
 /* C05-02 Frontal photo -> red circular-to-rectangular guide lines -> continuous morph to figure-34 */
 .column-stage{position:relative;width:min(100cqw,calc(100cqh * 1501 / 1019));height:auto;aspect-ratio:1501/1019;background:#ffffff;overflow:hidden}
-.column-stage[hidden],.urban-stage[hidden],.context-stage[hidden],.grow-stage[hidden],.archive-stage[hidden],.compare-stage[hidden],.triptych-stage[hidden],.social-stage[hidden]{display:none!important}
-.column-stage img,.column-stage svg,.urban-stage img,.urban-stage svg,.context-stage img,.context-stage svg,.grow-stage img,.grow-stage svg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;will-change:opacity,transform}
-.column-stage svg,.urban-stage svg,.context-stage svg,.grow-stage svg{pointer-events:none}
+.column-stage[hidden],.urban-stage[hidden],.context-stage[hidden],.grow-stage[hidden],.archive-stage[hidden],.compare-stage[hidden],.triptych-stage[hidden],.social-stage[hidden],.medlock-stage[hidden]{display:none!important}
+.column-stage img,.column-stage svg,.urban-stage img,.urban-stage svg,.context-stage img,.context-stage svg,.grow-stage img,.grow-stage svg,.medlock-stage img,.medlock-stage svg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;will-change:opacity,transform}
+.column-stage svg,.urban-stage svg,.context-stage svg,.grow-stage svg,.medlock-stage svg{pointer-events:none}
+.medlock-stage{position:relative;width:min(100cqw,calc(100cqh * 1024 / 835));height:auto;aspect-ratio:1024/835;background:#ffffff;overflow:hidden}
 .urban-stage,.context-stage{position:relative;width:min(100cqw,calc(100cqh * 1910 / 1352));height:auto;aspect-ratio:1910/1352;background:#ffffff;overflow:hidden}
 .grow-stage{position:relative;width:min(100cqw,calc(100cqh * 1911 / 763));height:auto;aspect-ratio:1911/763;background:#ffffff;overflow:hidden}
 .compare-stage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(6px,1vh,11px) clamp(14px,2vw,28px);width:min(100%,1340px);height:100%;margin:0 auto;padding-top:clamp(18px,2.4vh,26px);box-sizing:border-box;background:#ffffff}

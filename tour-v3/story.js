@@ -677,7 +677,7 @@ export const scenes = [
     "id": "S02",
     "chapter": "Selection",
     "start": 225.0156,
-    "end": 276.8926,
+    "end": 293.8141,
     "title": "Selection and Design Position",
     "cues": [
       {
@@ -706,37 +706,49 @@ export const scenes = [
       },
       {
         "start": 21.503,
-        "end": 24.612,
-        "text": "Third, tracing the culverted River Medlock’s truncated bend",
-        "zh": "第三，追溯被涵道截断的梅德洛克河弯道，"
+        "end": 30.04,
+        "text": "Third, look beneath the campus: historical maps from 1848 to 1972 show the open River Medlock once winding directly through this site.",
+        "zh": "第三，向场地地下追溯：对照 1848 至 1972 年历史地图，曾经的露天梅德洛克河正从这片校园蜿蜒穿过。"
       },
       {
-        "start": 24.612,
-        "end": 28.327,
-        "text": "translates hidden water memory into the S-curved south-western garden.",
-        "zh": "将隐没的水系记忆转化为西南侧 S 形花园。"
+        "start": 30.04,
+        "end": 35.003,
+        "text": "In the July 1963 development plan, that open surface river was erased—",
+        "zh": "而在 1963 年 7 月的规划图中，原本流经地表的河道被彻底抹去——"
       },
       {
-        "start": 28.608,
-        "end": 32.6,
+        "start": 35.003,
+        "end": 39.34,
+        "text": "diverted underground into the Medlock Culvert cutting along the eastern edge.",
+        "zh": "改道转入地下，沿着东侧边缘穿入拉直的梅德洛克涵道。"
+      },
+      {
+        "start": 39.34,
+        "end": 45.249,
+        "text": "Capturing that truncated bend translates hidden water memory directly into our S-curved south-western garden.",
+        "zh": "我们提取这段被截断的水系记忆，直接转化为西南侧 S 形花园的几何曲线。"
+      },
+      {
+        "start": 45.529,
+        "end": 49.521,
         "text": "Fourth, green continuity balances the hard northern plaza",
         "zh": "第四，绿廊延续策略将硬质北广场"
       },
       {
-        "start": 32.6,
-        "end": 36.899,
+        "start": 49.521,
+        "end": 53.82,
         "text": "with soft terraced planting, mature trees, and an accessible roof deck.",
         "zh": "与柔性的台地花园、保留乔木及屋顶露台串联成一体。"
       },
       {
-        "start": 37.179,
-        "end": 44.033,
+        "start": 54.1,
+        "end": 60.954,
         "text": "With the concrete frame and eastern core retained—and only the aged curtain wall and semi-circular stair removed—",
         "zh": "在完整保留原有混凝土框架与东侧交通核、仅拆除老旧幕墙与半圆形楼梯的前提下，"
       },
       {
-        "start": 44.033,
-        "end": 51.227,
+        "start": 60.954,
+        "end": 68.148,
         "text": "a suspended glass-and-steel envelope turns those five moves into a luminous campus anchor, ready to explore in Organisation.",
         "zh": "全新的悬吊玻璃钢构幕墙将这五项策略凝练为通透的校园锚点，接下来我们将在 Organisation 中进入三维模型逐步展开。"
       }
@@ -764,18 +776,39 @@ export const scenes = [
         "offset": 12.703
       },
       {
+        "key": "S02-04A",
+        "subject": "1848–1972 · Historic Open River Medlock over UMIST",
+        "image": "tour-v3/plates/o03-medlock-1848-1972.webp",
+        "layout": "plate",
+        "offset": 21.503
+      },
+      {
+        "key": "S02-04B",
+        "subject": "July 1963 · Surface River Erased → Medlock Culvert Underground",
+        "image": "tour-v3/plates/o03-medlock-1963-culvert.webp",
+        "layout": "research",
+        "medlockStage": true,
+        "study": {
+          "heading": "Surface river erased, culvert buried",
+          "note": "July 1963 M.C.O.S.T. Plan No. 3 showing the diversion into the Medlock Culvert.",
+          "sheet": "M.C.O.S.T. Plan No. 3 · July 1963",
+          "original": "tour-v3/plates/o03-medlock-1963-culvert.webp"
+        },
+        "offset": 30.04
+      },
+      {
         "key": "S02-04",
         "subject": "04 · Water Memory · Medlock Culvert (Placeholder)",
         "image": "tour-v3/analysis/sel-04-medlock.svg",
         "layout": "plate",
-        "offset": 21.503
+        "offset": 39.34
       },
       {
         "key": "S02-05",
         "subject": "05 · Green & Open Space Continuity (Placeholder)",
         "image": "tour-v3/analysis/sel-05-green.svg",
         "layout": "plate",
-        "offset": 28.608
+        "offset": 45.529
       },
       {
         "key": "S02-06",
@@ -783,7 +816,7 @@ export const scenes = [
         "image": "tour-v3/renders/EXT-14.webp",
         "layout": "photo",
         "renderSlot": "EXT-14",
-        "offset": 37.179
+        "offset": 54.1
       },
       {
         "key": "S02-07",
@@ -791,15 +824,15 @@ export const scenes = [
         "image": "tour-v3/renders/EXT-06.webp",
         "layout": "photo",
         "renderSlot": "EXT-06",
-        "offset": 44.033
+        "offset": 60.954
       }
     ]
   },
   {
     "id": "O00",
     "chapter": "Organisation",
-    "start": 276.8926,
-    "end": 281.8478,
+    "start": 293.8141,
+    "end": 298.7693,
     "title": "Organisation",
     "cues": [
       {
@@ -822,8 +855,8 @@ export const scenes = [
   {
     "id": "O01",
     "chapter": "Organisation",
-    "start": 281.8478,
-    "end": 308.1523,
+    "start": 298.7693,
+    "end": 325.0738,
     "title": "Urban Movement",
     "cues": [
       {
@@ -960,8 +993,8 @@ export const scenes = [
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 308.1523,
-    "end": 326.763,
+    "start": 325.0738,
+    "end": 343.6845,
     "title": "Northern Plaza",
     "cues": [
       {
@@ -1026,78 +1059,40 @@ export const scenes = [
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 326.763,
-    "end": 359.3532,
+    "start": 343.6845,
+    "end": 367.0251,
     "title": "Southwestern Plaza",
     "cues": [
       {
         "start": 0.4,
-        "end": 3.842,
-        "text": "Step round to the south-west and the pace changes completely.",
-        "zh": "转到西南侧，空间节奏随之放缓。"
+        "end": 7.035,
+        "text": "Turning to the south-west, the culverted River Medlock curve we traced in Selection translates directly into the geometry of the garden.",
+        "zh": "转到西南侧，我们在 Selection 中追溯的梅德洛克河涵道曲线，直接化作了这片花园的平面几何。"
       },
       {
-        "start": 4.122,
-        "end": 9.142,
-        "text": "Comparing the 1848 Ordnance Survey map with the 1972 UMIST campus",
-        "zh": "对照 1848 年历史地图与 1972 年 UMIST 校园肌理，"
+        "start": 7.315,
+        "end": 14.938,
+        "text": "Designed for slower city visitors arriving from the south, its S-curved seating terraces and planting gently slow the pace before the building.",
+        "zh": "它面向从南侧而来的城市访客，以 S 形台地坐阶与绿植放缓步调。"
       },
       {
-        "start": 9.142,
-        "end": 11.914,
-        "text": "shows the open River Medlock looping right around this site.",
-        "zh": "可以看到当年的梅德洛克河曾在此蜿蜒环绕。"
-      },
-      {
-        "start": 12.194,
-        "end": 18.771,
-        "text": "Then look at the July 1963 development plan: the straight Medlock Culvert slices cleanly across the northeast,",
-        "zh": "再看 1963 年 7 月的规划图：拉直的梅德洛克涵道从东北切过，"
-      },
-      {
-        "start": 18.771,
-        "end": 22.211,
-        "text": "leaving a truncated curve of the former meander beside Staff House.",
-        "zh": "在 Staff House 旁留下一段被截断的弯曲河道。"
-      },
-      {
-        "start": 22.492,
-        "end": 26.524,
-        "text": "That truncated bend is the direct inspiration for our south-western garden—",
-        "zh": "正是这一节被涵道截断的曲线，成为西南花园的直接设计灵感——"
-      },
-      {
-        "start": 26.524,
-        "end": 31.941,
-        "text": "translating hidden water memory into S-curved seating terraces and a gentler path past the café.",
-        "zh": "将隐没的水系记忆转化为 S 形台地坐阶与通往咖啡馆的舒缓路径。"
+        "start": 15.218,
+        "end": 22.691,
+        "text": "From that garden, visitors step directly into the ground-floor café and shop—anchoring the public threshold of the Visitor Box.",
+        "zh": "访客穿过花园便可直接步入首层咖啡厅与商店，自然开启访客盒子的公共界面。"
       }
     ],
     "pages": [
       {
         "key": "O03-01",
-        "subject": "1848–1972 · Historic River Medlock over UMIST",
-        "image": "tour-v3/plates/o03-medlock-1848-1972.webp",
+        "subject": "R04 P02 Ground Floor · S-Curved South-Western Garden & Café Edge",
+        "image": "tour-v3/plates/r04-p02-ground.webp",
         "layout": "plate",
         "offset": 0
       },
       {
         "key": "O03-02",
-        "subject": "July 1963 · M.C.O.S.T. Plan No. 3 (Medlock Culvert)",
-        "image": "tour-v3/plates/o03-medlock-1963-culvert.webp",
-        "layout": "plate",
-        "offset": 12.194
-      },
-      {
-        "key": "O03-03",
-        "subject": "R04 P02 Ground Floor · Truncated curve to SW garden",
-        "image": "tour-v3/plates/r04-p02-ground.webp",
-        "layout": "plate",
-        "offset": 22.492
-      },
-      {
-        "key": "O03-04",
-        "subject": "Live 3D · South-western garden & café edge",
+        "subject": "Live 3D · South-Western Garden & Orange Visitor Route",
         "image": "tour-v3/plates/cam-rear.webp",
         "motion": {
           "orbit": {
@@ -1118,15 +1113,21 @@ export const scenes = [
             "secondary"
           ]
         },
-        "offset": 26.524
+        "offset": 7.315
+      },
+      {
+        "key": "O03-03",
+        "subject": "South-Western Garden Approach & Café Threshold · Blender Render",
+        "image": "tour-v3/renders/EXT-19.webp",
+        "offset": 15.218
       }
     ]
   },
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 359.3532,
-    "end": 397.8992,
+    "start": 367.0251,
+    "end": 405.5712,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
@@ -1240,8 +1241,8 @@ export const scenes = [
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 397.8992,
-    "end": 426.438,
+    "start": 405.5712,
+    "end": 434.1099,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1327,8 +1328,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 426.438,
-    "end": 457.8808,
+    "start": 434.1099,
+    "end": 465.5527,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1444,8 +1445,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 457.8808,
-    "end": 482.8278,
+    "start": 465.5527,
+    "end": 490.4997,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1560,8 +1561,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 482.8278,
-    "end": 511.5368,
+    "start": 490.4997,
+    "end": 519.2087,
     "title": "Student Programme",
     "cues": [
       {
@@ -1677,8 +1678,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 511.5368,
-    "end": 536.5935,
+    "start": 519.2087,
+    "end": 544.2654,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1794,8 +1795,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 536.5935,
-    "end": 555.9624,
+    "start": 544.2654,
+    "end": 563.6344,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1900,8 +1901,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 555.9624,
-    "end": 560.8977,
+    "start": 563.6344,
+    "end": 568.5696,
     "title": "Transformation",
     "cues": [
       {
@@ -1924,8 +1925,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 560.8977,
-    "end": 598.1367,
+    "start": 568.5696,
+    "end": 605.8086,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -2033,8 +2034,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 598.1367,
-    "end": 624.3108,
+    "start": 605.8086,
+    "end": 631.9828,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -2105,8 +2106,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 624.3108,
-    "end": 652.4505,
+    "start": 631.9828,
+    "end": 660.1224,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -2185,8 +2186,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 652.4505,
-    "end": 679.0936,
+    "start": 660.1224,
+    "end": 686.7655,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -2248,8 +2249,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 679.0936,
-    "end": 709.578,
+    "start": 686.7655,
+    "end": 717.2499,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2367,8 +2368,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 709.578,
-    "end": 774.5864,
+    "start": 717.2499,
+    "end": 782.2583,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2556,8 +2557,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 774.5864,
-    "end": 779.2423,
+    "start": 782.2583,
+    "end": 786.9142,
     "title": "Renderings",
     "cues": [
       {
@@ -2580,8 +2581,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 779.2423,
-    "end": 803.7423,
+    "start": 786.9142,
+    "end": 811.4142,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2658,8 +2659,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 803.7423,
-    "end": 832.7423,
+    "start": 811.4142,
+    "end": 840.4142,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2744,8 +2745,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 832.7423,
-    "end": 849.2424,
+    "start": 840.4142,
+    "end": 856.9143,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2801,8 +2802,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 849.2424,
-    "end": 876.9641,
+    "start": 856.9143,
+    "end": 884.636,
     "title": "Conclusion",
     "cues": [
       {

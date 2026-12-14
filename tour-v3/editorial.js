@@ -323,6 +323,51 @@ export function createEditorialStage(tour) {
   socPhotosCol.append(socPhotosHead,socGrid);
   socialStage.append(socPlanCol,socPhotosCol);
 
+  // S02-04B Animated 1963 Medlock Culvert map: Blue historic open river traces across campus -> erases away -> Magenta underground culvert draws along the 1963 tunnel
+  const medStage=element("div","medlock-stage");
+  medStage.hidden=true;
+  const medImg=element("img","");
+  medImg.src="tour-v3/plates/o03-medlock-1963-culvert.webp";
+  medImg.alt="July 1963 M.C.O.S.T. Plan No. 3 showing Medlock Culvert diversion";
+  medImg.loading="eager";
+  const medSvg=document.createElementNS(NS,"svg");
+  medSvg.setAttribute("viewBox","0 0 1024 835");
+  medSvg.setAttribute("preserveAspectRatio","xMidYMid meet");
+  const blueD="M 360 212 C 344 244, 314 272, 275 296 C 248 314, 248 338, 276 356 C 300 374, 298 394, 274 418 C 254 440, 272 476, 312 492 C 348 506, 376 476, 404 484 C 430 492, 444 522, 482 536 C 514 546, 538 550, 558 566";
+  const magD="M 360 212 L 432 298 L 496 382 C 516 408, 524 432, 514 446 C 502 462, 474 472, 474 488 C 474 504, 496 518, 526 540 L 558 566";
+  medSvg.innerHTML=`
+    <path d="M 284 138 C 288 176, 318 190, 360 212" fill="none" stroke="#1d82eb" stroke-width="6.5" stroke-linecap="round" opacity=".52"/>
+    <path d="M 558 566 C 546 592, 502 622, 464 652" fill="none" stroke="#1d82eb" stroke-width="6.5" stroke-linecap="round" opacity=".52"/>
+    <path id="med-ghost" d="${blueD}" fill="none" stroke="#1d82eb" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 9" opacity="0"/>
+    <path id="med-blue" d="${blueD}" fill="none" stroke="#1d82eb" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
+    <path id="med-mag-glow" d="${magD}" fill="none" stroke="#e11d74" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+    <path id="med-mag" d="${magD}" fill="none" stroke="#d81b76" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="med-site" opacity="0">
+      <circle cx="305" cy="395" r="8.5" fill="#c83520" stroke="#ffffff" stroke-width="2.5"/>
+      <rect x="136" y="381" width="154" height="28" rx="4" fill="#181816" fill-opacity=".90"/>
+      <text x="213" y="400" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="13" letter-spacing=".8" fill="#ffffff">4 · STAFF HOUSE</text>
+    </g>
+    <g id="med-leg-blue" opacity="0">
+      <rect x="614" y="170" width="306" height="34" rx="5" fill="#1d82eb" fill-opacity=".94"/>
+      <circle cx="632" cy="187" r="5" fill="#ffffff"/>
+      <text id="med-leg-blue-t" x="646" y="192" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="13" letter-spacing=".6" fill="#ffffff">HISTORIC SURFACE RIVER MEDLOCK</text>
+      <line id="med-leg-strike" x1="644" y1="187" x2="906" y2="187" stroke="#ffffff" stroke-width="2.4" opacity="0"/>
+    </g>
+    <g id="med-leg-mag" opacity="0">
+      <rect x="614" y="212" width="306" height="34" rx="5" fill="#d81b76" fill-opacity=".95"/>
+      <circle cx="632" cy="229" r="5" fill="#ffffff"/>
+      <text x="646" y="234" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="13" letter-spacing=".6" fill="#ffffff">1963 MEDLOCK CULVERT (BURIED)</text>
+    </g>`;
+  const medBlue=medSvg.querySelector("#med-blue");
+  const medGhost=medSvg.querySelector("#med-ghost");
+  const medMag=medSvg.querySelector("#med-mag");
+  const medMagGlow=medSvg.querySelector("#med-mag-glow");
+  const medSite=medSvg.querySelector("#med-site");
+  const medLegBlue=medSvg.querySelector("#med-leg-blue");
+  const medLegStrike=medSvg.querySelector("#med-leg-strike");
+  const medLegMag=medSvg.querySelector("#med-leg-mag");
+  medStage.append(medImg,medSvg);
+
   // C04-01 2x2 true 1:1 scale Original (1959) vs Extension (1965) Plan & West Elevation comparison board
   const cmpStage=element("div","compare-stage");
   cmpStage.hidden=true;
@@ -380,7 +425,7 @@ export function createEditorialStage(tour) {
     return {col,im,scrim,stamp};
   });
 
-  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,socialStage,cmpStage,tripStage);figure.append(imageWindow,caption);
+  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,socialStage,medStage,cmpStage,tripStage);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
@@ -403,6 +448,7 @@ export function createEditorialStage(tour) {
       const isGrow=Boolean(page.growStage);
       const isArch=Boolean(page.archiveStage);
       const isSoc=Boolean(page.socialStage);
+      const isMed=Boolean(page.medlockStage);
       const isCmp=Boolean(page.compareStage);
       const isTrip=Boolean(page.triptychStage);
       briefStage.hidden=!isBrief;
@@ -412,10 +458,11 @@ export function createEditorialStage(tour) {
       growStage.hidden=!isGrow;
       archStage.hidden=!isArch;
       socialStage.hidden=!isSoc;
+      medStage.hidden=!isMed;
       cmpStage.hidden=!isCmp;
       tripStage.hidden=!isTrip;
-      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isSoc||isCmp||isTrip;
-      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isSoc&&!isCmp&&!isTrip){
+      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isSoc||isMed||isCmp||isTrip;
+      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isSoc&&!isMed&&!isCmp&&!isTrip){
         detail.src=page.image;
         const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
         priorDrawing.hidden=!sameSeries;
@@ -612,6 +659,37 @@ export function createEditorialStage(tour) {
         c.card.style.opacity=String(cp);
         c.card.style.transform=`translateY(${((1-cp)*12).toFixed(1)}px)`;
       });
+      return;
+    }
+    if(page.medlockStage){
+      const local=Math.max(0,time-page.at);
+      const blueLen=medBlue.getTotalLength?medBlue.getTotalLength():620;
+      const magLen=medMag.getTotalLength?medMag.getTotalLength():480;
+      // 0.15..2.3s: Blue historic open river traces across campus past Staff House
+      // 2.9..5.1s: Blue surface river erases cleanly from upstream to downstream (leaving faint dashed ghost)
+      // 4.3..7.0s: Magenta 1963 Medlock Culvert draws sharply along the underground tunnel path
+      const drawB=reduced?0:ramp(local,.15,2.25);
+      const eraseB=reduced?1:ramp(local,2.95,5.15);
+      const drawM=reduced?1:ramp(local,4.35,7.05);
+      medSite.style.opacity=String(reduced?1:ramp(local,.15,.65));
+      medBlue.style.strokeDasharray=`${blueLen.toFixed(1)} ${blueLen.toFixed(1)}`;
+      if(eraseB<=0){
+        medBlue.style.strokeDashoffset=String((blueLen*(1-drawB)).toFixed(1));
+        medBlue.style.opacity=String((.88*Math.min(1,drawB*2)).toFixed(3));
+      } else {
+        medBlue.style.strokeDashoffset=String((-blueLen*eraseB).toFixed(1));
+        medBlue.style.opacity=String((.88*(1-eraseB*.92)).toFixed(3));
+      }
+      medGhost.style.opacity=String((.20*eraseB).toFixed(3));
+      medLegBlue.style.opacity=String(reduced?.45:(ramp(local,.15,.55)*(1-eraseB*.52)).toFixed(3));
+      medLegStrike.style.opacity=String(reduced?1:ramp(local,3.4,4.2));
+      medMag.style.strokeDasharray=`${magLen.toFixed(1)} ${magLen.toFixed(1)}`;
+      medMag.style.strokeDashoffset=String((magLen*(1-drawM)).toFixed(1));
+      medMag.style.opacity=String((drawM>0?.95:0));
+      medMagGlow.style.strokeDasharray=`${magLen.toFixed(1)} ${magLen.toFixed(1)}`;
+      medMagGlow.style.strokeDashoffset=String((magLen*(1-drawM)).toFixed(1));
+      medMagGlow.style.opacity=String((.22*drawM).toFixed(3));
+      medLegMag.style.opacity=String(reduced?1:ramp(local,4.4,5.0));
       return;
     }
     if(page.compareStage){

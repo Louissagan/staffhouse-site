@@ -1074,7 +1074,7 @@ export const scenes = [
       {
         "key": "O03-01",
         "subject": "R04 P02 Ground Floor · S-Curved South-Western Garden Plan",
-        "image": "tour-v3/plates/r04-p02-ground.webp",
+        "image": "tour-v3/plates/r04-p02-ground.webp?v=h45",
         "layout": "plate",
         "offset": 0
       },
@@ -1171,7 +1171,7 @@ export const scenes = [
       {
         "key": "O04-01",
         "subject": "R04 S01 Long wing section · 10 ft → −2 ft → 12 ft",
-        "image": "tour-v3/plates/r04-s01-long-section.webp",
+        "image": "tour-v3/plates/r04-s01-long-section.webp?v=h45",
         "layout": "plate",
         "offset": 0
       },
@@ -1197,7 +1197,7 @@ export const scenes = [
       {
         "key": "O04-02",
         "subject": "R04 P02 Ground Floor · 10 ft N/W/S seasonal perimeter",
-        "image": "tour-v3/plates/r04-p02-ground.webp",
+        "image": "tour-v3/plates/r04-p02-ground.webp?v=h45",
         "layout": "plate",
         "offset": 21.384
       },
@@ -1280,7 +1280,7 @@ export const scenes = [
       {
         "key": "O05-01",
         "subject": "Live 3D · Animated section sweep through outer bay",
-        "image": "tour-v3/plates/r04-s01-long-section.webp",
+        "image": "tour-v3/plates/r04-s01-long-section.webp?v=h45",
         "motion": {
           "camera": "section",
           "cut": "x",
@@ -1294,14 +1294,14 @@ export const scenes = [
       {
         "key": "O05-02",
         "subject": "R04 P03 First Floor · +10 ft year-round interior",
-        "image": "tour-v3/plates/r04-p03-first.webp",
+        "image": "tour-v3/plates/r04-p03-first.webp?v=h45",
         "layout": "plate",
         "offset": 5.24
       },
       {
         "key": "O05-03",
         "subject": "R04 S02 Short wing section · 2F–3F +5 ft void & nodes",
-        "image": "tour-v3/plates/r04-s02-short-section.webp",
+        "image": "tour-v3/plates/r04-s02-short-section.webp?v=h45",
         "layout": "plate",
         "offset": 14.779
       },
@@ -1407,7 +1407,7 @@ export const scenes = [
       {
         "key": "O06-03",
         "subject": "R04 P05 Third Floor · Hall, gallery & lecture theatre",
-        "image": "tour-v3/plates/r04-p05-third.webp",
+        "image": "tour-v3/plates/r04-p05-third.webp?v=h45",
         "layout": "plate",
         "offset": 17.692
       },
@@ -1639,7 +1639,7 @@ export const scenes = [
       {
         "key": "O08-03",
         "subject": "R04 P04 Second Floor · Workshops & open studios",
-        "image": "tour-v3/plates/r04-p04-second.webp",
+        "image": "tour-v3/plates/r04-p04-second.webp?v=h45",
         "layout": "plate",
         "offset": 16.485
       },
@@ -1780,7 +1780,7 @@ export const scenes = [
       {
         "key": "O09-04",
         "subject": "R04 P06 Roof garden · Public rooftop terrace",
-        "image": "tour-v3/plates/r04-p06-roof.webp",
+        "image": "tour-v3/plates/r04-p06-roof.webp?v=h45",
         "layout": "plate",
         "offset": 20.826
       }
@@ -2067,7 +2067,7 @@ export const scenes = [
       {
         "key": "T02-01",
         "subject": "R04 E04 North elevation · Expressive perimeter bay",
-        "image": "tour-v3/plates/r04-e04-north.webp",
+        "image": "tour-v3/plates/r04-e04-north.webp?v=h45",
         "layout": "plate",
         "offset": 0
       },

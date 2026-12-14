@@ -197,7 +197,7 @@ export function createEditorialStage(tour) {
   const cLink1=ctxSvg.querySelector("#ctx-link-1"), cLink2=ctxSvg.querySelector("#ctx-link-2"), cLink3=ctxSvg.querySelector("#ctx-link-3");
   ctxStage.append(ctxImg,ctxSvg);
 
-  // C04-02 A frame designed to grow: draw added extension volume on MODEL 01 (left) -> slide right onto MODEL 02 (right)
+  // C04-01 A frame designed to grow: single red extension volume (incl. stair/lift core) drawn on MODEL 01 -> glides cleanly to MODEL 02 (no arrow, no leftover)
   const growStage=element("div","grow-stage");
   growStage.hidden=true;
   const growImg=element("img","");growImg.src="tour-v3/research/figure-33-print.webp";growImg.alt="Two structural states: Original vs After extension";
@@ -207,26 +207,21 @@ export function createEditorialStage(tour) {
   const growVolFaces=`
       <polygon points="280,177 340,144 584,277 658,237 719,271 585,343" fill="#c83520" fill-opacity=".18"/>
       <polygon points="280,177 585,343 585,372 375,257 375,316 280,265" fill="#c83520" fill-opacity=".28"/>
-      <polygon points="585,343 719,271 719,300 585,372" fill="#b42a18" fill-opacity=".36"/>`;
-  const growVolOuter="M 280 265 L 280 177 L 340 144 L 584 277 L 658 237 L 719 271 L 719 300 L 585 372 L 375 257 L 375 316 Z";
-  const growVolInner="M 280 177 L 585 343 L 719 271 M 585 343 L 585 372 M 375 228 L 434 195 M 375 228 L 375 257";
+      <polygon points="585,343 719,271 719,300 585,372" fill="#b42a18" fill-opacity=".36"/>
+      <polygon points="257,151 320,117 341,129 278,163" fill="#c83520" fill-opacity=".20"/>
+      <polygon points="257,151 278,163 278,265 257,253" fill="#c83520" fill-opacity=".30"/>
+      <polygon points="278,163 341,129 341,144 278,177" fill="#b42a18" fill-opacity=".38"/>`;
+  const growVolOuter="M 257 253 L 257 151 L 320 117 L 341 129 L 341 144 L 584 277 L 658 237 L 719 271 L 719 300 L 585 372 L 375 257 L 375 316 L 278 265 Z";
+  const growVolInner="M 257 151 L 278 163 L 341 129 M 278 163 L 278 265 M 278 177 L 585 343 L 719 271 M 585 343 L 585 372 M 375 228 L 434 195 M 375 228 L 375 257";
   growSvg.innerHTML=`
-    <!-- Left MODEL 01: solid red planned extension volume -->
-    <g id="grow-left-fill" opacity="0">${growVolFaces}</g>
-    <path id="grow-left-out" d="${growVolOuter}" fill="none" stroke="#c83520" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="1520" stroke-dashoffset="1520"/>
-    <path id="grow-left-in" d="${growVolInner}" fill="none" stroke="#c83520" stroke-width="2.2" stroke-linejoin="round" opacity="0"/>
-    <!-- Top horizontal transfer arrow -->
-    <path id="grow-arrow" d="M 592 114 L 1204 114" fill="none" stroke="#c83520" stroke-width="3" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620"/>
-    <polygon id="grow-head" points="0,0 -18,-7.5 -13,0 -18,7.5" fill="#c83520" transform="translate(1214,114)" opacity="0"/>
-    <!-- Sliding volume moving from MODEL 01 (left) -> MODEL 02 (right, +928px, +1px) -->
     <g id="grow-mover" opacity="0">
-      ${growVolFaces}
-      <path id="grow-mover-solid" d="${growVolOuter} ${growVolInner}" fill="none" stroke="#c83520" stroke-width="2.8" stroke-linejoin="round"/>
-      <path id="grow-mover-dash" d="${growVolOuter} ${growVolInner}" fill="none" stroke="#c83520" stroke-width="3.2" stroke-dasharray="10 6" stroke-linejoin="round" opacity="0"/>
+      <g id="grow-fill" opacity="0">${growVolFaces}</g>
+      <path id="grow-out-solid" d="${growVolOuter}" fill="none" stroke="#c83520" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="1680" stroke-dashoffset="1680"/>
+      <path id="grow-in-solid" d="${growVolInner}" fill="none" stroke="#c83520" stroke-width="2.2" stroke-linejoin="round" opacity="0"/>
+      <path id="grow-dash" d="${growVolOuter} ${growVolInner}" fill="none" stroke="#c83520" stroke-width="3.2" stroke-dasharray="10 6" stroke-linejoin="round" opacity="0"/>
     </g>`;
-  const gLeftFill=growSvg.querySelector("#grow-left-fill"), gLeftOut=growSvg.querySelector("#grow-left-out"), gLeftIn=growSvg.querySelector("#grow-left-in");
-  const gArrow=growSvg.querySelector("#grow-arrow"), gHead=growSvg.querySelector("#grow-head");
-  const gMover=growSvg.querySelector("#grow-mover"), gMoverSolid=growSvg.querySelector("#grow-mover-solid"), gMoverDash=growSvg.querySelector("#grow-mover-dash");
+  const gMover=growSvg.querySelector("#grow-mover"), gFill=growSvg.querySelector("#grow-fill");
+  const gOutSolid=growSvg.querySelector("#grow-out-solid"), gInSolid=growSvg.querySelector("#grow-in-solid"), gDash=growSvg.querySelector("#grow-dash");
   growStage.append(growImg,growSvg);
 
   // C03-01 Archive folio stack: 7 authentic 1959 Worthington blueprints sliding smoothly onto the desk (no breathing)
@@ -410,26 +405,20 @@ export function createEditorialStage(tour) {
     }
     if(page.growStage){
       const local=Math.max(0,time-page.at);
-      // 0.15..1.35s: draw added extension volume on MODEL 01 (left)
-      // 1.35..2.05s: shoot top red arrow left -> right
-      // 1.65..3.05s: glide volume horizontally (+928px, +1px) from MODEL 01 -> MODEL 02, snapping to dashed red outline
-      // 3.05..end: steady hold (zero breathing/flashing)
+      // 0.15..1.35s: draw single added volume (incl. end stair/lift core) on MODEL 01 (left)
+      // 1.55..2.95s: that exact single volume glides smoothly across (+928px, +1px) to MODEL 02 (left stays clean, no arrow)
+      // 2.65..3.15s: solid outline morphs into crisp red dashed outline locked 1:1 on MODEL 02
       const drawP=reduced?1:ramp(local,.15,1.35);
-      const arrP=reduced?1:ramp(local,1.3,2.05);
-      const moveP=reduced?1:ramp(local,1.65,3.05);
-      const lockP=reduced?1:ramp(local,2.75,3.2);
-      gLeftOut.style.strokeDashoffset=String(1520*(1-drawP));
-      gLeftOut.style.opacity=String(drawP>.02?1:0);
-      gLeftFill.style.opacity=String(ramp(local,.45,1.35));
-      gLeftIn.style.opacity=String(ramp(local,.65,1.35));
-      gArrow.style.strokeDashoffset=String(620*(1-arrP));
-      gArrow.style.opacity=String(arrP>.02?1:0);
-      gHead.style.opacity=String(ramp(arrP,.82,1));
+      const moveP=reduced?1:ramp(local,1.55,2.95);
+      const lockP=reduced?1:ramp(local,2.65,3.15);
       const tx=928*moveP, ty=1*moveP;
       gMover.setAttribute("transform",`translate(${tx.toFixed(1)},${ty.toFixed(1)})`);
-      gMover.style.opacity=String(moveP>.01?1:0);
-      gMoverSolid.style.opacity=String(1-lockP);
-      gMoverDash.style.opacity=String(lockP);
+      gMover.style.opacity=String(drawP>.02?1:0);
+      gFill.style.opacity=String(reduced?1:ramp(local,.45,1.35));
+      gOutSolid.style.strokeDashoffset=String(1680*(1-drawP));
+      gOutSolid.style.opacity=String(1-lockP);
+      gInSolid.style.opacity=String((reduced?1:ramp(local,.65,1.35))*(1-lockP));
+      gDash.style.opacity=String(lockP);
       return;
     }
     if(page.archiveStage){

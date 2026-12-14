@@ -844,30 +844,36 @@ export const scenes = [
     "id": "O01",
     "chapter": "Organisation",
     "start": 301.6035,
-    "end": 327.908,
+    "end": 334.4532,
     "title": "Urban Movement",
     "cues": [
       {
         "start": 0.4,
-        "end": 9.459,
-        "text": "In the live site model, three site approaches do more than organise entry—they slice Staff House vertically into three distinct spatial boxes, each with its own character.",
-        "zh": "在实时场地模型中，三条来路不只是组织出入口——更顺势将 Staff House 竖向切分为三个各自独立、属性鲜明的垂直空间体块（Vertical Boxes）。"
+        "end": 9.337,
+        "text": "First, see how three vertical cuts slice the L-shaped volume into three functional boxes: Visitor on the south-west, Student in the centre, and Staff on the east—",
+        "zh": "先看整个 L 形体量如何被三刀竖向切分为三大功能体块：西南侧的访客盒子、中段的学生盒子，以及东侧的教职工盒子——"
       },
       {
-        "start": 9.739,
-        "end": 15.327,
+        "start": 9.337,
+        "end": 16.005,
+        "text": "with the main circulation core sandwiched right between Visitor and Student, and a red service core dividing students from staff.",
+        "zh": "其中主交通核心恰好夹在访客与学生盒子之间，而红色服务核则将学生区与教职工办公区清晰隔开。"
+      },
+      {
+        "start": 16.285,
+        "end": 21.872,
         "text": "From the north, students arrive down the Butterfly Staircase alongside a parallel step-free ramp.",
         "zh": "北侧，学生沿蝴蝶楼梯步行到达，一侧并行设置无障碍坡道。"
       },
       {
-        "start": 15.607,
-        "end": 20.925,
+        "start": 22.152,
+        "end": 27.47,
         "text": "From the south-west, city visitors curve gently in through a softer garden from the main vehicular road.",
         "zh": "西南侧，城市访客从主车行路一侧经曲线花园舒缓步入。"
       },
       {
-        "start": 21.205,
-        "end": 25.655,
+        "start": 27.75,
+        "end": 32.2,
         "text": "And from the east, staff enter directly through the retained original doorway.",
         "zh": "东侧，教职工直接经保留的原有大门安静进楼。"
       }
@@ -875,28 +881,15 @@ export const scenes = [
     "pages": [
       {
         "key": "O01-01",
-        "subject": "Live 3D · Three user groups, four approaches",
+        "subject": "BIG-Style Massing Diagram · Three Slices, Three Vertical Boxes & Sandwiched Cores",
         "image": "tour-v3/plates/v10-route-main.webp",
-        "motion": {
-          "orbit": {
-            "az": [
-              18,
-              -2
-            ],
-            "el": [
-              28,
-              28
-            ],
-            "dist": [
-              290,
-              270
-            ]
-          },
-          "routes": [
-            "main",
-            "secondary",
-            "end"
-          ]
+        "layout": "research",
+        "zoningStage": true,
+        "study": {
+          "heading": "Three cuts, three vertical boxes",
+          "note": "Animated axonometric slicing of the L-shaped Staff House into Visitor, Student, and Staff Boxes with sandwiched cores.",
+          "sheet": "Organisation · Vertical Box Zoning Diagram",
+          "original": "tour-v3/plates/v10-route-main.webp"
         },
         "offset": 0
       },
@@ -923,7 +916,7 @@ export const scenes = [
             "main"
           ]
         },
-        "offset": 9.739
+        "offset": 16.285
       },
       {
         "key": "O01-03",
@@ -948,7 +941,7 @@ export const scenes = [
             "secondary"
           ]
         },
-        "offset": 15.607
+        "offset": 22.152
       },
       {
         "key": "O01-04",
@@ -974,15 +967,15 @@ export const scenes = [
             "end"
           ]
         },
-        "offset": 21.205
+        "offset": 27.75
       }
     ]
   },
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 327.908,
-    "end": 346.5187,
+    "start": 334.4532,
+    "end": 353.0639,
     "title": "Northern Plaza",
     "cues": [
       {
@@ -1047,8 +1040,8 @@ export const scenes = [
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 346.5187,
-    "end": 369.8593,
+    "start": 353.0639,
+    "end": 376.4044,
     "title": "Southwestern Plaza",
     "cues": [
       {
@@ -1073,9 +1066,19 @@ export const scenes = [
     "pages": [
       {
         "key": "O03-01",
-        "subject": "R04 P02 Ground Floor · S-Curved South-Western Garden Plan",
-        "image": "tour-v3/plates/r04-p02-ground.webp?v=h45",
-        "layout": "plate",
+        "subject": "Live 3D Floor Plan · Ground Floor & S-Curved Garden Edge",
+        "image": "tour-v3/plates/cam-cafe.webp",
+        "motion": {
+          "plan": "G",
+          "showSite": true,
+          "planZoom": 0.9,
+          "routes": [
+            "secondary"
+          ],
+          "rooms": [
+            "G-cafe"
+          ]
+        },
         "offset": 0
       },
       {
@@ -1120,8 +1123,8 @@ export const scenes = [
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 369.8593,
-    "end": 408.4054,
+    "start": 376.4044,
+    "end": 414.9505,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
@@ -1196,9 +1199,17 @@ export const scenes = [
       },
       {
         "key": "O04-02",
-        "subject": "R04 P02 Ground Floor · 10 ft N/W/S seasonal perimeter",
-        "image": "tour-v3/plates/r04-p02-ground.webp?v=h45",
-        "layout": "plate",
+        "subject": "Live 3D Floor Plan · Ground Floor Spaces & 10 ft Perimeter Band",
+        "image": "tour-v3/plates/cam-cafe.webp",
+        "motion": {
+          "plan": "G",
+          "rooms": [
+            "G-walk",
+            "G-cafe",
+            "G-commons",
+            "G-office"
+          ]
+        },
         "offset": 21.384
       },
       {
@@ -1235,8 +1246,8 @@ export const scenes = [
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 408.4054,
-    "end": 436.9441,
+    "start": 414.9505,
+    "end": 443.4893,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1293,9 +1304,17 @@ export const scenes = [
       },
       {
         "key": "O05-02",
-        "subject": "R04 P03 First Floor · +10 ft year-round interior",
-        "image": "tour-v3/plates/r04-p03-first.webp?v=h45",
-        "layout": "plate",
+        "subject": "Live 3D Floor Plan · First Floor Spaces & +10 ft Year-Round Perimeter",
+        "image": "tour-v3/plates/cam-museum.webp",
+        "motion": {
+          "plan": "1",
+          "rooms": [
+            "1-walk",
+            "1-gallery",
+            "1-commons",
+            "1-office"
+          ]
+        },
         "offset": 5.24
       },
       {
@@ -1322,8 +1341,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 436.9441,
-    "end": 468.3869,
+    "start": 443.4893,
+    "end": 474.9321,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1406,9 +1425,17 @@ export const scenes = [
       },
       {
         "key": "O06-03",
-        "subject": "R04 P05 Third Floor · Hall, gallery & lecture theatre",
-        "image": "tour-v3/plates/r04-p05-third.webp?v=h45",
-        "layout": "plate",
+        "subject": "Live 3D Floor Plan · Third Floor Hall, Gallery & Academic Seminar Box",
+        "image": "tour-v3/plates/v8a-third-axon.webp",
+        "motion": {
+          "plan": "3",
+          "rooms": [
+            "3-gallery",
+            "3-large",
+            "3-service",
+            "3-small"
+          ]
+        },
         "offset": 17.692
       },
       {
@@ -1439,8 +1466,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 468.3869,
-    "end": 493.3339,
+    "start": 474.9321,
+    "end": 499.879,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1555,8 +1582,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 493.3339,
-    "end": 522.0429,
+    "start": 499.879,
+    "end": 528.588,
     "title": "Student Programme",
     "cues": [
       {
@@ -1638,9 +1665,17 @@ export const scenes = [
       },
       {
         "key": "O08-03",
-        "subject": "R04 P04 Second Floor · Workshops & open studios",
-        "image": "tour-v3/plates/r04-p04-second.webp?v=h45",
-        "layout": "plate",
+        "subject": "Live 3D Floor Plan · Second Floor Workshops, Gallery & Offices",
+        "image": "tour-v3/plates/cam-BL08.webp",
+        "motion": {
+          "plan": "2",
+          "rooms": [
+            "2-commons",
+            "2-gallery",
+            "2-office",
+            "2-walk"
+          ]
+        },
         "offset": 16.485
       },
       {
@@ -1672,8 +1707,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 522.0429,
-    "end": 547.0996,
+    "start": 528.588,
+    "end": 553.6447,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1779,9 +1814,14 @@ export const scenes = [
       },
       {
         "key": "O09-04",
-        "subject": "R04 P06 Roof garden · Public rooftop terrace",
-        "image": "tour-v3/plates/r04-p06-roof.webp?v=h45",
-        "layout": "plate",
+        "subject": "Live 3D Roof Plan · Public Rooftop Terrace & Skylight Grid",
+        "image": "tour-v3/plates/v8-theatre.webp",
+        "motion": {
+          "plan": "R",
+          "rooms": [
+            "R-terrace"
+          ]
+        },
         "offset": 20.826
       }
     ]
@@ -1789,8 +1829,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 547.0996,
-    "end": 566.4686,
+    "start": 553.6447,
+    "end": 573.0137,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1895,8 +1935,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 566.4686,
-    "end": 571.4038,
+    "start": 573.0137,
+    "end": 577.9489,
     "title": "Transformation",
     "cues": [
       {
@@ -1919,8 +1959,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 571.4038,
-    "end": 608.6428,
+    "start": 577.9489,
+    "end": 615.1879,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -2028,8 +2068,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 608.6428,
-    "end": 634.817,
+    "start": 615.1879,
+    "end": 641.3621,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -2100,8 +2140,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 634.817,
-    "end": 662.9566,
+    "start": 641.3621,
+    "end": 669.5018,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -2180,8 +2220,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 662.9566,
-    "end": 689.5997,
+    "start": 669.5018,
+    "end": 696.1449,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -2243,8 +2283,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 689.5997,
-    "end": 720.0841,
+    "start": 696.1449,
+    "end": 726.6292,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2362,8 +2402,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 720.0841,
-    "end": 785.0925,
+    "start": 726.6292,
+    "end": 791.6376,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2551,8 +2591,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 785.0925,
-    "end": 789.7484,
+    "start": 791.6376,
+    "end": 796.2935,
     "title": "Renderings",
     "cues": [
       {
@@ -2575,8 +2615,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 789.7484,
-    "end": 814.2484,
+    "start": 796.2935,
+    "end": 820.7936,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2653,8 +2693,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 814.2484,
-    "end": 843.2484,
+    "start": 820.7936,
+    "end": 849.7936,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2739,8 +2779,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 843.2484,
-    "end": 859.7485,
+    "start": 849.7936,
+    "end": 866.2936,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2796,8 +2836,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 859.7485,
-    "end": 887.4702,
+    "start": 866.2936,
+    "end": 894.0153,
     "title": "Conclusion",
     "cues": [
       {

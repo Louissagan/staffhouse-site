@@ -368,6 +368,133 @@ export function createEditorialStage(tour) {
   const medLegMag=medSvg.querySelector("#med-leg-mag");
   medStage.append(medImg,medSvg);
 
+  // O01-01 BIG-style animated isometric diagram: Single L-shaped massing -> 3 vertical slices -> 3 vertical boxes + sandwiched Circulation & Service Cores
+  const zoningStage=element("div","zoning-stage");
+  zoningStage.hidden=true;
+  const zonSvg=document.createElementNS(NS,"svg");
+  zonSvg.setAttribute("viewBox","0 0 1360 720");
+  zonSvg.setAttribute("preserveAspectRatio","xMidYMid meet");
+  const zIso=(gx,gy,gz)=>{
+    const u=gx-8.4, v=gy-3.5, S=26.5;
+    return [668+(u-v)*.866*S, 386+(u+v)*.445*S-gz*23];
+  };
+  const zPoly=pts=>pts.map(([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const zBox=(x0,x1,y0,y1,z0,z1,cTop,cL,cR,stroke="#181816")=>{
+    const p=(x,y,z)=>zIso(x,y,z);
+    // Visible faces in this iso view (+x goes down-right, +y goes down-left):
+    // Top face (z=z1), Front-Right face (y=y1, facing +y? wait: +y goes down-left so y=y1 is Front-Left, x=x1 is Front-Right!)
+    const top=zPoly([p(x0,y0,z1),p(x1,y0,z1),p(x1,y1,z1),p(x0,y1,z1)]);
+    const fY=zPoly([p(x0,y1,z0),p(x1,y1,z0),p(x1,y1,z1),p(x0,y1,z1)]); // South face (facing down-left)
+    const fX=zPoly([p(x1,y0,z0),p(x1,y1,z0),p(x1,y1,z1),p(x1,y0,z1)]); // East face (facing down-right)
+    let floors="";
+    for(let fl=1;fl<4;fl++){
+      const zf=z0+(z1-z0)*fl/4;
+      const a=p(x0,y1,zf), b=p(x1,y1,zf), c=p(x1,y0,zf);
+      floors+=`<polyline points="${a[0].toFixed(1)},${a[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}" fill="none" stroke="${stroke}" stroke-opacity=".22" stroke-width="1"/>`;
+    }
+    return `<polygon points="${fY}" fill="${cL}" stroke="${stroke}" stroke-width="1.35" stroke-linejoin="round"/>`+
+           `<polygon points="${fX}" fill="${cR}" stroke="${stroke}" stroke-width="1.35" stroke-linejoin="round"/>`+
+           `<polygon points="${top}" fill="${cTop}" stroke="${stroke}" stroke-width="1.35" stroke-linejoin="round"/>${floors}`;
+  };
+  const zCutPlane=(pts3d,lbl)=>{
+    const pts=pts3d.map(([x,y,z])=>zIso(x,y,z));
+    const topMid=[(pts[2][0]+pts[3][0])/2,(pts[2][1]+pts[3][1])/2];
+    return `<polygon points="${zPoly(pts)}" fill="#c83520" fill-opacity=".20" stroke="#c83520" stroke-width="2.2" stroke-dasharray="7 5"/>`+
+           `<rect x="${(topMid[0]-42).toFixed(1)}" y="${(topMid[1]-26).toFixed(1)}" width="84" height="22" rx="4" fill="#c83520"/>`+
+           `<text x="${topMid[0].toFixed(1)}" y="${(topMid[1]-11).toFixed(1)}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="1.1" fill="#ffffff">${lbl}</text>`;
+  };
+  // Subtle site ground diamond
+  const zGround=zPoly([zIso(-2.8,-2.8,0),zIso(20.2,-2.8,0),zIso(20.2,11.6,0),zIso(-2.8,11.6,0)]);
+  // Neutral alabaster palette (step 1) & coded architectural palette (step 3)
+  const N_TOP="#f3f2ed",N_L="#e0ded7",N_R="#cfcdc5";
+  const zSpecs=[
+    {id:"z-core-main", x0:0,x1:4.2,y0:0,y1:3.6,z0:0,z1:4.0, top:"#df4b36",l:"#c83520",r:"#9f2716", dx:0,dy:-14},
+    {id:"z-student",   x0:4.2,x1:12.0,y0:0,y1:3.6,z0:0,z1:4.0, top:"#3b7ac4",l:"#1e5aa8",r:"#14417d", dx:0,dy:0},
+    {id:"z-core-serv", x0:12.0,x1:13.4,y0:0,y1:3.6,z0:0,z1:4.0, top:"#df4b36",l:"#c83520",r:"#9f2716", dx:18,dy:-12},
+    {id:"z-staff",     x0:13.4,x1:17.2,y0:0,y1:3.6,z0:0,z1:4.0, top:"#875bb8",l:"#6b3fa0",r:"#4f2c7a", dx:46,dy:14},
+    {id:"z-visitor",   x0:0,x1:4.2,y0:3.6,y1:9.0,z0:0,z1:4.0, top:"#ea8644",l:"#d96b27",r:"#b35217", dx:-46,dy:20},
+  ];
+  const zBlocksHtml=zSpecs.map(b=>`
+    <g id="${b.id}">
+      <g class="zb-neutral">${zBox(b.x0,b.x1,b.y0,b.y1,b.z0,b.z1,N_TOP,N_L,N_R,"#242420")}</g>
+      <g class="zb-color" opacity="0">${zBox(b.x0,b.x1,b.y0,b.y1,b.z0,b.z1,b.top,b.l,b.r,"#181816")}</g>
+    </g>`).join("");
+  const c1Html=zCutPlane([[-.9,3.6,-.2],[5.1,3.6,-.2],[5.1,3.6,5.2],[-.9,3.6,5.2]],"SLICE 01");
+  const c2Html=zCutPlane([[4.2,-.9,-.2],[4.2,4.6,-.2],[4.2,4.6,5.2],[4.2,-.9,5.2]],"SLICE 02");
+  const c3Html=zCutPlane([[12.7,-.9,-.2],[12.7,4.6,-.2],[12.7,4.6,5.2],[12.7,-.9,5.2]],"SLICE 03");
+  zonSvg.innerHTML=`
+    <rect width="1360" height="720" fill="#ffffff"/>
+    <g transform="translate(54 34)">
+      <rect x="0" y="6" width="20" height="3" fill="#c83520"/>
+      <text x="28" y="13" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="12" letter-spacing="1.8" fill="#c83520">ORGANISATION  /  MASSING STRATEGY</text>
+      <text x="0" y="40" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="25" fill="#181816">Three Cuts, Three Vertical Boxes<tspan font-size="15.5" font-weight="500" fill="#6f7470" dx="14">三刀切分 · 三大垂直功能盒子与夹心交通核</tspan></text>
+    </g>
+    <g id="z-step-pill" transform="translate(1002 42)">
+      <rect x="0" y="0" width="304" height="32" rx="16" fill="#181816"/>
+      <circle cx="18" cy="16" r="4.5" fill="#c83520"/>
+      <text id="z-step-txt" x="32" y="20.5" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="11.5" letter-spacing="1.2" fill="#ffffff">01 · UNIFIED L-SHAPED VOLUME</text>
+    </g>
+    <polygon points="${zGround}" fill="#fafaf7" stroke="#e4e3dc" stroke-width="1.2"/>
+    <g id="z-blocks">${zBlocksHtml}</g>
+    <g id="z-cut-1" opacity="0">${c1Html}</g>
+    <g id="z-cut-2" opacity="0">${c2Html}</g>
+    <g id="z-cut-3" opacity="0">${c3Html}</g>
+    <g id="z-callouts" opacity="0" font-family="Inter,Arial,sans-serif">
+      <!-- Visitor Box (SW, Orange) -->
+      <polyline points="384,382 260,382 260,446" fill="none" stroke="#d96b27" stroke-width="2"/>
+      <circle cx="384" cy="382" r="4.5" fill="#d96b27"/>
+      <rect x="54" y="446" width="300" height="82" rx="6" fill="#ffffff" stroke="#d96b27" stroke-width="1.8"/>
+      <rect x="54" y="446" width="300" height="24" rx="5" fill="#d96b27"/>
+      <text x="66" y="462" font-weight="700" font-size="11.5" letter-spacing="1" fill="#ffffff">01 · VISITOR BOX (SW WING)  访客盒子</text>
+      <text x="66" y="488" font-weight="600" font-size="12" fill="#181816">GF Café &amp; Shop · 1F UMIST Archive</text>
+      <text x="66" y="508" font-size="11" fill="#5c5a54">2F–3F Student Galleries · SW Garden Entry</text>
+
+      <!-- Main Circulation Core (Sandwiched between Visitor & Student, Crimson) -->
+      <polyline points="552,226 426,226 426,166" fill="none" stroke="#c83520" stroke-width="2"/>
+      <circle cx="552" cy="226" r="4.5" fill="#c83520"/>
+      <rect x="210" y="100" width="332" height="66" rx="6" fill="#ffffff" stroke="#c83520" stroke-width="1.8"/>
+      <rect x="210" y="100" width="332" height="22" rx="5" fill="#c83520"/>
+      <text x="222" y="115" font-weight="700" font-size="11" letter-spacing=".9" fill="#ffffff">SANDWICHED CIRCULATION CORE  夹心主交通核</text>
+      <text x="222" y="140" font-weight="600" font-size="11.5" fill="#181816">Red Feature Stair · Lift · Mill Accessible Link</text>
+      <text x="222" y="156" font-size="10.5" fill="#5c5a54">Positioned directly between Visitor &amp; Student Boxes</text>
+
+      <!-- Student Box (Centre, Blue) -->
+      <polyline points="692,302 746,204 746,166" fill="none" stroke="#1e5aa8" stroke-width="2"/>
+      <circle cx="692" cy="302" r="4.5" fill="#1e5aa8"/>
+      <rect x="614" y="100" width="314" height="66" rx="6" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/>
+      <rect x="614" y="100" width="314" height="22" rx="5" fill="#1e5aa8"/>
+      <text x="626" y="115" font-weight="700" font-size="11" letter-spacing=".9" fill="#ffffff">02 · STUDENT BOX (CENTRE)  学生盒子</text>
+      <text x="626" y="140" font-weight="600" font-size="11.5" fill="#181816">GF Student Hub · 1F Meeting · 2F Workshops</text>
+      <text x="626" y="156" font-size="10.5" fill="#5c5a54">3F Retractable Lecture Hall · North Plaza Entry</text>
+
+      <!-- Service Core Divider (Crimson) -->
+      <polyline points="818,332 940,264 976,264" fill="none" stroke="#c83520" stroke-width="2"/>
+      <circle cx="818" cy="332" r="4.5" fill="#c83520"/>
+      <rect x="976" y="234" width="330" height="58" rx="6" fill="#ffffff" stroke="#c83520" stroke-width="1.6"/>
+      <rect x="976" y="234" width="330" height="22" rx="5" fill="#c83520"/>
+      <text x="988" y="249" font-weight="700" font-size="11" letter-spacing=".9" fill="#ffffff">SERVICE CORE DIVIDER  红色服务核分隔</text>
+      <text x="988" y="276" font-weight="600" font-size="11.5" fill="#181816">WCs &amp; Utility Stack · Buffers Student &amp; Staff</text>
+
+      <!-- Staff Box (East, Purple) -->
+      <polyline points="942,420 1054,420 1054,446" fill="none" stroke="#6b3fa0" stroke-width="2"/>
+      <circle cx="942" cy="420" r="4.5" fill="#6b3fa0"/>
+      <rect x="976" y="446" width="330" height="82" rx="6" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.8"/>
+      <rect x="976" y="446" width="330" height="24" rx="5" fill="#6b3fa0"/>
+      <text x="988" y="462" font-weight="700" font-size="11.5" letter-spacing="1" fill="#ffffff">03 · STAFF BOX (EAST WING)  教职工盒子</text>
+      <text x="988" y="488" font-weight="600" font-size="12" fill="#181816">GF–2F Preservation Offices · 3F Seminar Box</text>
+      <text x="988" y="508" font-size="11" fill="#5c5a54">Retained Eastern Core · Direct Student Union Link</text>
+    </g>`;
+  const zBlockEls=zSpecs.map(b=>{
+    const g=zonSvg.querySelector("#"+b.id);
+    return {g,col:g.querySelector(".zb-color"),dx:b.dx,dy:b.dy};
+  });
+  const zCut1=zonSvg.querySelector("#z-cut-1");
+  const zCut2=zonSvg.querySelector("#z-cut-2");
+  const zCut3=zonSvg.querySelector("#z-cut-3");
+  const zCalls=zonSvg.querySelector("#z-callouts");
+  const zStepTxt=zonSvg.querySelector("#z-step-txt");
+  zoningStage.append(zonSvg);
+
   // C04-01 2x2 true 1:1 scale Original (1959) vs Extension (1965) Plan & West Elevation comparison board
   const cmpStage=element("div","compare-stage");
   cmpStage.hidden=true;
@@ -425,7 +552,7 @@ export function createEditorialStage(tour) {
     return {col,im,scrim,stamp};
   });
 
-  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,socialStage,medStage,cmpStage,tripStage);figure.append(imageWindow,caption);
+  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,socialStage,medStage,zoningStage,cmpStage,tripStage);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
@@ -449,6 +576,7 @@ export function createEditorialStage(tour) {
       const isArch=Boolean(page.archiveStage);
       const isSoc=Boolean(page.socialStage);
       const isMed=Boolean(page.medlockStage);
+      const isZon=Boolean(page.zoningStage);
       const isCmp=Boolean(page.compareStage);
       const isTrip=Boolean(page.triptychStage);
       briefStage.hidden=!isBrief;
@@ -459,10 +587,11 @@ export function createEditorialStage(tour) {
       archStage.hidden=!isArch;
       socialStage.hidden=!isSoc;
       medStage.hidden=!isMed;
+      zoningStage.hidden=!isZon;
       cmpStage.hidden=!isCmp;
       tripStage.hidden=!isTrip;
-      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isSoc||isMed||isCmp||isTrip;
-      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isSoc&&!isMed&&!isCmp&&!isTrip){
+      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isSoc||isMed||isZon||isCmp||isTrip;
+      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isSoc&&!isMed&&!isZon&&!isCmp&&!isTrip){
         detail.src=page.image;
         const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
         priorDrawing.hidden=!sameSeries;
@@ -690,6 +819,34 @@ export function createEditorialStage(tour) {
       medMagGlow.style.strokeDashoffset=String((magLen*(1-drawM)).toFixed(1));
       medMagGlow.style.opacity=String((.22*drawM).toFixed(3));
       medLegMag.style.opacity=String(reduced?1:ramp(local,4.4,5.0));
+      return;
+    }
+    if(page.zoningStage){
+      const local=Math.max(0,time-page.at);
+      // 0..1.6s: Unified neutral L-shaped Staff House volume
+      // 1.6..4.4s: Three vertical crimson slicing planes drop in cleanly one-two-three
+      // 4.6..7.4s: Slicing planes fade while the 5 volumes separate along iso axes & light up in Visitor/Core/Student/Service/Staff colours
+      // 6.8..8.8s: BIG-style programme callout cards & leader lines lock cleanly into place
+      const c1=reduced?0:ramp(local,1.5,2.45);
+      const c2=reduced?0:ramp(local,2.25,3.20);
+      const c3=reduced?0:ramp(local,3.00,3.95);
+      const cutFade=reduced?1:ramp(local,4.7,5.7);
+      const sep=reduced?1:ramp(local,4.6,7.1);
+      const callP=reduced?1:ramp(local,6.8,8.1);
+      [[zCut1,c1],[zCut2,c2],[zCut3,c3]].forEach(([el,p])=>{
+        const op=p*(1-cutFade);
+        el.style.opacity=String(op.toFixed(3));
+        el.setAttribute("transform",`translate(0 ${((1-p)*-72).toFixed(1)})`);
+      });
+      zBlockEls.forEach(b=>{
+        b.g.setAttribute("transform",`translate(${(b.dx*sep).toFixed(1)} ${(b.dy*sep).toFixed(1)})`);
+        b.col.style.opacity=String(sep.toFixed(3));
+      });
+      zCalls.style.opacity=String(callP.toFixed(3));
+      if(local<1.5) zStepTxt.textContent="01 · UNIFIED L-SHAPED VOLUME";
+      else if(local<4.6) zStepTxt.textContent="02 · THREE VERTICAL SLICES";
+      else if(local<6.8) zStepTxt.textContent="03 · THREE BOXES + SANDWICHED CORES";
+      else zStepTxt.textContent="04 · VERTICAL PROGRAMME LOGIC";
       return;
     }
     if(page.compareStage){

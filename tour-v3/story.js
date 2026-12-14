@@ -677,7 +677,7 @@ export const scenes = [
     "id": "S02",
     "chapter": "Selection",
     "start": 225.0156,
-    "end": 296.6483,
+    "end": 304.2012,
     "title": "Selection and Design Position",
     "cues": [
       {
@@ -724,19 +724,25 @@ export const scenes = [
       },
       {
         "start": 50.549,
-        "end": 59.945,
-        "text": "Sixth, countering Plot C’s 2025 demolition proposal, keeping the frame and opening the ground floor turns Staff House into the campus-to-garden gateway.",
-        "zh": "第六，面对 2025 年 Plot C 的拆除提案，保留框架并打开首层，让 Staff House 成为连接校园与花园的门户。"
+        "end": 60.264,
+        "text": "Sixth, the building’s own module sets the rule: horizontally, we extend the ten-by-ten-foot plan grid by one outer bay on the north, west, and short south edges—",
+        "zh": "第六，从建筑自身的模数确立改造法则：横向沿十乘十英尺平面柱网，向北、西及南侧短边各外扩一整跨十英尺——"
       },
       {
-        "start": 59.945,
-        "end": 64.138,
+        "start": 60.264,
+        "end": 67.27,
+        "text": "and vertically, excavating two feet lifts the ten-foot ground floor to match the uniform twelve-foot rhythm above.",
+        "zh": "纵向则将十英尺首层下挖两英尺，使其与上方各层统一为十二英尺的标准层高。"
+      },
+      {
+        "start": 67.27,
+        "end": 71.409,
         "text": "With only the aged curtain wall and semi-circular stair removed,",
         "zh": "仅拆除老旧幕墙与半圆形楼梯后，"
       },
       {
-        "start": 64.138,
-        "end": 70.983,
+        "start": 71.409,
+        "end": 78.535,
         "text": "a suspended glass-and-steel envelope turns those six moves into a luminous campus anchor, ready to explore in Organisation.",
         "zh": "全新的悬吊玻璃钢构幕墙将这六项策略凝练为通透的校园锚点，接下来我们将在 Organisation 中进入三维模型逐步展开。"
       }
@@ -793,9 +799,16 @@ export const scenes = [
       },
       {
         "key": "S02-06",
-        "subject": "06 · Why Retain Staff House? (Plot C 2025 vs Reuse)",
-        "image": "tour-v3/analysis/sel-06-retain.svg",
-        "layout": "plate",
+        "subject": "06 · Horizontal & Vertical Module (Plan I–IV + Elevation I–IV)",
+        "image": "tour-v3/analysis/sel-06-plan-module.svg",
+        "layout": "research",
+        "moduleStage": true,
+        "study": {
+          "heading": "Horizontal & vertical module",
+          "note": "Plan I–IV (10×10 ft grid + 10 ft outer bay) paired with Elevation I–IV (10 ft ground floor + 2 ft excavation to uniform 12 ft).",
+          "sheet": "Selection 06 · Plan & Elevation Module Study (I–IV)",
+          "original": "tour-v3/analysis/sel-06-plan-module.svg"
+        },
         "offset": 50.549
       },
       {
@@ -804,7 +817,7 @@ export const scenes = [
         "image": "tour-v3/renders/EXT-14.webp",
         "layout": "photo",
         "renderSlot": "EXT-14",
-        "offset": 59.945
+        "offset": 67.27
       },
       {
         "key": "S02-08",
@@ -812,15 +825,15 @@ export const scenes = [
         "image": "tour-v3/renders/EXT-06.webp",
         "layout": "photo",
         "renderSlot": "EXT-06",
-        "offset": 64.138
+        "offset": 71.409
       }
     ]
   },
   {
     "id": "O00",
     "chapter": "Organisation",
-    "start": 296.6483,
-    "end": 301.6035,
+    "start": 304.2012,
+    "end": 309.1564,
     "title": "Organisation",
     "cues": [
       {
@@ -843,8 +856,8 @@ export const scenes = [
   {
     "id": "O01",
     "chapter": "Organisation",
-    "start": 301.6035,
-    "end": 334.4532,
+    "start": 309.1564,
+    "end": 342.006,
     "title": "Urban Movement",
     "cues": [
       {
@@ -974,8 +987,8 @@ export const scenes = [
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 334.4532,
-    "end": 353.0639,
+    "start": 342.006,
+    "end": 360.6167,
     "title": "Northern Plaza",
     "cues": [
       {
@@ -1040,8 +1053,8 @@ export const scenes = [
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 353.0639,
-    "end": 376.4044,
+    "start": 360.6167,
+    "end": 383.9573,
     "title": "Southwestern Plaza",
     "cues": [
       {
@@ -1123,8 +1136,8 @@ export const scenes = [
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 376.4044,
-    "end": 414.9505,
+    "start": 383.9573,
+    "end": 422.5033,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
@@ -1246,8 +1259,8 @@ export const scenes = [
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 414.9505,
-    "end": 443.4893,
+    "start": 422.5033,
+    "end": 451.0421,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1341,8 +1354,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 443.4893,
-    "end": 474.9321,
+    "start": 451.0421,
+    "end": 482.4849,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1466,8 +1479,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 474.9321,
-    "end": 499.879,
+    "start": 482.4849,
+    "end": 507.4318,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1582,8 +1595,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 499.879,
-    "end": 528.588,
+    "start": 507.4318,
+    "end": 536.1409,
     "title": "Student Programme",
     "cues": [
       {
@@ -1707,8 +1720,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 528.588,
-    "end": 553.6447,
+    "start": 536.1409,
+    "end": 561.1976,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1829,8 +1842,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 553.6447,
-    "end": 573.0137,
+    "start": 561.1976,
+    "end": 580.5665,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1935,8 +1948,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 573.0137,
-    "end": 577.9489,
+    "start": 580.5665,
+    "end": 585.5018,
     "title": "Transformation",
     "cues": [
       {
@@ -1959,8 +1972,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 577.9489,
-    "end": 615.1879,
+    "start": 585.5018,
+    "end": 622.7408,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -2068,8 +2081,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 615.1879,
-    "end": 641.3621,
+    "start": 622.7408,
+    "end": 648.9149,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -2140,8 +2153,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 641.3621,
-    "end": 669.5018,
+    "start": 648.9149,
+    "end": 677.0546,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -2220,8 +2233,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 669.5018,
-    "end": 696.1449,
+    "start": 677.0546,
+    "end": 703.6977,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -2283,8 +2296,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 696.1449,
-    "end": 726.6292,
+    "start": 703.6977,
+    "end": 734.182,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2402,8 +2415,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 726.6292,
-    "end": 791.6376,
+    "start": 734.182,
+    "end": 799.1905,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2591,8 +2604,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 791.6376,
-    "end": 796.2935,
+    "start": 799.1905,
+    "end": 803.8463,
     "title": "Renderings",
     "cues": [
       {
@@ -2615,8 +2628,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 796.2935,
-    "end": 820.7936,
+    "start": 803.8463,
+    "end": 825.8464,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2650,42 +2663,42 @@ export const scenes = [
         "key": "R01-02",
         "subject": "Northern entrance · Summer plaza",
         "image": "tour-v3/renders/EXT-01.webp",
-        "offset": 3.5,
+        "offset": 3.143,
         "renderSlot": "R01-02"
       },
       {
         "key": "R01-03",
         "subject": "Viaduct & Butterfly Staircase approach",
         "image": "tour-v3/renders/EXT-09.webp",
-        "offset": 7.0,
+        "offset": 6.286,
         "renderSlot": "R01-03"
       },
       {
         "key": "R01-04",
         "subject": "Student plaza · Dusk arrival",
         "image": "tour-v3/renders/EXT-04.webp",
-        "offset": 10.5,
+        "offset": 9.429,
         "renderSlot": "R01-04"
       },
       {
         "key": "R01-05",
         "subject": "South-western terraced garden",
         "image": "tour-v3/renders/EXT-19.webp",
-        "offset": 14.0,
+        "offset": 12.571,
         "renderSlot": "R01-05"
       },
       {
         "key": "R01-06",
         "subject": "Café terrace & Mill courtyard",
         "image": "tour-v3/renders/EXT-20.webp",
-        "offset": 17.5,
+        "offset": 15.714,
         "renderSlot": "R01-06"
       },
       {
         "key": "R01-07",
         "subject": "Winter seasonal enclosure · Northern plaza",
         "image": "tour-v3/renders/EXT-02.webp",
-        "offset": 21.0,
+        "offset": 18.857,
         "renderSlot": "R01-07"
       }
     ]
@@ -2693,8 +2706,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 820.7936,
-    "end": 849.7936,
+    "start": 825.8464,
+    "end": 850.8464,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2722,56 +2735,56 @@ export const scenes = [
         "key": "R02-04",
         "subject": "Open lecture & student gallery",
         "image": "tour-v3/renders/INT-13.webp",
-        "offset": 3.222,
+        "offset": 2.778,
         "renderSlot": "R02-04"
       },
       {
         "key": "R02-07",
         "subject": "Eastern staff offices · Autumn view",
         "image": "tour-v3/renders/INT-17.webp",
-        "offset": 6.444,
+        "offset": 5.556,
         "renderSlot": "R02-07"
       },
       {
         "key": "R02-02",
         "subject": "Red sculptural student staircase",
         "image": "tour-v3/renders/INT-03.webp",
-        "offset": 9.667,
+        "offset": 8.333,
         "renderSlot": "R02-02"
       },
       {
         "key": "R03-02",
         "subject": "Cross-storey perimeter cavity stair",
         "image": "tour-v3/renders/INT-18.webp",
-        "offset": 12.889,
+        "offset": 11.111,
         "renderSlot": "R03-02"
       },
       {
         "key": "R03-01",
         "subject": "Red stairwell atrium & skylight",
         "image": "tour-v3/renders/INT-02.webp",
-        "offset": 16.111,
+        "offset": 13.889,
         "renderSlot": "R03-01"
       },
       {
         "key": "R02-01",
         "subject": "Ground-floor lobby & salvaged-window screen",
         "image": "tour-v3/renders/INT-01.webp",
-        "offset": 19.333,
+        "offset": 16.667,
         "renderSlot": "R02-01"
       },
       {
         "key": "R02-03",
         "subject": "UMIST heritage archive exhibition",
         "image": "tour-v3/renders/INT-11.webp",
-        "offset": 22.556,
+        "offset": 19.444,
         "renderSlot": "R02-03"
       },
       {
         "key": "R02-05",
         "subject": "Student commons & flexible tables",
         "image": "tour-v3/renders/INT-08.webp",
-        "offset": 25.778,
+        "offset": 22.222,
         "renderSlot": "R02-05"
       }
     ]
@@ -2779,8 +2792,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 849.7936,
-    "end": 866.2936,
+    "start": 850.8464,
+    "end": 865.3464,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2814,21 +2827,21 @@ export const scenes = [
         "key": "R03-05",
         "subject": "Ground-floor café & campus shop",
         "image": "tour-v3/renders/INT-09.webp",
-        "offset": 4.125,
+        "offset": 3.625,
         "renderSlot": "R03-05"
       },
       {
         "key": "R03-06",
         "subject": "Architectural physical model · Campus context",
         "image": "tour-v3/renders/MOD-01.webp",
-        "offset": 8.25,
+        "offset": 7.25,
         "renderSlot": "R03-06"
       },
       {
         "key": "R03-03",
         "subject": "Quiet cantilevered perimeter viewing balcony",
         "image": "tour-v3/renders/INT-10B.webp",
-        "offset": 12.375,
+        "offset": 10.875,
         "renderSlot": "R03-03"
       }
     ]
@@ -2836,8 +2849,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 866.2936,
-    "end": 894.0153,
+    "start": 865.3464,
+    "end": 893.0682,
     "title": "Conclusion",
     "cues": [
       {

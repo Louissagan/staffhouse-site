@@ -495,6 +495,31 @@ export function createEditorialStage(tour) {
   const zStepTxt=zonSvg.querySelector("#z-step-txt");
   zoningStage.append(zonSvg);
 
+  // S02-06 Horizontal & Vertical Module Stage: Plan I-IV (10x10 grid + 1 outer bay) -> Elevation I-IV (10' -> +2' -> 12' uniform storeys)
+  const moduleStage=element("div","module-stage");
+  moduleStage.hidden=true;
+  const modHead=element("div","mod-head");
+  const modHeadL=element("div","");
+  modHeadL.append(
+    element("div","mod-kicker","SELECTION  /  06 OF 06"),
+    Object.assign(element("div","mod-title",""),{innerHTML:"Horizontal &amp; Vertical Module<span>横向与纵向模数推演</span>"})
+  );
+  const modPill=element("div","mod-pill","PLAN 10′×10′ GRID  ·  ELEVATION 10′→12′");
+  modHead.append(modHeadL,modPill);
+  const mkModBand=(tag,sub,src,alt)=>{
+    const band=element("div","mod-band");
+    const bar=element("div","mod-band-bar");
+    bar.innerHTML=`<span>${tag}</span><span>${sub}</span>`;
+    const strip=element("div","mod-strip");
+    const im=element("img","");im.src=src;im.alt=alt;im.loading="eager";
+    strip.append(im);
+    band.append(bar,strip);
+    return {band,im};
+  };
+  const modPlan=mkModBand("<b>01 · HORIZONTAL MODULE</b>  /  PLAN I–IV","17×7 L-footprint · 10′×10′ structural grid → +10′ outer bay (N / W / S)","tour-v3/analysis/sel-06-plan-module.svg","Staff House Plan Module I-IV");
+  const modElev=mkModBand("<b>02 · VERTICAL MODULE</b>  /  ELEVATION I–IV","Four storeys · 10′ ground + three 12′ upper floors → +2′ excavation to uniform 12′","tour-v3/analysis/sel-06-elev-module.svg","Staff House Elevation Module I-IV");
+  moduleStage.append(modHead,modPlan.band,modElev.band);
+
   // C04-01 2x2 true 1:1 scale Original (1959) vs Extension (1965) Plan & West Elevation comparison board
   const cmpStage=element("div","compare-stage");
   cmpStage.hidden=true;
@@ -552,7 +577,7 @@ export function createEditorialStage(tour) {
     return {col,im,scrim,stamp};
   });
 
-  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,socialStage,medStage,zoningStage,cmpStage,tripStage);figure.append(imageWindow,caption);
+  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,socialStage,medStage,zoningStage,moduleStage,cmpStage,tripStage);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
@@ -577,6 +602,7 @@ export function createEditorialStage(tour) {
       const isSoc=Boolean(page.socialStage);
       const isMed=Boolean(page.medlockStage);
       const isZon=Boolean(page.zoningStage);
+      const isMod=Boolean(page.moduleStage);
       const isCmp=Boolean(page.compareStage);
       const isTrip=Boolean(page.triptychStage);
       briefStage.hidden=!isBrief;
@@ -588,10 +614,11 @@ export function createEditorialStage(tour) {
       socialStage.hidden=!isSoc;
       medStage.hidden=!isMed;
       zoningStage.hidden=!isZon;
+      moduleStage.hidden=!isMod;
       cmpStage.hidden=!isCmp;
       tripStage.hidden=!isTrip;
-      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isSoc||isMed||isZon||isCmp||isTrip;
-      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isSoc&&!isMed&&!isZon&&!isCmp&&!isTrip){
+      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isSoc||isMed||isZon||isMod||isCmp||isTrip;
+      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isSoc&&!isMed&&!isZon&&!isMod&&!isCmp&&!isTrip){
         detail.src=page.image;
         const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
         priorDrawing.hidden=!sameSeries;
@@ -847,6 +874,18 @@ export function createEditorialStage(tour) {
       else if(local<4.6) zStepTxt.textContent="02 · THREE VERTICAL SLICES";
       else if(local<6.8) zStepTxt.textContent="03 · THREE BOXES + SANDWICHED CORES";
       else zStepTxt.textContent="04 · VERTICAL PROGRAMME LOGIC";
+      return;
+    }
+    if(page.moduleStage){
+      const local=Math.max(0,time-page.at);
+      // 0.1..4.6s: Horizontal Plan I -> II -> III -> IV reveals smoothly left-to-right
+      // 4.8..9.2s: Vertical Elevation I -> II -> III -> IV reveals smoothly left-to-right
+      const pPlan=reduced?1:ramp(local,.15,4.65);
+      const pElev=reduced?1:ramp(local,4.75,9.15);
+      modPlan.band.style.opacity=String(reduced?1:ramp(local,0,.35));
+      modPlan.im.style.clipPath=`inset(0 ${((1-pPlan)*100).toFixed(2)}% 0 0)`;
+      modElev.band.style.opacity=String(reduced?1:ramp(local,4.55,5.05));
+      modElev.im.style.clipPath=`inset(0 ${((1-pElev)*100).toFixed(2)}% 0 0)`;
       return;
     }
     if(page.compareStage){

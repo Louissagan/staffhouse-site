@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 860 806" width="860" height="806">
-  <rect width="860" height="806" fill="#ffffff"/>
-  <g transform="translate(86.5 22)">
-    <rect x="0" y="7" width="18" height="2.6" fill="#c83520"/>
-    <text x="26" y="13" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#c83520">SELECTION  /  05 OF 06</text>
-    <text x="0" y="36" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#181816">Green links into the site<tspan font-size="14" font-weight="500" fill="#6f7470" dx="12">绿地向场地渗透</tspan></text>
-    <text x="0" y="54" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="400" fill="#5e625f">Planting from Vimto Park, East Verge, and SW Garden penetrates North Plaza and continues onto the Roof Garden.</text>
-  </g>
-  <g transform="translate(604 48) scale(0.82)">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 860 760" width="860" height="760">
+  <rect width="860" height="760" fill="#ffffff"/>
+  <g transform="translate(588 46) scale(0.86)">
     <path d="M0 0H191.25" fill="none" stroke="#24292a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M0.0 0v-6" fill="none" stroke="#24292a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
     <text x="0.0" y="-12" font-family="Lato, Arial, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="400" fill="#24292a" text-anchor="middle">0</text>
@@ -21,7 +15,7 @@
     <text x="-47" y="-35" font-family="Lato, Arial, Noto Sans CJK SC, sans-serif" font-size="12" font-weight="700" fill="#24292a" text-anchor="middle">N</text>
   </g>
   
-  <g transform="translate(86.5 92)">
+  <g transform="translate(86.5 62)">
     <defs>
       <clipPath id="frame-5">
         <rect x="0" y="0" width="687.0727763490561" height="570.8274695562575" fill="#fff" />

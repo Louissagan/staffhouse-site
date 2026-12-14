@@ -495,30 +495,155 @@ export function createEditorialStage(tour) {
   const zStepTxt=zonSvg.querySelector("#z-step-txt");
   zoningStage.append(zonSvg);
 
-  // S02-06 Horizontal & Vertical Module Stage: Plan I-IV (10x10 grid + 1 outer bay) -> Elevation I-IV (10' -> +2' -> 12' uniform storeys)
+  // S02-06 Pure 2-Figure In-Place 4-Stage Evolution (ONE Plan on left + ONE Elevation on right, evolving I -> II -> III -> IV in place, zero extra headers!)
   const moduleStage=element("div","module-stage");
   moduleStage.hidden=true;
-  const modHead=element("div","mod-head");
-  const modHeadL=element("div","");
-  modHeadL.append(
-    element("div","mod-kicker","SELECTION  /  06 OF 06"),
-    Object.assign(element("div","mod-title",""),{innerHTML:"Horizontal &amp; Vertical Module<span>横向与纵向模数推演</span>"})
-  );
-  const modPill=element("div","mod-pill","PLAN 10′×10′ GRID  ·  ELEVATION 10′→12′");
-  modHead.append(modHeadL,modPill);
-  const mkModBand=(tag,sub,src,alt)=>{
-    const band=element("div","mod-band");
-    const bar=element("div","mod-band-bar");
-    bar.innerHTML=`<span>${tag}</span><span>${sub}</span>`;
-    const strip=element("div","mod-strip");
-    const im=element("img","");im.src=src;im.alt=alt;im.loading="eager";
-    strip.append(im);
-    band.append(bar,strip);
-    return {band,im};
-  };
-  const modPlan=mkModBand("<b>01 · HORIZONTAL MODULE</b>  /  PLAN I–IV","17×7 L-footprint · 10′×10′ structural grid → +10′ outer bay (N / W / S)","tour-v3/analysis/sel-06-plan-module.svg","Staff House Plan Module I-IV");
-  const modElev=mkModBand("<b>02 · VERTICAL MODULE</b>  /  ELEVATION I–IV","Four storeys · 10′ ground + three 12′ upper floors → +2′ excavation to uniform 12′","tour-v3/analysis/sel-06-elev-module.svg","Staff House Elevation Module I-IV");
-  moduleStage.append(modHead,modPlan.band,modElev.band);
+  const modSvg=document.createElementNS(NS,"svg");
+  modSvg.setAttribute("viewBox","0 0 1320 640");
+  modSvg.setAttribute("preserveAspectRatio","xMidYMid meet");
+  const U=29, px0=96, py0=154, ex0=730, ey0=184, h12=38.4, h10=32.0, h2=9.0;
+  // Build Plan 10x10 white grid lines inside L-footprint
+  let planGrid="";
+  for(let k=1;k<17;k++){
+    const x=px0+k*U, yEnd=k<=3?py0+7*U:py0+3*U;
+    planGrid+=`<line x1="${x}" y1="${py0}" x2="${x}" y2="${yEnd}"/>`;
+  }
+  for(let j=1;j<7;j++){
+    const y=py0+j*U, xEnd=j<=3?px0+17*U:px0+3*U;
+    planGrid+=`<line x1="${px0}" y1="${y}" x2="${xEnd}" y2="${y}"/>`;
+  }
+  // Build Plan Stage IV hatched outer bay subdivisions (N + W + short S return)
+  let hatchDivs="";
+  for(let k=0;k<=17;k++) hatchDivs+=`<line x1="${px0+k*U}" y1="${py0-U}" x2="${px0+k*U}" y2="${py0}"/>`;
+  for(let j=0;j<=7;j++) hatchDivs+=`<line x1="${px0-U}" y1="${py0+j*U}" x2="${px0}" y2="${py0+j*U}"/>`;
+  for(let k=0;k<=3;k++) hatchDivs+=`<line x1="${px0+k*U}" y1="${py0+7*U}" x2="${px0+k*U}" y2="${py0+8*U}"/>`;
+  // Build Elevation 16 vertical 10' bay lines
+  let elevGridV="";
+  for(let k=1;k<17;k++){
+    const x=ex0+k*U;
+    elevGridV+=`<line x1="${x}" y1="${ey0}" x2="${x}" y2="${(ey0+3*h12+h10).toFixed(1)}"/>`;
+  }
+  const ey1=ey0+h12, ey2=ey0+2*h12, ey3=ey0+3*h12, ey4=ey3+h10, ey5=ey4+h2;
+  let elevHatchV="";
+  for(let k=1;k<17;k++) elevHatchV+=`<line x1="${ex0+k*U}" y1="${ey4.toFixed(1)}" x2="${ex0+k*U}" y2="${ey5.toFixed(1)}"/>`;
+  modSvg.innerHTML=`
+    <defs>
+      <pattern id="mod-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="7" height="7" fill="#d8d7d2"/>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#232320" stroke-width="1.6"/>
+      </pattern>
+      <marker id="mod-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M1.5,1.5 L8.5,5 L1.5,8.5" fill="none" stroke="#181816" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <rect width="1320" height="640" fill="#ffffff"/>
+
+    <!-- LEFT FIGURE: ONE PLAN EVOLVING IN PLACE (I -> II -> III -> IV) -->
+    <g id="mp-all">
+      <!-- Stage IV: Hatched +10' outer bay (N / W / short S return) -->
+      <g id="mp-s4" opacity="0">
+        <path d="M ${px0-U} ${py0-U} H ${px0+17*U} V ${py0} H ${px0} V ${py0+7*U} H ${px0+3*U} V ${py0+8*U} H ${px0-U} Z" fill="url(#mod-hatch)" stroke="#181816" stroke-width="1.4"/>
+        <g stroke="#181816" stroke-width="1.05" opacity=".72">${hatchDivs}</g>
+        <!-- Outward expansion arrows -->
+        <g stroke="#181816" stroke-width="1.5" marker-end="url(#mod-arr)">
+          <line x1="${px0+3*U}" y1="${py0-U-4}" x2="${px0+3*U}" y2="${py0-U-28}"/>
+          <line x1="${px0+9*U}" y1="${py0-U-4}" x2="${px0+9*U}" y2="${py0-U-28}"/>
+          <line x1="${px0+15*U}" y1="${py0-U-4}" x2="${px0+15*U}" y2="${py0-U-28}"/>
+          <line x1="${px0-U-4}" y1="${py0+2*U}" x2="${px0-U-28}" y2="${py0+2*U}"/>
+          <line x1="${px0-U-4}" y1="${py0+5.5*U}" x2="${px0-U-28}" y2="${py0+5.5*U}"/>
+          <line x1="${px0+1.2*U}" y1="${py0+8*U+4}" x2="${px0+1.2*U}" y2="${py0+8*U+28}"/>
+        </g>
+      </g>
+      <!-- Stage I: Solid black L-shaped footprint -->
+      <path d="M ${px0} ${py0} H ${px0+17*U} V ${py0+3*U} H ${px0+3*U} V ${py0+7*U} H ${px0} Z" fill="#181816"/>
+      <!-- Stage II: Three bays deep bidirectional lines + arrows -->
+      <g id="mp-s2" opacity="0">
+        <g stroke="#181816" stroke-width="1.5" marker-start="url(#mod-arr)" marker-end="url(#mod-arr)">
+          <line x1="${px0-28}" y1="${py0+U}" x2="${px0+17*U+28}" y2="${py0+U}"/>
+          <line x1="${px0-28}" y1="${py0+2*U}" x2="${px0+17*U+28}" y2="${py0+2*U}"/>
+          <line x1="${px0+U}" y1="${py0-28}" x2="${px0+U}" y2="${py0+7*U+28}"/>
+          <line x1="${px0+2*U}" y1="${py0-28}" x2="${px0+2*U}" y2="${py0+7*U+28}"/>
+        </g>
+        <g stroke="#ffffff" stroke-width="1.6">
+          <line x1="${px0}" y1="${py0+U}" x2="${px0+17*U}" y2="${py0+U}"/>
+          <line x1="${px0}" y1="${py0+2*U}" x2="${px0+17*U}" y2="${py0+2*U}"/>
+          <line x1="${px0+U}" y1="${py0}" x2="${px0+U}" y2="${py0+7*U}"/>
+          <line x1="${px0+2*U}" y1="${py0}" x2="${px0+2*U}" y2="${py0+7*U}"/>
+        </g>
+      </g>
+      <!-- Stage III: Full 10' x 10' white structural grid -->
+      <g id="mp-s3" stroke="#ffffff" stroke-width="1.45" opacity="0">${planGrid}</g>
+      <!-- Minimal stage caption right below Plan -->
+      <text id="mp-cap" x="${px0+8.5*U}" y="458" text-anchor="middle" font-family="Inter,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="500" fill="#2c2b28">I. L-shaped footprint</text>
+    </g>
+
+    <!-- RIGHT FIGURE: ONE ELEVATION EVOLVING IN PLACE (I -> II -> III -> IV) -->
+    <g id="me-all">
+      <!-- Stage IV: Hatched +2' ground excavation strip + downward arrows -->
+      <g id="me-s4" opacity="0">
+        <rect x="${ex0}" y="${ey4.toFixed(1)}" width="${17*U}" height="${h2.toFixed(1)}" fill="url(#mod-hatch)" stroke="#181816" stroke-width="1.3"/>
+        <g stroke="#181816" stroke-width="1" opacity=".7">${elevHatchV}</g>
+        <g stroke="#181816" stroke-width="1.5" marker-end="url(#mod-arr)">
+          <line x1="${ex0+2.5*U}" y1="${(ey5+4).toFixed(1)}" x2="${ex0+2.5*U}" y2="${(ey5+30).toFixed(1)}"/>
+          <line x1="${ex0+8.5*U}" y1="${(ey5+4).toFixed(1)}" x2="${ex0+8.5*U}" y2="${(ey5+30).toFixed(1)}"/>
+          <line x1="${ex0+14.5*U}" y1="${(ey5+4).toFixed(1)}" x2="${ex0+14.5*U}" y2="${(ey5+30).toFixed(1)}"/>
+        </g>
+        <text x="${ex0+10.2*U}" y="${(ey5+26).toFixed(1)}" font-family="Inter,'Helvetica Neue',Arial,sans-serif" font-size="15.5" font-weight="700" fill="#181816">+2′</text>
+      </g>
+      <!-- Stage I: Solid black original elevation -->
+      <rect x="${ex0}" y="${ey0}" width="${17*U}" height="${(3*h12+h10).toFixed(1)}" fill="#181816"/>
+      <!-- Stage II: Four storeys horizontal lines + arrows -->
+      <g id="me-s2" opacity="0">
+        <g stroke="#181816" stroke-width="1.5" marker-start="url(#mod-arr)" marker-end="url(#mod-arr)">
+          <line x1="${ex0-28}" y1="${ey1.toFixed(1)}" x2="${ex0+17*U+28}" y2="${ey1.toFixed(1)}"/>
+          <line x1="${ex0-28}" y1="${ey2.toFixed(1)}" x2="${ex0+17*U+28}" y2="${ey2.toFixed(1)}"/>
+          <line x1="${ex0-28}" y1="${ey3.toFixed(1)}" x2="${ex0+17*U+28}" y2="${ey3.toFixed(1)}"/>
+        </g>
+        <g stroke="#ffffff" stroke-width="1.6">
+          <line x1="${ex0}" y1="${ey1.toFixed(1)}" x2="${ex0+17*U}" y2="${ey1.toFixed(1)}"/>
+          <line x1="${ex0}" y1="${ey2.toFixed(1)}" x2="${ex0+17*U}" y2="${ey2.toFixed(1)}"/>
+          <line x1="${ex0}" y1="${ey3.toFixed(1)}" x2="${ex0+17*U}" y2="${ey3.toFixed(1)}"/>
+        </g>
+      </g>
+      <!-- Stage III: Full 10' bay vertical + storey horizontal grid & dimension ticks -->
+      <g id="me-s3" opacity="0">
+        <g stroke="#ffffff" stroke-width="1.45">
+          <line x1="${ex0}" y1="${ey1.toFixed(1)}" x2="${ex0+17*U}" y2="${ey1.toFixed(1)}"/>
+          <line x1="${ex0}" y1="${ey2.toFixed(1)}" x2="${ex0+17*U}" y2="${ey2.toFixed(1)}"/>
+          <line x1="${ex0}" y1="${ey3.toFixed(1)}" x2="${ex0+17*U}" y2="${ey3.toFixed(1)}"/>
+          ${elevGridV}
+        </g>
+        <g stroke="#5c5a54" stroke-width="1">
+          <line x1="${ex0+14*U}" y1="${ey0-14}" x2="${ex0+14*U}" y2="${ey0-4}"/>
+          <line x1="${ex0+15*U}" y1="${ey0-14}" x2="${ex0+15*U}" y2="${ey0-4}"/>
+          <line x1="${ex0+17*U+6}" y1="${ey0}" x2="${ex0+17*U+14}" y2="${ey0}"/>
+          <line x1="${ex0+17*U+6}" y1="${ey1.toFixed(1)}" x2="${ex0+17*U+14}" y2="${ey1.toFixed(1)}"/>
+          <line x1="${ex0+17*U+6}" y1="${ey2.toFixed(1)}" x2="${ex0+17*U+14}" y2="${ey2.toFixed(1)}"/>
+          <line x1="${ex0+17*U+6}" y1="${ey3.toFixed(1)}" x2="${ex0+17*U+14}" y2="${ey3.toFixed(1)}"/>
+          <line id="me-bot-tick" x1="${ex0+17*U+6}" y1="${ey4.toFixed(1)}" x2="${ex0+17*U+14}" y2="${ey4.toFixed(1)}"/>
+        </g>
+        <g font-family="Inter,'Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="500" fill="#2c2b28">
+          <text x="${ex0+14.5*U}" y="${ey0-20}" text-anchor="middle">10′</text>
+          <text x="${ex0+17*U+22}" y="${(ey0+h12*.5+5).toFixed(1)}">12′</text>
+          <text x="${ex0+17*U+22}" y="${(ey1+h12*.5+5).toFixed(1)}">12′</text>
+          <text x="${ex0+17*U+22}" y="${(ey2+h12*.5+5).toFixed(1)}">12′</text>
+          <text id="me-gf-dim" x="${ex0+17*U+22}" y="${(ey3+h10*.5+5).toFixed(1)}">10′</text>
+        </g>
+      </g>
+      <!-- Minimal stage caption right below Elevation -->
+      <text id="me-cap" x="${ex0+8.5*U}" y="458" text-anchor="middle" font-family="Inter,'Helvetica Neue',Arial,sans-serif" font-size="16" font-weight="500" fill="#2c2b28">I. Original elevation</text>
+    </g>`;
+  const mpS2=modSvg.querySelector("#mp-s2");
+  const mpS3=modSvg.querySelector("#mp-s3");
+  const mpS4=modSvg.querySelector("#mp-s4");
+  const mpCap=modSvg.querySelector("#mp-cap");
+  const meS2=modSvg.querySelector("#me-s2");
+  const meS3=modSvg.querySelector("#me-s3");
+  const meS4=modSvg.querySelector("#me-s4");
+  const meCap=modSvg.querySelector("#me-cap");
+  const meGfDim=modSvg.querySelector("#me-gf-dim");
+  const meBotTick=modSvg.querySelector("#me-bot-tick");
+  moduleStage.append(modSvg);
 
   // C04-01 2x2 true 1:1 scale Original (1959) vs Extension (1965) Plan & West Elevation comparison board
   const cmpStage=element("div","compare-stage");
@@ -878,14 +1003,31 @@ export function createEditorialStage(tour) {
     }
     if(page.moduleStage){
       const local=Math.max(0,time-page.at);
-      // 0.1..4.6s: Horizontal Plan I -> II -> III -> IV reveals smoothly left-to-right
-      // 4.8..9.2s: Vertical Elevation I -> II -> III -> IV reveals smoothly left-to-right
-      const pPlan=reduced?1:ramp(local,.15,4.65);
-      const pElev=reduced?1:ramp(local,4.75,9.15);
-      modPlan.band.style.opacity=String(reduced?1:ramp(local,0,.35));
-      modPlan.im.style.clipPath=`inset(0 ${((1-pPlan)*100).toFixed(2)}% 0 0)`;
-      modElev.band.style.opacity=String(reduced?1:ramp(local,4.55,5.05));
-      modElev.im.style.clipPath=`inset(0 ${((1-pElev)*100).toFixed(2)}% 0 0)`;
+      // Left Plan evolves in-place I -> II -> III -> IV across 0..8.8s (Cue 7: horizontal module)
+      // Right Elevation evolves in-place I -> II -> III -> IV across 8.8..15.8s (Cue 8: vertical module)
+      const p2=reduced?0:ramp(local,1.4,2.3)*(1-ramp(local,3.4,4.2));
+      const p3=reduced?1:ramp(local,3.4,4.5);
+      const p4=reduced?1:ramp(local,5.4,6.9);
+      mpS2.style.opacity=String(p2.toFixed(3));
+      mpS3.style.opacity=String(p3.toFixed(3));
+      mpS4.style.opacity=String(p4.toFixed(3));
+      mpS4.setAttribute("transform",`translate(${((1-p4)*8).toFixed(1)} ${((1-p4)*5).toFixed(1)})`);
+      mpCap.textContent=local<1.4?"I. L-shaped footprint":local<3.5?"II. Three bays deep":local<5.4?"III. 10′ × 10′ grid":"IV. Add one bay along the outer edges";
+
+      const e2=reduced?0:ramp(local,9.0,9.9)*(1-ramp(local,10.8,11.5));
+      const e3=reduced?1:ramp(local,10.8,11.8);
+      const e4=reduced?1:ramp(local,12.5,14.0);
+      meS2.style.opacity=String(e2.toFixed(3));
+      meS3.style.opacity=String(e3.toFixed(3));
+      meS4.style.opacity=String(e4.toFixed(3));
+      meS4.setAttribute("transform",`translate(0 ${((1-e4)*-8).toFixed(1)})`);
+      const is12=reduced||local>=13.0;
+      meGfDim.textContent=is12?"12′":"10′";
+      meGfDim.setAttribute("font-weight",is12?"700":"500");
+      meGfDim.setAttribute("fill",is12?"#c83520":"#2c2b28");
+      meBotTick.setAttribute("y1",is12?"340.2":"331.2");
+      meBotTick.setAttribute("y2",is12?"340.2":"331.2");
+      meCap.textContent=local<9.0?"I. Original elevation":local<10.8?"II. Four storeys":local<12.5?"III. 10′ bays with a 10′ ground floor":"IV. Increase ground-floor height to 12′";
       return;
     }
     if(page.compareStage){

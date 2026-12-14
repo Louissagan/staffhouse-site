@@ -751,28 +751,28 @@ export const scenes = [
       {
         "key": "S02-01",
         "subject": "01 · Heritage & Urban Threshold",
-        "image": "tour-v3/analysis/sel-01-heritage.svg",
+        "image": "tour-v3/analysis/sel-01-heritage.svg?v=h48",
         "layout": "plate",
         "offset": 0
       },
       {
         "key": "S02-02",
         "subject": "02 · Pedestrian & Vehicle Approaches",
-        "image": "tour-v3/analysis/sel-02-access.svg",
+        "image": "tour-v3/analysis/sel-02-access.svg?v=h48",
         "layout": "plate",
         "offset": 8.373
       },
       {
         "key": "S02-03",
         "subject": "03 · A Passage Through Staff House",
-        "image": "tour-v3/analysis/sel-03-passage.svg",
+        "image": "tour-v3/analysis/sel-03-passage.svg?v=h48",
         "layout": "plate",
         "offset": 17.203
       },
       {
         "key": "S02-04",
         "subject": "04 · The Original Medlock (1848 vs Culvert)",
-        "image": "tour-v3/analysis/sel-04-medlock.svg",
+        "image": "tour-v3/analysis/sel-04-medlock.svg?v=h48",
         "layout": "plate",
         "offset": 24.168
       },
@@ -793,7 +793,7 @@ export const scenes = [
       {
         "key": "S02-05",
         "subject": "05 · Green Links Into the Site",
-        "image": "tour-v3/analysis/sel-05-green.svg",
+        "image": "tour-v3/analysis/sel-05-green.svg?v=h48",
         "layout": "plate",
         "offset": 42.836
       },

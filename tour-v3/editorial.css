@@ -70,10 +70,11 @@
 /* C05-02 Frontal photo -> red circular-to-rectangular guide lines -> continuous morph to figure-34 */
 .column-stage{position:relative;width:min(100cqw,calc(100cqh * 1501 / 1019));height:auto;aspect-ratio:1501/1019;background:#ffffff;overflow:hidden}
 .column-stage[hidden],.urban-stage[hidden],.context-stage[hidden],.grow-stage[hidden],.archive-stage[hidden],.compare-stage[hidden],.triptych-stage[hidden],.social-stage[hidden],.medlock-stage[hidden],.zoning-stage[hidden],.module-stage[hidden]{display:none!important}
-.column-stage img,.column-stage svg,.urban-stage img,.urban-stage svg,.context-stage img,.context-stage svg,.grow-stage img,.grow-stage svg,.medlock-stage img,.medlock-stage svg,.zoning-stage svg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;will-change:opacity,transform}
-.column-stage svg,.urban-stage svg,.context-stage svg,.grow-stage svg,.medlock-stage svg,.zoning-stage svg{pointer-events:none}
+.column-stage img,.column-stage svg,.urban-stage img,.urban-stage svg,.context-stage img,.context-stage svg,.grow-stage img,.grow-stage svg,.medlock-stage img,.medlock-stage svg,.zoning-stage svg,.module-stage svg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;will-change:opacity,transform}
+.column-stage svg,.urban-stage svg,.context-stage svg,.grow-stage svg,.medlock-stage svg,.zoning-stage svg,.module-stage svg{pointer-events:none}
 .medlock-stage{position:relative;width:min(100cqw,calc(100cqh * 1024 / 835));height:auto;aspect-ratio:1024/835;background:#ffffff;overflow:hidden}
 .zoning-stage{position:relative;width:min(100cqw,calc(100cqh * 1360 / 720));height:auto;aspect-ratio:1360/720;background:#ffffff;overflow:hidden}
+.module-stage{position:relative;width:min(100cqw,calc(100cqh * 1320 / 640));height:auto;aspect-ratio:1320/640;background:#ffffff;overflow:hidden}
 .urban-stage,.context-stage{position:relative;width:min(100cqw,calc(100cqh * 1910 / 1352));height:auto;aspect-ratio:1910/1352;background:#ffffff;overflow:hidden}
 .grow-stage{position:relative;width:min(100cqw,calc(100cqh * 1911 / 763));height:auto;aspect-ratio:1911/763;background:#ffffff;overflow:hidden}
 .compare-stage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(6px,1vh,11px) clamp(14px,2vw,28px);width:min(100%,1340px);height:100%;margin:0 auto;padding-top:clamp(18px,2.4vh,26px);box-sizing:border-box;background:#ffffff}
@@ -150,18 +151,3 @@
 .tph-area b{font-size:11.5px;font-weight:700;color:#181816}
 .tph-row.is-active .tph-area b{color:#c83520}
 .tph-area span{font-size:10px;color:#78756e}
-
-/* S02-06 Horizontal & Vertical Module Stage (Staff-House-Plan-I-IV + Staff-House-Elevation-I-IV) */
-.module-stage{display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,1.8vh,20px);width:min(100%,1320px);height:100%;margin:0 auto;padding:clamp(20px,2.8vh,30px) 0 clamp(76px,10vh,104px);box-sizing:border-box;background:#ffffff;font-family:Inter,'Helvetica Neue',Arial,sans-serif}
-.mod-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:8px;border-bottom:1px solid rgba(24,24,22,.12)}
-.mod-kicker{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#c83520;margin-bottom:4px}
-.mod-kicker::before{content:"";display:inline-block;width:18px;height:2.5px;background:#c83520}
-.mod-title{font-size:clamp(19px,1.8vw,25px);font-weight:700;color:#181816;line-height:1.15}
-.mod-title span{font-size:.66em;font-weight:500;color:#6f7470;margin-left:10px}
-.mod-pill{padding:5px 12px;border-radius:99px;background:#181816;color:#ffffff;font-size:11px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
-.mod-band{display:flex;flex-direction:column;gap:6px}
-.mod-band-bar{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#181816}
-.mod-band-bar b{color:#c83520}
-.mod-band-bar span:last-child{font-weight:500;letter-spacing:.02em;text-transform:none;color:#5c5a54}
-.mod-strip{position:relative;width:100%;background:#ffffff;overflow:hidden}
-.mod-strip img{display:block;width:100%;height:auto;will-change:clip-path,opacity}

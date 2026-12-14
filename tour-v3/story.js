@@ -354,10 +354,15 @@ export const scenes = [
       },
       {
         "key": "C03-02",
-        "subject": "Existing ground-floor colonnade · original building",
-        "source": "https://historicengland.org.uk/listing/the-list/list-entry/1492062",
-        "sourceLabel": "Historic England",
-        "image": "tour-v3/plates/drone-26-colonnade.webp",
+        "subject": "Archive Social Plan · The Mechanics Arms Lounge & Dining Room",
+        "image": "tour-v3/research/archive/arch-ext-04-000178B7.webp",
+        "layout": "research",
+        "study": {
+          "heading": "Collective life from day one",
+          "note": "Original Staff House social lounge and bar plan.",
+          "sheet": "Archive drawing · 000178B7",
+          "original": "tour-v3/research/archive/arch-ext-04-000178B7.webp"
+        },
         "offset": 12.822
       }
     ]
@@ -490,8 +495,8 @@ export const scenes = [
     "pages": [
       {
         "key": "C05-01",
-        "subject": "Site record · October 2026",
-        "image": "tour-v3/plates/drone-21-campus.webp",
+        "subject": "Existing Staff House (Manchester Meeting Place) & Renold Building at Dusk",
+        "image": "tour-v3/plates/drone-03-mmp.webp",
         "offset": 0
       },
       {
@@ -513,18 +518,8 @@ export const scenes = [
       },
       {
         "key": "C05-03",
-        "subject": "Reading the neighbours",
-        "image": "tour-v3/research/figure-15-print.webp",
-        "layout": "research",
-        "study": {
-          "number": 15,
-          "heading": "Reading the neighbours",
-          "note": "The immediate-context model locates Staff House among the surrounding blocks and open spaces.",
-          "sheet": "Immediate context",
-          "original": "tour-v3/research/sheet-15-print.webp"
-        },
-        "source": "tour-v3/research/sheet-15-print.webp",
-        "sourceLabel": "Roger’s Group · p. 15 ↗",
+        "subject": "Existing Curtain Wall & Campus Boundary · High Aerial",
+        "image": "tour-v3/plates/drone-21-campus.webp",
         "offset": 18.311
       }
     ]

@@ -96,10 +96,10 @@ export function createEditorialStage(tour) {
   briefCam.append(bp1,bp2);
   briefStage.append(briefCam);
 
-  // C04-01 Continuous circular-to-rectangular red guide line morph (frontal photo -> figure-34 diagram)
+  // C05-02 Continuous circular-to-rectangular red guide line morph (natural 4K drone-24 photo -> figure-34 diagram)
   const colStage=element("div","column-stage");
   colStage.hidden=true;
-  const colPhoto=element("img","");colPhoto.src="tour-v3/plates/c04-frontal-elevation.webp";colPhoto.alt="Frontal elevation detail of Staff House columns";
+  const colPhoto=element("img","");colPhoto.src="tour-v3/plates/drone-24-columns.webp";colPhoto.alt="Ground-floor circular colonnade shifting into upper rectangular pier";
   const colDiag=element("img","");colDiag.src="tour-v3/research/figure-34-print.webp";colDiag.alt="Circular to rectangular column transition diagram";
   const NS="http://www.w3.org/2000/svg";
   const colSvg=document.createElementNS(NS,"svg");
@@ -109,10 +109,10 @@ export function createEditorialStage(tour) {
     <path id="col-line-l" fill="none" stroke="#c83520" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#col-arr)"/>
     <path id="col-line-r" fill="none" stroke="#c83520" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#col-arr)"/>
     <g id="col-tags" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" letter-spacing="2.2">
-      <rect x="854" y="182" width="290" height="44" rx="5" fill="#181816" fill-opacity=".82"/>
-      <text x="999" y="212" text-anchor="middle" fill="#ffffff">RECTANGULAR ABOVE</text>
-      <rect x="854" y="646" width="268" height="44" rx="5" fill="#c83520" fill-opacity=".92"/>
-      <text x="988" y="676" text-anchor="middle" fill="#ffffff">CIRCULAR BELOW</text>
+      <rect x="506" y="72" width="316" height="44" rx="5" fill="#181816" fill-opacity=".86"/>
+      <text x="664" y="102" text-anchor="middle" fill="#ffffff">RECTANGULAR ABOVE</text>
+      <rect x="526" y="638" width="268" height="44" rx="5" fill="#c83520" fill-opacity=".92"/>
+      <text x="660" y="668" text-anchor="middle" fill="#ffffff">CIRCULAR BELOW</text>
     </g>`;
   const colLineL=colSvg.querySelector("#col-line-l");
   const colLineR=colSvg.querySelector("#col-line-r");
@@ -528,20 +528,25 @@ export function createEditorialStage(tour) {
     }
     if(page.columnStage){
       const local=Math.max(0,time-page.at);
-      // 0..3.0s: red vertical->flaring guide lines draw upward on the frontal elevation photo
+      // 0..3.0s: red guide lines trace upward along the real circular column -> slab -> rectangular pier in drone-24-columns.webp
       // 3.3..5.9s: lines smoothly follow/morph into figure-34 column edges as photo dissolves to diagram
       // 6.0..10.5s: figure-34 holds crisp with subtle red trace accent
       const drawP=reduced?1:ramp(local,.35,2.95);
       const morph=reduced?Number(local>=3.6):ramp(local,3.3,5.85);
       const lerp=(a,b,k)=>a+(b-a)*k;
-      const xBotL=lerp(712,680,morph), xBotR=lerp(778,815,morph);
-      const xTopL=lerp(702,637,morph), xTopR=lerp(772,854,morph);
-      const yStart=lerp(810,849,morph), ySlabBot=lerp(468,487,morph), ySlabTop=lerp(398,398,morph), yEnd=lerp(92,119,morph);
-      const dL=`M ${xBotL.toFixed(1)} ${yStart.toFixed(1)} L ${xBotL.toFixed(1)} ${ySlabBot.toFixed(1)} L ${xTopL.toFixed(1)} ${ySlabTop.toFixed(1)} L ${xTopL.toFixed(1)} ${yEnd.toFixed(1)}`;
-      const dR=`M ${xBotR.toFixed(1)} ${yStart.toFixed(1)} L ${xBotR.toFixed(1)} ${ySlabBot.toFixed(1)} L ${xTopR.toFixed(1)} ${ySlabTop.toFixed(1)} L ${xTopR.toFixed(1)} ${yEnd.toFixed(1)}`;
+      const pL0x=lerp(381,680,morph), pL0y=lerp(985,849,morph);
+      const pL1x=lerp(408,680,morph), pL1y=lerp(412,487,morph);
+      const pL2x=lerp(394,637,morph), pL2y=lerp(210,398,morph);
+      const pL3x=lerp(402,637,morph), pL3y=lerp(22,119,morph);
+      const pR0x=lerp(486,815,morph), pR0y=lerp(985,849,morph);
+      const pR1x=lerp(501,815,morph), pR1y=lerp(405,487,morph);
+      const pR2x=lerp(474,854,morph), pR2y=lerp(174,398,morph);
+      const pR3x=lerp(476,854,morph), pR3y=lerp(22,119,morph);
+      const dL=`M ${pL0x.toFixed(1)} ${pL0y.toFixed(1)} L ${pL1x.toFixed(1)} ${pL1y.toFixed(1)} L ${pL2x.toFixed(1)} ${pL2y.toFixed(1)} L ${pL3x.toFixed(1)} ${pL3y.toFixed(1)}`;
+      const dR=`M ${pR0x.toFixed(1)} ${pR0y.toFixed(1)} L ${pR1x.toFixed(1)} ${pR1y.toFixed(1)} L ${pR2x.toFixed(1)} ${pR2y.toFixed(1)} L ${pR3x.toFixed(1)} ${pR3y.toFixed(1)}`;
       colLineL.setAttribute("d",dL);
       colLineR.setAttribute("d",dR);
-      const len=780;
+      const len=1020;
       colLineL.style.strokeDasharray=String(len);
       colLineR.style.strokeDasharray=String(len);
       colLineL.style.strokeDashoffset=String(len*(1-drawP));

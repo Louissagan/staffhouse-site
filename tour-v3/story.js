@@ -677,110 +677,98 @@ export const scenes = [
     "id": "S02",
     "chapter": "Selection",
     "start": 225.0156,
-    "end": 293.8141,
+    "end": 296.6483,
     "title": "Selection and Design Position",
     "cues": [
       {
         "start": 0.4,
-        "end": 5.954,
-        "text": "Distilling our research onto the full UMIST site plan gives five decisive readings.",
-        "zh": "将前期调研落回完整的 UMIST 总平面，可以提炼出五项核心判断。"
+        "end": 8.093,
+        "text": "Six decisive readings emerge on the UMIST site plan: first, Staff House sits right at the threshold between listed Renold and The Mill.",
+        "zh": "在 UMIST 总平面上可提炼出六项核心判断：首先，Staff House 恰好位于二级保护建筑 Renold 与旧磨坊 The Mill 的交界节点。"
       },
       {
-        "start": 5.954,
-        "end": 12.423,
-        "text": "First, separated arrivals divide students, step-free users, visitors, and staff cleanly by direction.",
-        "zh": "首先，通过分流到达将学生、无障碍人群、访客与教职工按方位清晰分开。"
+        "start": 8.373,
+        "end": 16.923,
+        "text": "Second, pedestrians approach from the city centre and Piccadilly along Altrincham Street, while vehicles skirt Mancunian Way and London Road.",
+        "zh": "其次，自市中心与 Piccadilly 走来的步行流线沿北侧 Altrincham Street 汇聚，车行边界则绕行南侧 Mancunian Way 与东侧 London Road。"
       },
       {
-        "start": 12.703,
-        "end": 17.217,
-        "text": "Second, opening a ground-floor public passage cuts straight through the block,",
-        "zh": "其次，打开首层穿楼公共通道，"
+        "start": 17.203,
+        "end": 23.888,
+        "text": "Third, cutting an open north-south ground passage stitches North Plaza to both the south-western garden and Mill Court.",
+        "zh": "第三，在首层打开南北穿楼通廊，将北广场与西南花园及东侧 Mill 庭院重新缝合。"
       },
       {
-        "start": 17.217,
-        "end": 21.224,
-        "text": "stitching the northern plaza back to the courtyard beside Jackson’s Mill.",
-        "zh": "将北广场与杰克逊磨坊旁的庭院重新缝合。"
+        "start": 24.168,
+        "end": 31.811,
+        "text": "Fourth, tracing the original 1848 Medlock shows how the open river once wound past The Mill, Renold, and Staff House.",
+        "zh": "第四，复原 1848 年原始河道可以看到，曾经的露天梅德洛克河绕过 The Mill 与 Renold，正好从 Staff House 身旁流过。"
       },
       {
-        "start": 21.503,
-        "end": 30.04,
-        "text": "Third, look beneath the campus: historical maps from 1848 to 1972 show the open River Medlock once winding directly through this site.",
-        "zh": "第三，向场地地下追溯：对照 1848 至 1972 年历史地图，曾经的露天梅德洛克河正从这片校园蜿蜒穿过。"
-      },
-      {
-        "start": 30.04,
-        "end": 35.003,
+        "start": 31.811,
+        "end": 36.715,
         "text": "In the July 1963 development plan, that open surface river was erased—",
         "zh": "而在 1963 年 7 月的规划图中，原本流经地表的河道被彻底抹去——"
       },
       {
-        "start": 35.003,
-        "end": 39.34,
-        "text": "diverted underground into the Medlock Culvert cutting along the eastern edge.",
-        "zh": "改道转入地下，沿着东侧边缘穿入拉直的梅德洛克涵道。"
+        "start": 36.715,
+        "end": 42.556,
+        "text": "diverted underground into the Medlock Culvert, leaving the truncated bend behind our S-curved garden.",
+        "zh": "改道转入地下的梅德洛克涵道，留下的截断弯道曲线直接启发了我们的西南 S 形花园。"
       },
       {
-        "start": 39.34,
-        "end": 45.249,
-        "text": "Capturing that truncated bend translates hidden water memory directly into our S-curved south-western garden.",
-        "zh": "我们提取这段被截断的水系记忆，直接转化为西南侧 S 形花园的几何曲线。"
+        "start": 42.836,
+        "end": 50.269,
+        "text": "Fifth, green links draw planting from Vimto Park, the eastern verge, and the south-western garden across the plaza and onto the roof.",
+        "zh": "第五，绿地向场地渗透：把 Vimto Park、东侧绿带与西南台地的种植引入北广场，并向上延续至屋顶花园。"
       },
       {
-        "start": 45.529,
-        "end": 49.521,
-        "text": "Fourth, green continuity balances the hard northern plaza",
-        "zh": "第四，绿廊延续策略将硬质北广场"
+        "start": 50.549,
+        "end": 59.945,
+        "text": "Sixth, countering Plot C’s 2025 demolition proposal, keeping the frame and opening the ground floor turns Staff House into the campus-to-garden gateway.",
+        "zh": "第六，面对 2025 年 Plot C 的拆除提案，保留框架并打开首层，让 Staff House 成为连接校园与花园的门户。"
       },
       {
-        "start": 49.521,
-        "end": 53.82,
-        "text": "with soft terraced planting, mature trees, and an accessible roof deck.",
-        "zh": "与柔性的台地花园、保留乔木及屋顶露台串联成一体。"
+        "start": 59.945,
+        "end": 64.138,
+        "text": "With only the aged curtain wall and semi-circular stair removed,",
+        "zh": "仅拆除老旧幕墙与半圆形楼梯后，"
       },
       {
-        "start": 54.1,
-        "end": 60.954,
-        "text": "With the concrete frame and eastern core retained—and only the aged curtain wall and semi-circular stair removed—",
-        "zh": "在完整保留原有混凝土框架与东侧交通核、仅拆除老旧幕墙与半圆形楼梯的前提下，"
-      },
-      {
-        "start": 60.954,
-        "end": 68.148,
-        "text": "a suspended glass-and-steel envelope turns those five moves into a luminous campus anchor, ready to explore in Organisation.",
-        "zh": "全新的悬吊玻璃钢构幕墙将这五项策略凝练为通透的校园锚点，接下来我们将在 Organisation 中进入三维模型逐步展开。"
+        "start": 64.138,
+        "end": 70.983,
+        "text": "a suspended glass-and-steel envelope turns those six moves into a luminous campus anchor, ready to explore in Organisation.",
+        "zh": "全新的悬吊玻璃钢构幕墙将这六项策略凝练为通透的校园锚点，接下来我们将在 Organisation 中进入三维模型逐步展开。"
       }
     ],
     "pages": [
       {
         "key": "S02-01",
-        "subject": "01 · Heritage & Urban Threshold (Placeholder)",
+        "subject": "01 · Heritage & Urban Threshold",
         "image": "tour-v3/analysis/sel-01-heritage.svg",
         "layout": "plate",
         "offset": 0
       },
       {
         "key": "S02-02",
-        "subject": "02 · Access & Separated Arrivals (Placeholder)",
+        "subject": "02 · Pedestrian & Vehicle Approaches",
         "image": "tour-v3/analysis/sel-02-access.svg",
         "layout": "plate",
-        "offset": 5.954
+        "offset": 8.373
       },
       {
         "key": "S02-03",
-        "subject": "03 · Public Passage & Courtyard Flow (Placeholder)",
+        "subject": "03 · A Passage Through Staff House",
         "image": "tour-v3/analysis/sel-03-passage.svg",
         "layout": "plate",
-        "offset": 12.703
+        "offset": 17.203
       },
       {
-        "key": "S02-04A",
-        "subject": "1848–1972 · Historic Open River Medlock over UMIST",
-        "image": "tour-v3/plates/o03-medlock-1848-1972.webp",
+        "key": "S02-04",
+        "subject": "04 · The Original Medlock (1848 vs Culvert)",
+        "image": "tour-v3/analysis/sel-04-medlock.svg",
         "layout": "plate",
-        "offset": 21.503
+        "offset": 24.168
       },
       {
         "key": "S02-04B",
@@ -794,45 +782,45 @@ export const scenes = [
           "sheet": "M.C.O.S.T. Plan No. 3 · July 1963",
           "original": "tour-v3/plates/o03-medlock-1963-culvert.webp"
         },
-        "offset": 30.04
-      },
-      {
-        "key": "S02-04",
-        "subject": "04 · Water Memory · Medlock Culvert (Placeholder)",
-        "image": "tour-v3/analysis/sel-04-medlock.svg",
-        "layout": "plate",
-        "offset": 39.34
+        "offset": 31.811
       },
       {
         "key": "S02-05",
-        "subject": "05 · Green & Open Space Continuity (Placeholder)",
+        "subject": "05 · Green Links Into the Site",
         "image": "tour-v3/analysis/sel-05-green.svg",
         "layout": "plate",
-        "offset": 45.529
+        "offset": 42.836
       },
       {
         "key": "S02-06",
+        "subject": "06 · Why Retain Staff House? (Plot C 2025 vs Reuse)",
+        "image": "tour-v3/analysis/sel-06-retain.svg",
+        "layout": "plate",
+        "offset": 50.549
+      },
+      {
+        "key": "S02-07",
         "subject": "Proposed Aerial Overview · Retained Frame & New Envelope",
         "image": "tour-v3/renders/EXT-14.webp",
         "layout": "photo",
         "renderSlot": "EXT-14",
-        "offset": 54.1
+        "offset": 59.945
       },
       {
-        "key": "S02-07",
+        "key": "S02-08",
         "subject": "Luminous Campus Anchor · Suspended Steel & Glass Envelope",
         "image": "tour-v3/renders/EXT-06.webp",
         "layout": "photo",
         "renderSlot": "EXT-06",
-        "offset": 60.954
+        "offset": 64.138
       }
     ]
   },
   {
     "id": "O00",
     "chapter": "Organisation",
-    "start": 293.8141,
-    "end": 298.7693,
+    "start": 296.6483,
+    "end": 301.6035,
     "title": "Organisation",
     "cues": [
       {
@@ -855,8 +843,8 @@ export const scenes = [
   {
     "id": "O01",
     "chapter": "Organisation",
-    "start": 298.7693,
-    "end": 325.0738,
+    "start": 301.6035,
+    "end": 327.908,
     "title": "Urban Movement",
     "cues": [
       {
@@ -993,8 +981,8 @@ export const scenes = [
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 325.0738,
-    "end": 343.6845,
+    "start": 327.908,
+    "end": 346.5187,
     "title": "Northern Plaza",
     "cues": [
       {
@@ -1059,8 +1047,8 @@ export const scenes = [
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 343.6845,
-    "end": 367.0251,
+    "start": 346.5187,
+    "end": 369.8593,
     "title": "Southwestern Plaza",
     "cues": [
       {
@@ -1132,8 +1120,8 @@ export const scenes = [
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 367.0251,
-    "end": 405.5712,
+    "start": 369.8593,
+    "end": 408.4054,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
@@ -1247,8 +1235,8 @@ export const scenes = [
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 405.5712,
-    "end": 434.1099,
+    "start": 408.4054,
+    "end": 436.9441,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1334,8 +1322,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 434.1099,
-    "end": 465.5527,
+    "start": 436.9441,
+    "end": 468.3869,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1451,8 +1439,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 465.5527,
-    "end": 490.4997,
+    "start": 468.3869,
+    "end": 493.3339,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1567,8 +1555,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 490.4997,
-    "end": 519.2087,
+    "start": 493.3339,
+    "end": 522.0429,
     "title": "Student Programme",
     "cues": [
       {
@@ -1684,8 +1672,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 519.2087,
-    "end": 544.2654,
+    "start": 522.0429,
+    "end": 547.0996,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1801,8 +1789,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 544.2654,
-    "end": 563.6344,
+    "start": 547.0996,
+    "end": 566.4686,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1907,8 +1895,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 563.6344,
-    "end": 568.5696,
+    "start": 566.4686,
+    "end": 571.4038,
     "title": "Transformation",
     "cues": [
       {
@@ -1931,8 +1919,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 568.5696,
-    "end": 605.8086,
+    "start": 571.4038,
+    "end": 608.6428,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -2040,8 +2028,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 605.8086,
-    "end": 631.9828,
+    "start": 608.6428,
+    "end": 634.817,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -2112,8 +2100,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 631.9828,
-    "end": 660.1224,
+    "start": 634.817,
+    "end": 662.9566,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -2192,8 +2180,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 660.1224,
-    "end": 686.7655,
+    "start": 662.9566,
+    "end": 689.5997,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -2255,8 +2243,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 686.7655,
-    "end": 717.2499,
+    "start": 689.5997,
+    "end": 720.0841,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2374,8 +2362,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 717.2499,
-    "end": 782.2583,
+    "start": 720.0841,
+    "end": 785.0925,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2563,8 +2551,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 782.2583,
-    "end": 786.9142,
+    "start": 785.0925,
+    "end": 789.7484,
     "title": "Renderings",
     "cues": [
       {
@@ -2587,8 +2575,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 786.9142,
-    "end": 811.4142,
+    "start": 789.7484,
+    "end": 814.2484,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2665,8 +2653,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 811.4142,
-    "end": 840.4142,
+    "start": 814.2484,
+    "end": 843.2484,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2751,8 +2739,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 840.4142,
-    "end": 856.9143,
+    "start": 843.2484,
+    "end": 859.7485,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2808,8 +2796,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 856.9143,
-    "end": 884.636,
+    "start": 859.7485,
+    "end": 887.4702,
     "title": "Conclusion",
     "cues": [
       {

@@ -2360,84 +2360,84 @@ export const scenes = [
     "id": "T06",
     "chapter": "Transformation",
     "start": 724.9361,
-    "end": 789.9445,
+    "end": 803.0847,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
         "start": 0.4,
-        "end": 4.531,
-        "text": "Finally, trace one salvaged window from the old curtain wall we removed.",
-        "zh": "最后，追踪一扇从旧幕墙上拆下的窗。"
+        "end": 7.773,
+        "text": "Finally, our window-reuse system follows the exact same logic of memory preservation as the historic river curve in our landscape:",
+        "zh": "最后，我们的旧窗再利用遵循着与景观中保留历史河道曲线完全相同的旧记忆留存逻辑："
       },
       {
-        "start": 4.811,
-        "end": 11.296,
-        "text": "First, we detach the upper fanlight while keeping all twenty-five original elements of the main frame intact.",
-        "zh": "第一步，卸下独立上亮，完整保留主窗的二十五个原有构件。"
+        "start": 8.053,
+        "end": 17.163,
+        "text": "to keep the tactile memory of the removed curtain wall alive, we salvage each original window and detach the upper fanlight, keeping the main frame intact.",
+        "zh": "为了留住被拆除旧幕墙的真实记忆，我们将原窗完整拆下并移去顶部上亮，保留主体窗框。"
       },
       {
-        "start": 11.576,
-        "end": 15.607,
-        "text": "Next, we lift the frame onto a wheeled steel base with four swivel castors,",
-        "zh": "第二步，抬高主窗，装入带四个万向脚轮的移动底架；"
+        "start": 17.443,
+        "end": 20.858,
+        "text": "Next, mounting the salvaged frame onto a wheeled steel support stand",
+        "zh": "随后，为拆下的主窗装上带万向脚轮的移动钢支架，"
       },
       {
-        "start": 15.607,
-        "end": 20.875,
-        "text": "then lock it gently with padded clamps that grip the aluminium perimeter without permanent damage.",
-        "zh": "第三步，以带弹性垫的夹具温柔锁紧原有铝边框，不留永久破坏。"
+        "start": 20.858,
+        "end": 26.512,
+        "text": "and locking it gently with non-destructive clamps transforms it into a flexible modular base unit.",
+        "zh": "并以无损夹具轻柔锁紧，使其转化为一个高度灵活的基础单元。"
       },
       {
-        "start": 21.155,
-        "end": 27.75,
-        "text": "Finally, modular functional attachments clip directly onto the reinforced frame—from folding desks to pin-up boards.",
-        "zh": "第四步，将折叠桌板或图板等功能附件直接挂装到加固后的窗架上。"
+        "start": 26.792,
+        "end": 35.313,
+        "text": "Building on that single base unit, we test a full typology of modular furniture—clipping on folding desks, pin-up boards, and shelves.",
+        "zh": "基于这同一个基础单元，我们展开了丰富的家具类型学尝试——直接挂装折叠桌板、图板与搁架等不同功能构件。"
       },
       {
-        "start": 28.03,
-        "end": 30.91,
-        "text": "Now scan quickly through our full Component Library:",
-        "zh": "快速浏览我们建立的完整旧窗再利用构件库："
+        "start": 35.593,
+        "end": 42.923,
+        "text": "Scanning through our Component Library reveals how one salvaged window multiplies into every academic typology:",
+        "zh": "快速浏览这套构件库，可以看到一扇旧窗如何衍生出完整的功能类型谱系："
       },
       {
-        "start": 30.91,
-        "end": 36.011,
+        "start": 42.923,
+        "end": 47.028,
         "text": "single-frame pinboards, whiteboards, folding conference tables, and benches;",
-        "zh": "涵盖单面窗组的毛毡图板、书写板、折叠会议桌与翻折长凳，"
+        "zh": "单面窗组的毛毡图板、书写板、折叠会议桌与翻折长凳，"
       },
       {
-        "start": 36.011,
-        "end": 43.555,
-        "text": "double-frame lightboxes, accordion partitions, and dual workstations; plus companion screens and ready-made spatial kits.",
-        "zh": "双层窗组的发光屏、手风琴隔断与双人工作位，以及配套单元与成套空间组合。"
+        "start": 47.028,
+        "end": 54.51,
+        "text": "double-frame lightboxes, accordion partitions, and dual workstations, plus companion screens and ready-made spatial kits.",
+        "zh": "双层窗组的发光屏、手风琴隔断与双人工作位，以及配套屏风与成套空间组合。"
       },
       {
-        "start": 43.834,
-        "end": 48.352,
-        "text": "Best of all, students can open this interactive builder right on the website—",
-        "zh": "更重要的是，学生可以在网页里直接打开这套互动拼装系统——"
+        "start": 54.79,
+        "end": 60.984,
+        "text": "Once these furniture typologies are built, students open this interactive design system right on the website—",
+        "zh": "当这些家具类型建立之后，学生便可以直接在网页里打开这套互动设计系统——"
       },
       {
-        "start": 48.352,
-        "end": 52.856,
-        "text": "clicking to add new window-furniture units, wheeling and rotating them into place",
-        "zh": "点击新增所需家具组件、自由推合与旋转落位，"
+        "start": 60.984,
+        "end": 64.536,
+        "text": "clicking to add units, wheeling and rotating them into place",
+        "zh": "按需点击增选家具单元、自由推合与旋转落位，"
       },
       {
-        "start": 52.856,
-        "end": 57.074,
-        "text": "to assemble a crit room, seminar corner, or gallery wall on demand.",
-        "zh": "按需亲手拼出评图室、讨论角或展墙。"
+        "start": 64.536,
+        "end": 70.215,
+        "text": "to design whatever spatial form they need, from a crit room or seminar corner to a pop-up gallery wall.",
+        "zh": "亲手为自己搭建出评图室、讨论角或临时展墙等所需的空间形式。"
       },
       {
-        "start": 57.354,
-        "end": 60.778,
+        "start": 70.495,
+        "end": 73.919,
         "text": "The architect no longer fixes every room in advance;",
         "zh": "建筑师不再提前规定每一个空间未来的最终形态，"
       },
       {
-        "start": 60.778,
-        "end": 64.358,
+        "start": 73.919,
+        "end": 77.499,
         "text": "students themselves become co-authors of the building’s ongoing change.",
         "zh": "学生本人，成为这座建筑持续改变的共同作者。"
       }
@@ -2465,7 +2465,7 @@ export const scenes = [
             2
           ]
         },
-        "offset": 11.576
+        "offset": 17.443
       },
       {
         "key": "T06-03",
@@ -2477,7 +2477,7 @@ export const scenes = [
             3
           ]
         },
-        "offset": 15.607
+        "offset": 20.858
       },
       {
         "key": "T06-04",
@@ -2490,7 +2490,7 @@ export const scenes = [
           ],
           "kit": "T07"
         },
-        "offset": 21.155
+        "offset": 26.792
       },
       {
         "key": "T06-05",
@@ -2510,7 +2510,7 @@ export const scenes = [
             "S03"
           ]
         },
-        "offset": 28.03
+        "offset": 35.593
       },
       {
         "key": "T06-06",
@@ -2541,15 +2541,15 @@ export const scenes = [
             ]
           }
         },
-        "offset": 43.834
+        "offset": 54.79
       }
     ]
   },
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 789.9445,
-    "end": 794.6004,
+    "start": 803.0847,
+    "end": 807.7405,
     "title": "Renderings",
     "cues": [
       {
@@ -2572,8 +2572,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 794.6004,
-    "end": 816.6005,
+    "start": 807.7405,
+    "end": 829.7406,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2650,8 +2650,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 816.6005,
-    "end": 841.6005,
+    "start": 829.7406,
+    "end": 854.7406,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2736,8 +2736,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 841.6005,
-    "end": 856.1005,
+    "start": 854.7406,
+    "end": 869.2406,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2793,8 +2793,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 856.1005,
-    "end": 883.8222,
+    "start": 869.2406,
+    "end": 896.9624,
     "title": "Conclusion",
     "cues": [
       {

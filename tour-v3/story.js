@@ -864,12 +864,12 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              -10,
-              14
+              18,
+              -2
             ],
             "el": [
-              26,
-              30
+              28,
+              28
             ],
             "dist": [
               290,
@@ -891,11 +891,11 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              14,
-              -28
+              -2,
+              -36
             ],
             "el": [
-              30,
+              28,
               26
             ],
             "dist": [
@@ -916,7 +916,7 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              -28,
+              -36,
               -142
             ],
             "el": [
@@ -942,15 +942,16 @@ export const scenes = [
           "orbit": {
             "az": [
               -142,
-              58
+              -298
             ],
             "el": [
               34,
               44
             ],
+            "arcEl": 24,
             "dist": [
               260,
-              275
+              280
             ]
           },
           "routes": [
@@ -1007,7 +1008,7 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              58,
+              62,
               16
             ],
             "el": [
@@ -1015,8 +1016,8 @@ export const scenes = [
               28
             ],
             "dist": [
-              275,
-              245
+              280,
+              240
             ]
           },
           "routes": [
@@ -1027,21 +1028,27 @@ export const scenes = [
       },
       {
         "key": "O02-02",
-        "subject": "Live 3D · North doors and step-free ramp",
+        "subject": "North doors & red stair · Blender Render",
+        "image": "tour-v3/renders/EXT-04.webp",
+        "offset": 5.709
+      },
+      {
+        "key": "O02-03",
+        "subject": "Live 3D · Dedicated step-free ramp & lift",
         "image": "tour-v3/plates/cam-BL06.webp",
         "motion": {
           "orbit": {
             "az": [
-              16,
-              -16
+              34,
+              14
             ],
             "el": [
-              28,
-              25
+              34,
+              28
             ],
             "dist": [
-              245,
-              225
+              225,
+              210
             ]
           },
           "routes": [
@@ -1051,25 +1058,9 @@ export const scenes = [
         "offset": 10.916
       },
       {
-        "key": "O02-03",
-        "subject": "Live 3D · Open ground-floor public passage",
-        "image": "tour-v3/plates/cam-BL07.webp",
-        "motion": {
-          "orbit": {
-            "az": [
-              -16,
-              -42
-            ],
-            "el": [
-              25,
-              24
-            ],
-            "dist": [
-              225,
-              220
-            ]
-          }
-        },
+        "key": "O02-04",
+        "subject": "Through-block passage & Jackson’s Mill courtyard · Blender Render",
+        "image": "tour-v3/renders/EXT-23A.webp",
         "offset": 15.547
       }
     ]
@@ -1394,7 +1385,7 @@ export const scenes = [
           "orbit": {
             "az": [
               -28,
-              18
+              12
             ],
             "el": [
               28,
@@ -1419,8 +1410,8 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              18,
-              -32
+              12,
+              46
             ],
             "el": [
               30,
@@ -1428,7 +1419,7 @@ export const scenes = [
             ],
             "dist": [
               305,
-              265
+              270
             ]
           },
           "explode": [
@@ -1523,7 +1514,7 @@ export const scenes = [
           "orbit": {
             "az": [
               -110,
-              -142
+              -134
             ],
             "el": [
               40,
@@ -1546,8 +1537,8 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              -142,
-              -108
+              -134,
+              -156
             ],
             "el": [
               38,
@@ -1647,8 +1638,8 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              -32,
-              8
+              -34,
+              -10
             ],
             "el": [
               40,
@@ -1671,8 +1662,8 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              8,
-              -28
+              -10,
+              16
             ],
             "el": [
               38,
@@ -1767,8 +1758,8 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              36,
-              62
+              26,
+              44
             ],
             "el": [
               44,
@@ -1794,8 +1785,8 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              62,
-              24
+              44,
+              60
             ],
             "el": [
               42,
@@ -1818,8 +1809,8 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              24,
-              54
+              60,
+              74
             ],
             "el": [
               40,
@@ -1890,8 +1881,8 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              -35,
-              18
+              -20,
+              -78
             ],
             "el": [
               30,
@@ -1915,16 +1906,16 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              18,
-              -48
+              -78,
+              -142
             ],
             "el": [
               32,
-              30
+              34
             ],
             "dist": [
               270,
-              250
+              260
             ]
           },
           "routes": [
@@ -1940,16 +1931,17 @@ export const scenes = [
         "motion": {
           "orbit": {
             "az": [
-              -48,
-              56
+              -142,
+              -304
             ],
             "el": [
-              30,
+              34,
               44
             ],
+            "arcEl": 24,
             "dist": [
-              250,
-              275
+              260,
+              280
             ]
           },
           "routes": [

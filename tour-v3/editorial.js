@@ -240,17 +240,22 @@ export function createEditorialStage(tour) {
   const gOutSolid=growSvg.querySelector("#grow-out-solid"), gInSolid=growSvg.querySelector("#grow-in-solid"), gDash=growSvg.querySelector("#grow-dash");
   growStage.append(growImg,growSvg);
 
-  // C03-01 Archive folio stack: 7 authentic 1959 Worthington blueprints sliding smoothly onto the desk (no breathing)
+  // C03-01 Archive folio stack: 12 varied 1959 original + 1965 extension blueprints dropping briskly (~0.92s each)
   const archStage=element("div","archive-stage");
   archStage.hidden=true;
   const archSpec=[
-    {src:"tour-v3/research/c03-01.webp",tag:"000132D0 · 1959 MASTER SHEET",at:0,rx:-1.4,tx:-10,ty:-4,fx:0,fy:0},
-    {src:"tour-v3/research/archive/arch-02-000207AD.webp",tag:"278/10 · GROUND FLOOR PLAN",at:1.45,rx:1.7,tx:12,ty:6,fx:160,fy:35},
-    {src:"tour-v3/research/archive/arch-03-000207AE.webp",tag:"278/11 · FIRST FLOOR DINING",at:3.25,rx:-1.9,tx:-14,ty:8,fx:-150,fy:40},
-    {src:"tour-v3/research/archive/arch-04-000207BC.webp",tag:"278/13 · FOUR ELEVATIONS",at:5.05,rx:1.3,tx:10,ty:-8,fx:165,fy:-30},
-    {src:"tour-v3/research/archive/arch-05-000207BE.webp",tag:"278/14 · BUILDING SECTIONS",at:6.85,rx:-1.5,tx:-8,ty:4,fx:-145,fy:-35},
-    {src:"tour-v3/research/archive/arch-06-00021074.webp",tag:"00021074 · CIRCULAR STAIR",at:8.65,rx:2.0,tx:14,ty:5,fx:155,fy:45},
-    {src:"tour-v3/research/archive/arch-07-000210B4.webp",tag:"000210B4 · 1959 GENERAL LAYOUT",at:10.45,rx:-0.5,tx:0,ty:0,fx:0,fy:120},
+    {src:"tour-v3/research/c03-01.webp",tag:"000132D0 · 1959 MASTER SHEET",at:0,rx:-1.4,tx:-8,ty:-4,fx:0,fy:0},
+    {src:"tour-v3/research/archive/arch-02-000207AD.webp",tag:"278/10 · 1959 GROUND FLOOR",at:.92,rx:1.6,tx:10,ty:5,fx:170,fy:25},
+    {src:"tour-v3/research/archive/arch-ext-05-000202D0.webp",tag:"278/100 · 1965 GROUND EXTENSION",at:1.84,rx:-1.8,tx:-12,ty:6,fx:-160,fy:30},
+    {src:"tour-v3/research/archive/arch-03-000207AE.webp",tag:"278/11 · 1959 FIRST FLOOR PLAN",at:2.76,rx:1.2,tx:8,ty:-6,fx:165,fy:-25},
+    {src:"tour-v3/research/archive/arch-ext-02-000206DE.webp",tag:"278/101 · 1965 EXTENSION PLAN",at:3.68,rx:-1.5,tx:-10,ty:4,fx:-155,fy:-30},
+    {src:"tour-v3/research/archive/arch-04-000207BC.webp",tag:"278/13 · 1959 ELEVATIONS",at:4.60,rx:1.8,tx:12,ty:3,fx:160,fy:40},
+    {src:"tour-v3/research/archive/arch-ext-01-000202DD.webp",tag:"278/105 · 1965 ELEVATIONS",at:5.52,rx:-1.3,tx:-6,ty:-5,fx:-165,fy:20},
+    {src:"tour-v3/research/archive/arch-05-000207BE.webp",tag:"278/14 · 1959 SECTIONS",at:6.44,rx:1.5,tx:9,ty:6,fx:155,fy:-35},
+    {src:"tour-v3/research/archive/arch-ext-03-00017566.webp",tag:"80/354 · ALL FLOOR PLANS",at:7.36,rx:-1.7,tx:-11,ty:5,fx:-150,fy:35},
+    {src:"tour-v3/research/archive/arch-06-00021074.webp",tag:"00021074 · CIRCULAR STAIR DETAIL",at:8.28,rx:1.9,tx:11,ty:-4,fx:165,fy:30},
+    {src:"tour-v3/research/archive/arch-ext-04-000178B7.webp",tag:"000178B7 · SOCIAL LOUNGE BAR",at:9.20,rx:-1.2,tx:-7,ty:3,fx:-160,fy:-25},
+    {src:"tour-v3/research/archive/arch-07-000210B4.webp",tag:"000210B4 · 1959 GENERAL FOLIO",at:10.12,rx:-.4,tx:0,ty:0,fx:0,fy:115},
   ];
   const archSheets=archSpec.map((s,i)=>{
     const card=element("div","archive-sheet");
@@ -261,10 +266,41 @@ export function createEditorialStage(tour) {
     archStage.append(card);
     return {card,...s};
   });
-  const archCount=element("span","archive-count","ARCHIVE FOLIO · 01 / 07");
+  const archCount=element("span","archive-count","ARCHIVE FOLIO · 01 / 12");
   archStage.append(archCount);
 
-  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage);figure.append(imageWindow,caption);
+  // C04-02 2x2 Original (1959) vs Extension (1965) Plan & Elevation comparison board
+  const cmpStage=element("div","compare-stage");
+  cmpStage.hidden=true;
+  const cmpHeadL=element("div","cmp-col-head orig");
+  cmpHeadL.innerHTML="<span>1959 · ORIGINAL BUILDING</span><span>Plan &amp; North Elevation</span>";
+  const cmpHeadR=element("div","cmp-col-head ext");
+  cmpHeadR.innerHTML="<span>1965 · AFTER EXTENSION</span><span>+ Eastward Bays &amp; + 1 Storey</span>";
+  const mkCmpCard=(cls,src,badge,hls=[])=>{
+    const c=element("div","cmp-card "+cls);
+    const im=element("img","");im.src=src;im.alt=badge;
+    c.append(im,element("span","cmp-badge",badge));
+    const hlEls=hls.map(h=>{
+      const b=element("div","cmp-hl");
+      Object.assign(b.style,{left:h.l,top:h.t,width:h.w,height:h.h});
+      if(h.label)b.append(element("span","cmp-hl-tag",h.label));
+      c.append(b);
+      return b;
+    });
+    return {el:c,hls:hlEls};
+  };
+  const cmpP59=mkCmpCard("orig","tour-v3/research/archive/cmp-1959-plan.webp","PLAN · 1959 ORIGINAL (278/11)");
+  const cmpP65=mkCmpCard("ext","tour-v3/research/archive/cmp-1965-plan.webp","PLAN · 1965 EXTENSION (278/101)",[
+    {l:"58%",t:"22%",w:"31%",h:"34%",label:"+ EASTWARD EXTENSION"}
+  ]);
+  const cmpE59=mkCmpCard("orig","tour-v3/research/archive/cmp-1959-elev.webp","ELEVATION · 1959 ORIGINAL (3 LEVELS)");
+  const cmpE65=mkCmpCard("ext","tour-v3/research/archive/cmp-1965-elev.webp","ELEVATION · 1965 EXTENSION (4 LEVELS)",[
+    {l:"60%",t:"18%",w:"30%",h:"68%",label:"+ EASTWARD BAYS"},
+    {l:"6%",t:"28%",w:"54%",h:"18%",label:"+ 1 NEW STOREY"}
+  ]);
+  cmpStage.append(cmpHeadL,cmpHeadR,cmpP59.el,cmpP65.el,cmpE59.el,cmpE65.el);
+
+  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,cmpStage);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
@@ -286,14 +322,16 @@ export function createEditorialStage(tour) {
       const isCtx=Boolean(page.contextStage);
       const isGrow=Boolean(page.growStage);
       const isArch=Boolean(page.archiveStage);
+      const isCmp=Boolean(page.compareStage);
       briefStage.hidden=!isBrief;
       colStage.hidden=!isCol;
       urbStage.hidden=!isUrb;
       ctxStage.hidden=!isCtx;
       growStage.hidden=!isGrow;
       archStage.hidden=!isArch;
-      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch;
-      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch){
+      cmpStage.hidden=!isCmp;
+      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isCmp;
+      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isCmp){
         detail.src=page.image;
         const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
         priorDrawing.hidden=!sameSeries;
@@ -453,16 +491,39 @@ export function createEditorialStage(tour) {
           s.card.style.transform=`translate(calc(-50% + ${s.tx}px), calc(-50% + ${s.ty}px)) rotate(${s.rx}deg)`;
           return;
         }
-        const p=reduced?Number(local>=s.at):ramp(local,s.at,s.at+.75);
+        const p=reduced?Number(local>=s.at):ramp(local,s.at,s.at+.46);
         if(p>.25)topIdx=i+1;
         const x=s.fx+(s.tx-s.fx)*p;
         const y=s.fy+(s.ty-s.fy)*p;
         const sc=1.05-.05*p;
         const rot=s.rx+(1-p)*(i%2?3:-3);
-        s.card.style.opacity=String(Math.min(1,p*1.6));
+        s.card.style.opacity=String(Math.min(1,p*1.7));
         s.card.style.transform=`translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${sc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
       });
-      archCount.textContent=`ARCHIVE FOLIO · 0${topIdx} / 0${archSheets.length}`;
+      archCount.textContent=`ARCHIVE FOLIO · ${String(topIdx).padStart(2,"0")} / ${String(archSheets.length).padStart(2,"0")}`;
+      return;
+    }
+    if(page.compareStage){
+      const local=Math.max(0,time-page.at);
+      // 0..1.0s: 1959 Original column (Plan + Elevation) appears cleanly
+      // 1.1..2.1s: 1965 Extension column (Plan + Elevation) glides in beside it
+      // 4.1..5.3s: "stretching eastwards" -> red dashed brackets highlight extended bays on 1965 Plan & Elevation
+      // 5.5..6.7s: "and rising by another storey" -> red dashed bracket highlights new third floor on 1965 Elevation
+      const leftP=reduced?1:ramp(local,0,.85);
+      const rightP=reduced?1:ramp(local,1.0,1.95);
+      const eastP=reduced?1:ramp(local,4.1,5.15);
+      const storyP=reduced?1:ramp(local,5.55,6.55);
+      [cmpHeadL,cmpP59.el,cmpE59.el].forEach(el=>{
+        el.style.opacity=String(leftP);
+        el.style.transform=`translateY(${((1-leftP)*10).toFixed(1)}px)`;
+      });
+      [cmpHeadR,cmpP65.el,cmpE65.el].forEach(el=>{
+        el.style.opacity=String(rightP);
+        el.style.transform=`translateX(${((1-rightP)*22).toFixed(1)}px)`;
+      });
+      cmpP65.hls[0].style.opacity=String(eastP);
+      cmpE65.hls[0].style.opacity=String(eastP);
+      cmpE65.hls[1].style.opacity=String(storyP);
       return;
     }
     if(page.columnStage){

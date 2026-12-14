@@ -498,54 +498,57 @@ export function createEditorialStage(tour) {
     const span=Math.max(.01,page.end-page.at);
     const t=index===0?12*elapsed/span:elapsed;
     if(index===0) {
-      // Cue-locked CSOT kinetic typography:
-      // cues[6]: "We will walk through the project in four steps:" -> all 4 C S O T equal & neutral ink
-      // cues[7..10]: "Collection." / "Selection." / "Organisation." / "And Transformation." -> inline pop-out of OLLECTION / ELECTION / RGANISATION / RANSFORMATION
-      // cues[11]: "We begin with Collection—" -> ONLY NOW C turns red (#c2422e), S/O/T fade, COLLECTION locks in big
-      // cues[12]: "reading the brief, the campus..." -> glides left + site plan enters on right
+      // Cue-locked CSOT typography (4 fixed equal columns so C S O T never shift or clip T):
+      // cues[6]: "We will walk through the project in four steps:" -> 4 equal neutral charcoal C S O T
+      // cues[7..10]: each word pops its small baseline suffix (OLLECTION / ELECTION / RGANISATION / RANSFORMATION) right at the bottom-right foot of its initial
+      // cues[11]: "We begin with Collection—" -> ONLY NOW C turns red (#c2422e), S/O/T fade away, and small OLLECTION blooms smoothly up (scale 0.24 -> 1.0) to full height!
+      // cues[12]: "reading the brief..." -> COLLECTION glides cleanly up-left as site plan enters on right
       const localScene = Math.max(0, time - page.scene.start);
       const cues = page.scene.cues || [];
       const cWord = [cues[7], cues[8], cues[9], cues[10]];
-      const cBegin = cues[11]?.start ?? (page.at - page.scene.start + 6.5);
+      const cBegin = cues[11]?.start ?? (page.at - page.scene.start + 9.0);
       const cRead  = cues[12]?.start ?? (cBegin + 1.85);
-      const select = reduced ? Number(localScene >= cBegin) : ramp(localScene, cBegin, cBegin + 0.9);
-      const redP   = reduced ? Number(localScene >= cBegin) : ramp(localScene, cBegin - 0.04, cBegin + 0.45);
+      const select = reduced ? Number(localScene >= cBegin) : ramp(localScene, cBegin, cBegin + 0.42);
+      const redP   = reduced ? Number(localScene >= cBegin) : ramp(localScene, cBegin - 0.04, cBegin + 0.42);
+      const growP  = reduced ? Number(localScene >= cBegin) : ramp(localScene, cBegin + 0.34, cBegin + 1.15);
       const settle = reduced ? Number(localScene >= cRead) : ramp(localScene, cRead - 0.15, cRead + 1.35);
       grid.style.opacity = "1";
       incoming.style.opacity = "0";
 
-      // Compute active inline pop-out for each of the 4 words (before "We begin with Collection—")
-      const pops = cWord.map((cw, i) => {
+      // Small suffix pops out right as each word is spoken and stays cleanly visible in its own 25% column!
+      const pops = cWord.map((cw) => {
         if (!cw) return 0;
-        const open = reduced ? Number(localScene >= cw.start && localScene < (cWord[i+1]?.start ?? cBegin)) : ramp(localScene, cw.start - 0.06, cw.start + 0.32);
-        const closeAt = i < 3 ? (cWord[i+1]?.start ?? cBegin) - 0.14 : cBegin - 0.16;
-        const close = reduced ? 0 : ramp(localScene, closeAt, closeAt + 0.24);
-        return open * (1 - close);
+        return reduced ? Number(localScene >= cw.start) : ramp(localScene, cw.start - 0.05, cw.start + 0.36);
       });
-      const anyPop = Math.max(...pops);
+      // Active word spotlight while enumerating the 4 steps
+      const activeIdx = cWord.findLastIndex((cw) => cw && localScene >= cw.start - 0.05);
 
-      letters.forEach(({cell, init, rest, len}, i) => {
+      letters.forEach(({cell, init, rest}, i) => {
         const pop = pops[i];
-        const baseOp = anyPop > 0.01 ? (0.28 + 0.72 * Math.max(pop, 1 - anyPop)) : 1;
+        const inEnum = activeIdx >= 0 && localScene < cBegin;
+        const baseOp = inEnum ? (i === activeIdx ? 1 : (i < activeIdx ? 0.62 : 0.32)) : 1;
         const op = i === 0 ? Math.max(baseOp, redP) : baseOp * (1 - select);
         cell.style.opacity = String(Math.max(0, Math.min(1, op)));
-        // Only turn C red when "We begin with Collection—" begins!
+
         if (i === 0) {
           const r = Math.round(22 + (194 - 22) * redP);
           const g = Math.round(22 + (66 - 22) * redP);
           const b = Math.round(21 + (46 - 21) * redP);
           init.style.color = `rgb(${r},${g},${b})`;
-          const grow = 1 + 0.16 * select * (1 - settle) - 0.28 * settle;
+          const finalSc = 1 - 0.42 * settle;
           cell.style.transformOrigin = "left center";
-          cell.style.transform = `translateY(${(-22 * settle).toFixed(2)}%) scale(${grow.toFixed(4)})`;
+          cell.style.transform = `translateY(${(-22 * settle).toFixed(2)}%) scale(${finalSc.toFixed(4)})`;
         } else {
           init.style.color = "#161615";
           cell.style.transform = "";
         }
-        const rPop = i === 0 ? Math.max(pop, ramp(select, 0.05, 0.65)) : pop;
-        rest.style.maxWidth = (rPop * (len * 0.92 + 0.5)).toFixed(2) + "ch";
-        rest.style.opacity = String(rPop);
-        rest.style.transform = `translateX(${((1 - rPop) * -10).toFixed(1)}px)`;
+
+        // Small baseline suffix (scale 0.24 at bottom-right foot) -> for C, smoothly blooms up to 1.0 on "We begin with Collection—"
+        const scRest = i === 0 ? (0.24 + 0.76 * growP) : 0.24;
+        const dxRest = (1 - pop) * -10 + (1 - (i === 0 ? growP : 0)) * 4;
+        rest.style.opacity = String(pop);
+        rest.style.clipPath = `inset(0 ${(100 * (1 - pop)).toFixed(1)}% 0 0)`;
+        rest.style.transform = `translateX(${dxRest.toFixed(1)}px) scale(${scRest.toFixed(4)})`;
       });
 
       drawing.style.opacity = String(settle);
@@ -553,14 +556,26 @@ export function createEditorialStage(tour) {
       note.style.opacity = String(ramp(localScene, cRead - 0.1, cRead + 0.85));
       strap.textContent = settle > 0.65 ? "01  /  Collection" : "Staff House   /   A proposal in four steps";
     } else {
-      const collapse=reduced?1:ramp(t,.24,1.55);
-      const swap=reduced?1:ramp(t,1.5,2.25);
-      const expand=reduced?1:ramp(t,2.15,3.85);
-      outgoing.style.opacity=String(1-swap);
-      outgoing.lastChild.style.clipPath="inset(0 "+(100*collapse)+"% 0 0)";
-      incoming.style.opacity=String(swap);
-      incoming.lastChild.style.clipPath="inset(0 "+(100*(1-expand))+"% 0 0)";
-      note.style.opacity=String(expand);
+      // Same signature logic for S00, O00, T00, R00:
+      // Outgoing suffix shrinks smoothly down to bottom-right foot (1.0 -> 0.24) & fades out;
+      // Incoming red initial appears with small baseline suffix that blooms smoothly up (0.24 -> 1.0) to full height!
+      const collapse = reduced ? 1 : ramp(t, .20, 1.45);
+      const swap     = reduced ? 1 : ramp(t, 1.35, 2.05);
+      const popIn    = reduced ? 1 : ramp(t, 1.85, 2.55);
+      const bloom    = reduced ? 1 : ramp(t, 2.25, 3.65);
+
+      outgoing.style.opacity = String(1 - swap);
+      const outSc = 1 - 0.76 * collapse;
+      outgoing.lastChild.style.transform = `scale(${outSc.toFixed(4)})`;
+      outgoing.lastChild.style.opacity = String(1 - ramp(collapse, .65, 1));
+      outgoing.lastChild.style.clipPath = "none";
+
+      incoming.style.opacity = String(swap);
+      const inSc = 0.24 + 0.76 * bloom;
+      incoming.lastChild.style.transform = `translateX(${((1 - bloom) * 4).toFixed(1)}px) scale(${inSc.toFixed(4)})`;
+      incoming.lastChild.style.opacity = String(popIn);
+      incoming.lastChild.style.clipPath = `inset(0 ${(100 * (1 - popIn)).toFixed(1)}% 0 0)`;
+      note.style.opacity = String(bloom);
     }
   }
   return draw;

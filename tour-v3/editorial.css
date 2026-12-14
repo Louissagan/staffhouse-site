@@ -19,12 +19,13 @@
 .chapter-strap{color:#f9ab86;text-transform:uppercase}
 .letter-field{position:relative;display:flex;align-items:center;min-height:0}
 .letter-grid,.chapter-word{position:absolute;width:100%;line-height:.9;letter-spacing:-.075em;font-weight:520}
-.letter-grid{display:flex;align-items:baseline;justify-content:space-between;width:100%;gap:clamp(10px,2vw,28px)}
-.letter-cell{display:inline-flex;align-items:baseline;white-space:nowrap;flex:0 1 auto}
-.letter{font-size:min(7.2cqw,16vh);font-weight:560;transform-origin:left center;color:#161615;letter-spacing:-.05em}
-.letter-rest{display:inline-block;overflow:hidden;vertical-align:baseline;font-size:min(7.2cqw,16vh);font-weight:500;text-transform:uppercase;letter-spacing:-.05em;color:#161615;max-width:0;opacity:0;will-change:max-width,opacity,transform}
-.chapter-word{text-transform:uppercase;font-size:min(10.5cqw,25vh);font-weight:520;white-space:nowrap}
-.chapter-word .initial{color:#c2422e}
+.letter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:baseline;width:100%}
+.letter-cell{position:relative;display:inline-flex;align-items:baseline;white-space:nowrap;overflow:visible}
+.letter{font-size:min(9.4cqw,19vh);font-weight:560;transform-origin:left center;color:#161615;letter-spacing:-.05em;flex:none}
+.letter-rest{display:inline-block;vertical-align:baseline;font-size:min(9.4cqw,19vh);font-weight:520;text-transform:uppercase;letter-spacing:-.045em;color:#161615;transform-origin:0% 84%;opacity:0;will-change:transform,opacity,clip-path}
+.chapter-word{text-transform:uppercase;font-size:min(9.4cqw,19vh);font-weight:520;white-space:nowrap;letter-spacing:-.05em}
+.chapter-word .initial{color:#c2422e;font-weight:560}
+.chapter-word .ending{display:inline-block;transform-origin:0% 84%;will-change:transform,opacity,clip-path}
 .chapter-word span{display:inline-block}
 .chapter-note{font-size:clamp(17px,2.3vw,38px);line-height:1.2;letter-spacing:-.03em;max-width:34ch;min-height:1.2em}
 .research-spread{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:0;background:#ffffff;color:#161615;padding:clamp(46px,5.8vh,58px) clamp(16px,2.4vw,36px) clamp(74px,9vh,94px);overflow:hidden;box-sizing:border-box;width:100%;height:100%}

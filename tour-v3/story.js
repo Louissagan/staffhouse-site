@@ -2224,7 +2224,7 @@ export const scenes = [
     "id": "T05",
     "chapter": "Transformation",
     "start": 690.9361,
-    "end": 721.4204,
+    "end": 724.9361,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2285,21 +2285,33 @@ export const scenes = [
       },
       {
         "key": "T05-02",
-        "subject": "Live 3D · Multipurpose hall · Seating extended",
+        "subject": "Live 3D · Multipurpose hall · Zooming in on extended lecture seating",
         "image": "tour-v3/plates/hall.webp",
         "motion": {
           "orbit": {
             "az": [
-              -26,
-              -6
+              -24,
+              -8
             ],
             "el": [
-              36,
-              34
+              40,
+              42
             ],
             "dist": [
-              215,
-              205
+              168,
+              96
+            ],
+            "target": [
+              [
+                -62,
+                -4,
+                138
+              ],
+              [
+                -65,
+                -1,
+                145
+              ]
             ]
           },
           "cut": "3",
@@ -2312,27 +2324,32 @@ export const scenes = [
       },
       {
         "key": "T05-03",
-        "subject": "Live 3D · Multipurpose hall · Retracting to clear floor",
+        "subject": "Live 3D · Multipurpose hall · Retracting to open event & reception floor",
         "image": "tour-v3/plates/hall-event.webp",
         "motion": {
           "orbit": {
             "az": [
-              -6,
-              18
+              -8,
+              16
             ],
             "el": [
-              34,
-              34
+              42,
+              38
             ],
             "dist": [
-              205,
-              205
+              96,
+              80
+            ],
+            "target": [
+              -65,
+              -1,
+              145
             ]
           },
           "cut": "3",
           "seating": [
             0,
-            1
+            3.1
           ]
         },
         "offset": 23.891
@@ -2342,8 +2359,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 721.4204,
-    "end": 786.4288,
+    "start": 724.9361,
+    "end": 789.9445,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2531,8 +2548,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 786.4288,
-    "end": 791.0847,
+    "start": 789.9445,
+    "end": 794.6004,
     "title": "Renderings",
     "cues": [
       {
@@ -2555,8 +2572,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 791.0847,
-    "end": 813.0848,
+    "start": 794.6004,
+    "end": 816.6005,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2633,8 +2650,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 813.0848,
-    "end": 838.0848,
+    "start": 816.6005,
+    "end": 841.6005,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2719,8 +2736,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 838.0848,
-    "end": 852.5848,
+    "start": 841.6005,
+    "end": 856.1005,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2776,8 +2793,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 852.5848,
-    "end": 880.3065,
+    "start": 856.1005,
+    "end": 883.8222,
     "title": "Conclusion",
     "cues": [
       {

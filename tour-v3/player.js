@@ -1,6 +1,6 @@
 import {chapterPicker} from "./chapter-picker.js?v=spoken1";
-import {scenes} from "./story.js?v=hybrid53";
-import {createEditorialStage} from "./editorial.js?v=hybrid53";
+import {scenes} from "./story.js?v=hybrid54";
+import {createEditorialStage} from "./editorial.js?v=hybrid54";
 
 const pageList = scenes.flatMap((scene, sceneIndex) => scene.pages.map((page, index) => ({
   ...page, scene, sceneIndex, at: scene.start + (page.offset ?? index * (scene.end - scene.start) / scene.pages.length),
@@ -24,7 +24,7 @@ export function createGuidedTour({paint, release}) {
   splitRight.append(splitImgA, splitImgB);
   tour.append(splitRight);
   const drawEditorial = createEditorialStage(tour);
-  const audio = new Audio("tour-v3/narration.mp3?v=hybrid53");
+  const audio = new Audio("tour-v3/narration.mp3?v=hybrid54");
   audio.preload = "none";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const guided = [null, "", "tour"].includes(new URLSearchParams(location.search).get("view"));

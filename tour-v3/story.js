@@ -1181,61 +1181,54 @@ export const scenes = [
     "id": "O04",
     "chapter": "Organisation",
     "start": 387.7487,
-    "end": 417.963,
+    "end": 409.7417,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
         "start": 0.4,
-        "end": 5.486,
-        "text": "Cutting live through the Ground Floor, we excavate two feet across the principal spaces—",
-        "zh": "实时剖切首层，我们将主要空间地坪下挖两英尺——"
+        "end": 7.354,
+        "text": "At Ground Level, a ten-foot perimeter band wraps the north, west, and short south return of the retained frame:",
+        "zh": "在首层，一圈十英尺宽的边界空间包裹着既有框架的北侧、西侧与南侧短边："
       },
       {
-        "start": 5.486,
-        "end": 12.772,
-        "text": "lifting the original ten-foot clear height to match the uniform twelve-foot rhythm above, subject to foundation verification.",
-        "zh": "使原十英尺首层净高与上方统一的十二英尺层高对齐，具体开挖仍须地基结构核验。"
-      },
-      {
-        "start": 13.052,
-        "end": 18.423,
-        "text": "Wrapped along the north, west, and short south return is a ten-foot perimeter band:",
-        "zh": "沿北侧、西侧及南侧短边包裹出一圈十英尺宽的边界空间："
-      },
-      {
-        "start": 18.423,
-        "end": 23.814,
+        "start": 7.634,
+        "end": 12.842,
         "text": "in summer, it opens as a sheltered semi-outdoor grey space stepping into the sunken plaza;",
         "zh": "夏季敞开作为连接下沉广场的半室外灰空间；"
       },
       {
-        "start": 23.814,
-        "end": 29.564,
-        "text": "in winter, closing the outer skin turns that very same ten-foot band into warm interior space.",
-        "zh": "冬季关闭外层表皮，这十英尺即刻转化为舒适的室内空间。"
+        "start": 12.842,
+        "end": 21.343,
+        "text": "in winter, closing the outer skin turns that very same ten-foot band into warm interior space alongside the café, student commons, and offices.",
+        "zh": "冬季关闭外层表皮，这十英尺即刻转化为温暖室内空间，与咖啡厅、学生共享中心及办公区紧密相连。"
       }
     ],
     "pages": [
       {
         "key": "O04-01",
-        "subject": "Live 3D · Animated section sweep · 10 ft → −2 ft → 12 ft",
+        "subject": "Live 3D · Static transverse section · Ground-level 10 ft perimeter band",
         "image": "tour-v3/renders/EXT-03.webp",
         "motion": {
           "camera": "section",
+          "staticCut": true,
           "cut": "x",
           "cutRatio": [
-            0.16,
-            0.56
+            0.44,
+            0.44
           ]
         },
         "offset": 0
       },
       {
         "key": "O04-02",
-        "subject": "Live 3D Floor Plan · Ground Floor Spaces & 10 ft Perimeter Band",
-        "image": "tour-v3/plates/cam-cafe.webp",
+        "subject": "Live 3D Exploded Axonometric · Ground Floor Spaces & Seasonal Perimeter (Split View)",
+        "image": "tour-v3/renders/EXT-03.webp",
         "motion": {
-          "plan": "G",
+          "axon": "G",
+          "explode": [
+            1.0,
+            1.0
+          ],
           "rooms": [
             "G-walk",
             "G-cafe",
@@ -1243,27 +1236,19 @@ export const scenes = [
             "G-office"
           ]
         },
-        "offset": 13.052
-      },
-      {
-        "key": "O04-03",
-        "subject": "Summer 10 ft Grey Space & Excavated −2 ft Perimeter Steps · Blender Render",
-        "image": "tour-v3/renders/EXT-03.webp",
-        "offset": 18.423
-      },
-      {
-        "key": "O04-04",
-        "subject": "Winter Enclosed 10 ft Perimeter Band · Blender Render",
-        "image": "tour-v3/renders/EXT-02.webp",
-        "offset": 23.814
+        "splitRenders": [
+          "tour-v3/renders/EXT-03.webp",
+          "tour-v3/renders/EXT-02.webp"
+        ],
+        "offset": 7.634
       }
     ]
   },
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 417.963,
-    "end": 446.5018,
+    "start": 409.7417,
+    "end": 438.2805,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1306,24 +1291,29 @@ export const scenes = [
     "pages": [
       {
         "key": "O05-01",
-        "subject": "Live 3D · Animated section sweep · 1F +10 ft to 2F–3F +5 ft step-back",
+        "subject": "Live 3D · Static transverse section · 1F +10 ft to 2F–3F +5 ft step-back",
         "image": "tour-v3/renders/EXT-24.webp",
         "motion": {
           "camera": "section",
+          "staticCut": true,
           "cut": "x",
           "cutRatio": [
-            0.3,
-            0.76
+            0.64,
+            0.64
           ]
         },
         "offset": 0
       },
       {
         "key": "O05-02",
-        "subject": "Live 3D Floor Plan · First Floor Spaces & +10 ft Year-Round Perimeter",
-        "image": "tour-v3/plates/v8-museum.webp",
+        "subject": "Live 3D Exploded Axonometric · First Floor & Stepped Upper Void (Split View)",
+        "image": "tour-v3/renders/EXT-24.webp",
         "motion": {
-          "plan": "1",
+          "axon": "1",
+          "explode": [
+            1.0,
+            1.0
+          ],
           "rooms": [
             "1-walk",
             "1-gallery",
@@ -1331,27 +1321,19 @@ export const scenes = [
             "1-office"
           ]
         },
+        "splitRenders": [
+          "tour-v3/renders/EXT-24.webp",
+          "tour-v3/renders/INT-10B.webp"
+        ],
         "offset": 5.24
-      },
-      {
-        "key": "O05-03",
-        "subject": "Stepped +5 ft Vertical Perimeter Void Along the Upper Facade · Blender Render",
-        "image": "tour-v3/renders/EXT-24.webp",
-        "offset": 14.779
-      },
-      {
-        "key": "O05-04",
-        "subject": "Cross-Level Stairs & Cantilevered Viewing Balconies · Blender Render",
-        "image": "tour-v3/renders/INT-10B.webp",
-        "offset": 23.148
       }
     ]
   },
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 446.5018,
-    "end": 477.9446,
+    "start": 438.2805,
+    "end": 469.7233,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1414,7 +1396,7 @@ export const scenes = [
           "orbit": {
             "az": [
               12,
-              46
+              42
             ],
             "el": [
               30,
@@ -1422,22 +1404,26 @@ export const scenes = [
             ],
             "dist": [
               305,
-              270
+              290
             ]
           },
           "explode": [
             0.92,
-            0.12
+            0.85
           ]
         },
-        "offset": 8.432
+        "offset": 17.692
       },
       {
         "key": "O06-03",
-        "subject": "Live 3D Floor Plan · Third Floor Hall, Gallery & Academic Seminar Box",
-        "image": "tour-v3/plates/v8a-third-axon.webp",
+        "subject": "Live 3D Exploded Axonometric · Third Floor Hall, Gallery & Seminar Box (Split View)",
+        "image": "tour-v3/renders/INT-13.webp",
         "motion": {
-          "plan": "3",
+          "axon": "3",
+          "explode": [
+            1.0,
+            1.0
+          ],
           "rooms": [
             "3-gallery",
             "3-large",
@@ -1445,29 +1431,10 @@ export const scenes = [
             "3-small"
           ]
         },
-        "offset": 17.692
-      },
-      {
-        "key": "O06-04",
-        "subject": "Live 3D · Third Floor plan cut",
-        "image": "tour-v3/plates/v8a-third-axon.webp",
-        "motion": {
-          "orbit": {
-            "az": [
-              -32,
-              16
-            ],
-            "el": [
-              38,
-              35
-            ],
-            "dist": [
-              235,
-              220
-            ]
-          },
-          "cut": "3"
-        },
+        "splitRenders": [
+          "tour-v3/renders/INT-13.webp",
+          "tour-v3/renders/INT-02.webp"
+        ],
         "offset": 22.581
       }
     ]
@@ -1475,8 +1442,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 477.9446,
-    "end": 502.8915,
+    "start": 469.7233,
+    "end": 494.6702,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1507,83 +1474,63 @@ export const scenes = [
     "pages": [
       {
         "key": "O07-01",
-        "subject": "Live 3D · Ground Floor café & campus shop",
-        "image": "tour-v3/plates/cam-cafe.webp",
+        "subject": "Live 3D Exploded Axonometric · Ground Floor Café & Campus Shop (Split View)",
+        "image": "tour-v3/renders/INT-09.webp",
         "motion": {
-          "orbit": {
-            "az": [
-              -110,
-              -134
-            ],
-            "el": [
-              40,
-              38
-            ],
-            "dist": [
-              235,
-              220
-            ]
-          },
-          "cut": "G",
-          "room": "G-cafe",
+          "axon": "G",
+          "explode": [
+            1.0,
+            1.0
+          ],
+          "rooms": [
+            "G-cafe"
+          ],
           "routes": [
             "secondary"
           ]
         },
+        "splitRenders": [
+          "tour-v3/renders/INT-09.webp"
+        ],
         "offset": 0
       },
       {
         "key": "O07-02",
-        "subject": "Live 3D · First Floor UMIST exhibition gallery",
-        "image": "tour-v3/plates/v8-museum.webp",
+        "subject": "Live 3D Exploded Axonometric · First Floor UMIST Heritage Exhibition (Split View)",
+        "image": "tour-v3/renders/INT-11.webp",
         "motion": {
-          "orbit": {
-            "az": [
-              -134,
-              -156
-            ],
-            "el": [
-              38,
-              36
-            ],
-            "dist": [
-              220,
-              215
-            ]
-          },
-          "cut": "1",
-          "room": "1-gallery"
+          "axon": "1",
+          "explode": [
+            1.0,
+            1.0
+          ],
+          "rooms": [
+            "1-gallery"
+          ]
         },
+        "splitRenders": [
+          "tour-v3/renders/INT-11.webp"
+        ],
         "offset": 9.34
       },
       {
         "key": "O07-03",
-        "subject": "First Floor UMIST Archive Exhibition · Blender Render",
-        "image": "tour-v3/renders/INT-11.webp",
-        "offset": 13.057
-      },
-      {
-        "key": "O07-04",
-        "subject": "Live 3D · Second & Third Floor student galleries",
-        "image": "tour-v3/plates/v8-gallery3.webp",
+        "subject": "Live 3D Exploded Axonometric · Second & Third Floor Student Galleries (Split View)",
+        "image": "tour-v3/renders/INT-13.webp",
         "motion": {
-          "orbit": {
-            "az": [
-              -108,
-              -145
-            ],
-            "el": [
-              36,
-              38
-            ],
-            "dist": [
-              215,
-              225
-            ]
-          },
-          "cut": "2",
-          "room": "2-gallery"
+          "axon": "2",
+          "explode": [
+            1.0,
+            1.0
+          ],
+          "rooms": [
+            "2-gallery",
+            "3-gallery"
+          ]
         },
+        "splitRenders": [
+          "tour-v3/renders/INT-13.webp"
+        ],
         "offset": 18.61
       }
     ]
@@ -1591,8 +1538,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 502.8915,
-    "end": 531.6005,
+    "start": 494.6702,
+    "end": 523.3792,
     "title": "Student Programme",
     "cues": [
       {
@@ -1623,61 +1570,54 @@ export const scenes = [
     "pages": [
       {
         "key": "O08-01",
-        "subject": "Live 3D · Red stair & Ground Floor student commons",
-        "image": "tour-v3/plates/v8-lobby.webp",
+        "subject": "Live 3D Exploded Axonometric · Red Stair & Ground Floor Student Commons (Split View)",
+        "image": "tour-v3/renders/INT-01.webp",
         "motion": {
-          "orbit": {
-            "az": [
-              -34,
-              -10
-            ],
-            "el": [
-              40,
-              38
-            ],
-            "dist": [
-              235,
-              220
-            ]
-          },
-          "cut": "G",
-          "room": "G-commons",
-          "routes": [
-            "main"
+          "axon": "G",
+          "explode": [
+            1.0,
+            1.0
+          ],
+          "rooms": [
+            "G-red-stair",
+            "G-commons"
           ]
         },
+        "splitRenders": [
+          "tour-v3/renders/INT-01.webp",
+          "tour-v3/renders/INT-03.webp"
+        ],
         "offset": 0
       },
       {
         "key": "O08-02",
-        "subject": "Live 3D · First Floor collaboration & seminars",
-        "image": "tour-v3/plates/cam-BL08.webp",
+        "subject": "Live 3D Exploded Axonometric · First Floor Collaboration & Seminars (Split View)",
+        "image": "tour-v3/renders/INT-08.webp",
         "motion": {
-          "orbit": {
-            "az": [
-              -10,
-              16
-            ],
-            "el": [
-              38,
-              36
-            ],
-            "dist": [
-              220,
-              215
-            ]
-          },
-          "cut": "1",
-          "room": "1-commons"
+          "axon": "1",
+          "explode": [
+            1.0,
+            1.0
+          ],
+          "rooms": [
+            "1-commons"
+          ]
         },
+        "splitRenders": [
+          "tour-v3/renders/INT-08.webp"
+        ],
         "offset": 10.667
       },
       {
         "key": "O08-03",
-        "subject": "Live 3D Floor Plan · Second Floor Workshops, Gallery & Offices",
-        "image": "tour-v3/plates/cam-BL08.webp",
+        "subject": "Live 3D Exploded Axonometric · Second Floor Workshops & Studios (Split View)",
+        "image": "tour-v3/renders/INT-14.webp",
         "motion": {
-          "plan": "2",
+          "axon": "2",
+          "explode": [
+            1.0,
+            1.0
+          ],
           "rooms": [
             "2-commons",
             "2-gallery",
@@ -1685,30 +1625,29 @@ export const scenes = [
             "2-walk"
           ]
         },
+        "splitRenders": [
+          "tour-v3/renders/INT-14.webp"
+        ],
         "offset": 16.485
       },
       {
         "key": "O08-04",
-        "subject": "Live 3D · Third Floor large multipurpose hall",
-        "image": "tour-v3/plates/hall.webp",
+        "subject": "Live 3D Exploded Axonometric · Third Floor Large Multipurpose Hall (Split View)",
+        "image": "tour-v3/renders/INT-13.webp",
         "motion": {
-          "orbit": {
-            "az": [
-              -28,
-              18
-            ],
-            "el": [
-              36,
-              34
-            ],
-            "dist": [
-              220,
-              215
-            ]
-          },
-          "cut": "3",
-          "room": "3-large"
+          "axon": "3",
+          "explode": [
+            1.0,
+            1.0
+          ],
+          "rooms": [
+            "3-large",
+            "3-gallery"
+          ]
         },
+        "splitRenders": [
+          "tour-v3/renders/INT-13.webp"
+        ],
         "offset": 22.572
       }
     ]
@@ -1716,8 +1655,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 531.6005,
-    "end": 556.6572,
+    "start": 523.3792,
+    "end": 548.4359,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1748,98 +1687,74 @@ export const scenes = [
     "pages": [
       {
         "key": "O09-01",
-        "subject": "Live 3D · Retained east entrance & Ground Floor offices",
-        "image": "tour-v3/plates/v10-route-end.webp",
+        "subject": "Live 3D Exploded Axonometric · Eastern Academic Offices (GF–2F) (Split View)",
+        "image": "tour-v3/renders/INT-17.webp",
         "motion": {
-          "orbit": {
-            "az": [
-              26,
-              44
-            ],
-            "el": [
-              44,
-              42
-            ],
-            "dist": [
-              260,
-              245
-            ]
-          },
-          "cut": "G",
-          "room": "G-office",
-          "routes": [
-            "end"
+          "axon": "G",
+          "explode": [
+            1.0,
+            1.0
+          ],
+          "rooms": [
+            "G-office",
+            "1-office",
+            "2-office"
           ]
         },
+        "splitRenders": [
+          "tour-v3/renders/INT-17.webp"
+        ],
         "offset": 0
       },
       {
         "key": "O09-02",
-        "subject": "Live 3D · Red service core buffer",
-        "image": "tour-v3/plates/cam-office.webp",
+        "subject": "Live 3D Exploded Axonometric · Red Service Core Acoustic Buffer (Split View)",
+        "image": "tour-v3/renders/INT-10.webp",
         "motion": {
-          "orbit": {
-            "az": [
-              44,
-              60
-            ],
-            "el": [
-              42,
-              40
-            ],
-            "dist": [
-              245,
-              235
-            ]
-          },
-          "cut": "1",
-          "room": "1-service"
+          "axon": "1",
+          "explode": [
+            1.0,
+            1.0
+          ],
+          "rooms": [
+            "1-service",
+            "2-service",
+            "3-service"
+          ]
         },
+        "splitRenders": [
+          "tour-v3/renders/INT-10.webp"
+        ],
         "offset": 7.395
       },
       {
         "key": "O09-03",
-        "subject": "Live 3D · Small academic lecture theatre & Roof Garden",
-        "image": "tour-v3/plates/v8-theatre.webp",
+        "subject": "Live 3D Exploded Axonometric · 3F Academic Lecture Theatre & Roof Garden (Split View)",
+        "image": "tour-v3/renders/EXT-14.webp",
         "motion": {
-          "orbit": {
-            "az": [
-              60,
-              74
-            ],
-            "el": [
-              40,
-              38
-            ],
-            "dist": [
-              235,
-              230
-            ]
-          },
-          "cut": "3",
-          "room": "3-small"
-        },
-        "offset": 15.856
-      },
-      {
-        "key": "O09-04",
-        "subject": "Live 3D Roof Plan · Public Rooftop Terrace & Skylight Grid",
-        "image": "tour-v3/plates/v8-theatre.webp",
-        "motion": {
-          "plan": "R",
+          "axon": "3",
+          "explode": [
+            1.0,
+            1.0
+          ],
           "rooms": [
+            "3-small",
             "R-terrace"
           ]
         },
-        "offset": 20.826
+        "splitRenders": [
+          "tour-v3/renders/EXT-14.webp",
+          "tour-v3/renders/EXT-06.webp"
+        ],
+        "offset": 15.856
       }
     ]
   },
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 556.6572,
-    "end": 576.0262,
+    "start": 548.4359,
+    "end": 567.8049,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1960,8 +1875,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 576.0262,
-    "end": 580.9615,
+    "start": 567.8049,
+    "end": 572.7401,
     "title": "Transformation",
     "cues": [
       {
@@ -1984,8 +1899,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 580.9615,
-    "end": 618.2005,
+    "start": 572.7401,
+    "end": 609.9791,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -2093,8 +2008,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 618.2005,
-    "end": 644.3746,
+    "start": 609.9791,
+    "end": 636.1533,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -2165,8 +2080,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 644.3746,
-    "end": 672.5143,
+    "start": 636.1533,
+    "end": 664.293,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -2245,8 +2160,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 672.5143,
-    "end": 699.1574,
+    "start": 664.293,
+    "end": 690.9361,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -2308,8 +2223,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 699.1574,
-    "end": 729.6417,
+    "start": 690.9361,
+    "end": 721.4204,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2427,8 +2342,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 729.6417,
-    "end": 794.6502,
+    "start": 721.4204,
+    "end": 786.4288,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2616,8 +2531,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 794.6502,
-    "end": 799.306,
+    "start": 786.4288,
+    "end": 791.0847,
     "title": "Renderings",
     "cues": [
       {
@@ -2640,8 +2555,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 799.306,
-    "end": 821.3061,
+    "start": 791.0847,
+    "end": 813.0848,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2718,8 +2633,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 821.3061,
-    "end": 846.3061,
+    "start": 813.0848,
+    "end": 838.0848,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2804,8 +2719,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 846.3061,
-    "end": 860.8061,
+    "start": 838.0848,
+    "end": 852.5848,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2861,8 +2776,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 860.8061,
-    "end": 888.5278,
+    "start": 852.5848,
+    "end": 880.3065,
     "title": "Conclusion",
     "cues": [
       {

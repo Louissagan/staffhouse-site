@@ -618,18 +618,9 @@ export const scenes = [
       },
       {
         "key": "S01-02",
-        "subject": "What receives protection?",
-        "source": "tour-v3/research/sheet-22-print.webp",
-        "sourceLabel": "Roger’s Group · p. 22 ↗",
-        "image": "tour-v3/research/figure-22-print.webp",
-        "layout": "research",
-        "study": {
-          "number": 22,
-          "heading": "What receives protection?",
-          "note": "Sackville Street Building and Renold are listed. Staff House occupies the ground between them.",
-          "sheet": "Listed buildings around the site",
-          "original": "tour-v3/research/sheet-22-print.webp"
-        },
+        "subject": "01 · Heritage & Urban Threshold (Placeholder)",
+        "image": "tour-v3/analysis/sel-01-heritage.svg",
+        "layout": "plate",
         "offset": 10.857
       },
       {
@@ -644,112 +635,115 @@ export const scenes = [
     "id": "S02",
     "chapter": "Selection",
     "start": 209.9439,
-    "end": 248.2411,
+    "end": 259.0172,
     "title": "Selection and Design Position",
     "cues": [
       {
         "start": 0.4,
-        "end": 5.661,
-        "text": "Distilling our research onto the full UMIST site plan reveals six decisive readings:",
-        "zh": "将前期调研落回完整的 UMIST 场地总平，可以提炼出六项核心判断："
+        "end": 5.954,
+        "text": "Distilling our research onto the full UMIST site plan gives five decisive readings.",
+        "zh": "将前期调研落回完整的 UMIST 总平面，可以提炼出五项核心判断。"
       },
       {
-        "start": 5.661,
-        "end": 9.314,
-        "text": "heritage threshold, separated arrivals, a ground-floor public passage,",
-        "zh": "历史交界定位、分流到达、首层穿楼公共通道，"
+        "start": 5.954,
+        "end": 12.423,
+        "text": "First, separated arrivals divide students, step-free users, visitors, and staff cleanly by direction.",
+        "zh": "首先，通过分流到达将学生、无障碍人群、访客与教职工按方位清晰分开。"
       },
       {
-        "start": 9.314,
-        "end": 14.348,
-        "text": "the culverted River Medlock’s curve, green continuity, and a stepped outer frame.",
-        "zh": "梅德洛克河涵道记忆、绿廊延续，以及逐层退让的外挂新跨。"
+        "start": 12.703,
+        "end": 17.217,
+        "text": "Second, opening a ground-floor public passage cuts straight through the block,",
+        "zh": "其次，打开首层穿楼公共通道，"
       },
       {
-        "start": 14.628,
-        "end": 17.43,
-        "text": "Our demolition boundary is deliberately restrained:",
-        "zh": "我们的拆改边界十分克制："
+        "start": 17.217,
+        "end": 21.224,
+        "text": "stitching the northern plaza back to the courtyard beside Jackson’s Mill.",
+        "zh": "将北广场与杰克逊磨坊旁的庭院重新缝合。"
       },
       {
-        "start": 17.43,
-        "end": 25.144,
-        "text": "we retain the original concrete structure and eastern core, removing only the aged curtain wall and the original semi-circular stair.",
-        "zh": "完整保留原混凝土结构与东侧交通核，仅拆除老旧幕墙与原有的半圆形楼梯。"
+        "start": 21.503,
+        "end": 24.612,
+        "text": "Third, tracing the culverted River Medlock’s truncated bend",
+        "zh": "第三，追溯被涵道截断的梅德洛克河弯道，"
       },
       {
-        "start": 25.424,
-        "end": 29.812,
-        "text": "Around that retained ten-foot grid, we open the ground plane to the campus",
-        "zh": "围绕保留的十英尺柱网，我们向校园敞开首层界面，"
+        "start": 24.612,
+        "end": 28.327,
+        "text": "translates hidden water memory into the S-curved south-western garden.",
+        "zh": "将隐没的水系记忆转化为西南侧 S 形花园。"
       },
       {
-        "start": 29.812,
-        "end": 32.837,
-        "text": "and wrap a lighter, expressive steel-and-glass outer bay.",
-        "zh": "并向外包裹一层更轻盈、外露的新钢构外跨。"
+        "start": 28.608,
+        "end": 32.6,
+        "text": "Fourth, green continuity balances the hard northern plaza",
+        "zh": "第四，绿廊延续策略将硬质北广场"
       },
       {
-        "start": 33.118,
-        "end": 37.647,
-        "text": "Now let us step straight into the live model to see how these moves work in three dimensions.",
-        "zh": "接下来，我们直接切入实时三维模型，看这些策略如何在空间中落位。"
+        "start": 32.6,
+        "end": 36.899,
+        "text": "with soft terraced planting, mature trees, and an accessible roof deck.",
+        "zh": "与柔性的台地花园、保留乔木及屋顶露台串联成一体。"
+      },
+      {
+        "start": 37.179,
+        "end": 43.806,
+        "text": "With the concrete frame and eastern core retained—and only the aged curtain wall and semi-circular stair removed—",
+        "zh": "在完整保留原有混凝土框架与东侧交通核、仅拆除老旧幕墙与半圆形楼梯的前提下，"
+      },
+      {
+        "start": 43.806,
+        "end": 48.423,
+        "text": "let us step straight into the live model to see how these moves work in three dimensions.",
+        "zh": "接下来我们直接切入实时三维模型，看这些策略如何在空间中落位。"
       }
     ],
     "pages": [
       {
         "key": "S02-01",
-        "subject": "Selection · Six-Panel Analytical Matrix",
-        "image": "tour-v3/analysis/s02-selection-matrix.svg",
+        "subject": "02 · Access & Separated Arrivals (Placeholder)",
+        "image": "tour-v3/analysis/sel-02-access.svg",
         "layout": "plate",
         "offset": 0
       },
       {
         "key": "S02-02",
-        "subject": "Release the aged curtain wall",
-        "image": "tour-v3/analysis/edge-step-2.svg",
-        "layout": "research",
-        "study": {
-          "number": 31,
-          "heading": "Release the edge",
-          "note": "Selectively remove the old curtain wall where the new perimeter is formed.",
-          "sheet": "Proposed intervention · schematic",
-          "original": "tour-v3/research/sheet-31-print.webp",
-          "credit": "Selection / Design study"
-        },
-        "offset": 14.628
+        "subject": "03 · Public Passage & Courtyard Flow (Placeholder)",
+        "image": "tour-v3/analysis/sel-03-passage.svg",
+        "layout": "plate",
+        "offset": 12.703
       },
       {
         "key": "S02-03",
-        "subject": "Wrap a lighter outer bay",
-        "image": "tour-v3/analysis/edge-step-3.svg",
-        "layout": "research",
-        "study": {
-          "number": 31,
-          "heading": "Add an outer bay",
-          "note": "A lighter steel-and-glass outer bay extends the retained ten-foot reinforced-concrete order.",
-          "sheet": "Proposed intervention · schematic",
-          "original": "tour-v3/research/sheet-31-print.webp",
-          "credit": "Selection / Design study"
-        },
-        "offset": 25.424
+        "subject": "04 · Water Memory · Medlock Culvert (Placeholder)",
+        "image": "tour-v3/analysis/sel-04-medlock.svg",
+        "layout": "plate",
+        "offset": 21.503
       },
       {
         "key": "S02-04",
+        "subject": "05 · Green & Open Space Continuity (Placeholder)",
+        "image": "tour-v3/analysis/sel-05-green.svg",
+        "layout": "plate",
+        "offset": 28.608
+      },
+      {
+        "key": "S02-05",
         "subject": "Live 3D model · site overview",
         "image": "tour-v3/plates/cam-BL04.webp",
         "motion": {
           "camera": "overview"
         },
-        "offset": 33.118
+        "offset": 37.179
       }
     ]
   },
   {
     "id": "O00",
     "chapter": "Organisation",
-    "start": 248.2411,
-    "end": 252.8411,
+    "start": 259.0172,
+    "end": 263.6172,
     "title": "Organisation",
     "cues": [],
     "pages": [
@@ -765,8 +759,8 @@ export const scenes = [
   {
     "id": "O01",
     "chapter": "Organisation",
-    "start": 252.8411,
-    "end": 281.4404,
+    "start": 263.6172,
+    "end": 292.2165,
     "title": "Urban Movement",
     "cues": [
       {
@@ -868,8 +862,8 @@ export const scenes = [
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 281.4404,
-    "end": 305.3497,
+    "start": 292.2165,
+    "end": 316.1258,
     "title": "Northern Plaza",
     "cues": [
       {
@@ -942,8 +936,8 @@ export const scenes = [
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 305.3497,
-    "end": 337.9399,
+    "start": 316.1258,
+    "end": 348.716,
     "title": "Southwestern Plaza",
     "cues": [
       {
@@ -1025,8 +1019,8 @@ export const scenes = [
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 337.9399,
-    "end": 376.4859,
+    "start": 348.716,
+    "end": 387.262,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
@@ -1111,8 +1105,8 @@ export const scenes = [
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 376.4859,
-    "end": 405.0247,
+    "start": 387.262,
+    "end": 415.8008,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1186,8 +1180,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 405.0247,
-    "end": 434.0929,
+    "start": 415.8008,
+    "end": 444.869,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1276,8 +1270,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 434.0929,
-    "end": 461.3352,
+    "start": 444.869,
+    "end": 472.1114,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1365,8 +1359,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 461.3352,
-    "end": 494.115,
+    "start": 472.1114,
+    "end": 504.8912,
     "title": "Student Programme",
     "cues": [
       {
@@ -1452,8 +1446,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 494.115,
-    "end": 522.7037,
+    "start": 504.8912,
+    "end": 533.4798,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1536,8 +1530,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 522.7037,
-    "end": 546.8418,
+    "start": 533.4798,
+    "end": 557.618,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1614,8 +1608,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 546.8418,
-    "end": 551.4418,
+    "start": 557.618,
+    "end": 562.218,
     "title": "Transformation",
     "cues": [],
     "pages": [
@@ -1631,8 +1625,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 551.4418,
-    "end": 588.6808,
+    "start": 562.218,
+    "end": 599.457,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -1740,8 +1734,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 588.6808,
-    "end": 614.855,
+    "start": 599.457,
+    "end": 625.6311,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -1806,8 +1800,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 614.855,
-    "end": 642.9946,
+    "start": 625.6311,
+    "end": 653.7708,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -1886,8 +1880,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 642.9946,
-    "end": 669.6377,
+    "start": 653.7708,
+    "end": 680.4139,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -1949,8 +1943,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 669.6377,
-    "end": 700.1221,
+    "start": 680.4139,
+    "end": 710.8982,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2033,8 +2027,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 700.1221,
-    "end": 765.1305,
+    "start": 710.8982,
+    "end": 775.9067,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2222,8 +2216,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 765.1305,
-    "end": 769.7305,
+    "start": 775.9067,
+    "end": 780.5067,
     "title": "Renderings",
     "cues": [],
     "pages": [
@@ -2239,8 +2233,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 769.7305,
-    "end": 794.2306,
+    "start": 780.5067,
+    "end": 805.0067,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2317,8 +2311,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 794.2306,
-    "end": 823.2306,
+    "start": 805.0067,
+    "end": 834.0067,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2403,8 +2397,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 823.2306,
-    "end": 839.7306,
+    "start": 834.0067,
+    "end": 850.5068,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2460,8 +2454,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 839.7306,
-    "end": 867.4523,
+    "start": 850.5068,
+    "end": 878.2285,
     "title": "Conclusion",
     "cues": [
       {

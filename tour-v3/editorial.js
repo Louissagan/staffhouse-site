@@ -154,6 +154,49 @@ export function createEditorialStage(tour) {
   const uSiteRing=urbSvg.querySelector("#urb-site-ring"), uSiteDot=urbSvg.querySelector("#urb-site-dot");
   urbStage.append(urbImg,urbSvg);
 
+  // C02-02 Surrounding buildings: Sackville St. Building (1902) -> Renold / Sister (1962) -> Jackson's Mill (c. 1827)
+  const ctxStage=element("div","context-stage");
+  ctxStage.hidden=true;
+  const ctxImg=element("img","");ctxImg.src="tour-v3/research/figure-03-print.webp";ctxImg.alt="Surrounding buildings and visual context around Staff House";
+  const ctxSvg=document.createElementNS(NS,"svg");
+  ctxSvg.setAttribute("viewBox","0 0 1910 1352");
+  ctxSvg.setAttribute("preserveAspectRatio","xMidYMid meet");
+  ctxSvg.innerHTML=`<defs>
+      <mask id="mask-sack" maskUnits="userSpaceOnUse" x="0" y="0" width="1910" height="1352"><rect id="mask-sack-r" x="-101" y="-68" width="202" height="136" rx="4" fill="none" stroke="#fff" stroke-width="24" stroke-dasharray="680" stroke-dashoffset="680" transform="translate(246,311) rotate(-22)"/></mask>
+      <mask id="mask-ren" maskUnits="userSpaceOnUse" x="0" y="0" width="1910" height="1352"><rect id="mask-ren-r" x="-55" y="-33" width="110" height="66" rx="4" fill="none" stroke="#fff" stroke-width="24" stroke-dasharray="356" stroke-dashoffset="356" transform="translate(356,515) rotate(-21)"/></mask>
+      <mask id="mask-jack" maskUnits="userSpaceOnUse" x="0" y="0" width="1910" height="1352"><rect id="mask-jack-r" x="-53" y="-49" width="106" height="98" rx="4" fill="none" stroke="#fff" stroke-width="24" stroke-dasharray="412" stroke-dashoffset="412" transform="translate(538,578) rotate(-18.5)"/></mask>
+    </defs>
+    <!-- 1. Sackville Street Building (1902) -->
+    <rect id="ctx-sack-fill" x="-101" y="-68" width="202" height="136" rx="4" fill="#c83520" fill-opacity=".16" transform="translate(246,311) rotate(-22)" opacity="0"/>
+    <g mask="url(#mask-sack)"><rect x="-101" y="-68" width="202" height="136" rx="4" fill="none" stroke="#c83520" stroke-width="6.5" stroke-dasharray="18 11" transform="translate(246,311) rotate(-22)"/></g>
+    <g id="ctx-sack-tag" opacity="0">
+      <rect x="82" y="172" width="330" height="38" rx="5" fill="#c83520"/>
+      <text x="247" y="198" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="19" letter-spacing="1">SACKVILLE ST. BUILDING · 1902</text>
+    </g>
+    <!-- 2. Renold Building / Sister (1962) -->
+    <rect id="ctx-ren-fill" x="-55" y="-33" width="110" height="66" rx="4" fill="#c83520" fill-opacity=".17" transform="translate(356,515) rotate(-21)" opacity="0"/>
+    <g mask="url(#mask-ren)"><rect x="-55" y="-33" width="110" height="66" rx="4" fill="none" stroke="#c83520" stroke-width="6.5" stroke-dasharray="15 9" transform="translate(356,515) rotate(-21)"/></g>
+    <g id="ctx-ren-tag" opacity="0">
+      <rect x="78" y="496" width="212" height="38" rx="5" fill="#181816"/>
+      <text x="184" y="522" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="19" letter-spacing="1">RENOLD · SISTER</text>
+    </g>
+    <!-- 3. Jackson's Mill (c. 1827, oldest campus industrial survivor) -->
+    <rect id="ctx-jack-fill" x="-53" y="-49" width="106" height="98" rx="4" fill="#c83520" fill-opacity=".17" transform="translate(538,578) rotate(-18.5)" opacity="0"/>
+    <g mask="url(#mask-jack)"><rect x="-53" y="-49" width="106" height="98" rx="4" fill="none" stroke="#c83520" stroke-width="6.5" stroke-dasharray="15 9" transform="translate(538,578) rotate(-18.5)"/></g>
+    <g id="ctx-jack-tag" opacity="0">
+      <rect x="616" y="558" width="272" height="38" rx="5" fill="#c83520"/>
+      <text x="752" y="584" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="19" letter-spacing="1">JACKSON’S MILL · c. 1827</text>
+    </g>
+    <!-- Stitch links tying all three neighbours back to Staff House (456, 518) -->
+    <path id="ctx-link-1" d="M 314 378 L 444 504" fill="none" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="190" stroke-dashoffset="190"/>
+    <path id="ctx-link-2" d="M 405 504 L 440 515" fill="none" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="45" stroke-dashoffset="45"/>
+    <path id="ctx-link-3" d="M 503 546 L 474 528" fill="none" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="45" stroke-dashoffset="45"/>`;
+  const cMaskSack=ctxSvg.querySelector("#mask-sack-r"), cSackFill=ctxSvg.querySelector("#ctx-sack-fill"), cSackTag=ctxSvg.querySelector("#ctx-sack-tag");
+  const cMaskRen=ctxSvg.querySelector("#mask-ren-r"), cRenFill=ctxSvg.querySelector("#ctx-ren-fill"), cRenTag=ctxSvg.querySelector("#ctx-ren-tag");
+  const cMaskJack=ctxSvg.querySelector("#mask-jack-r"), cJackFill=ctxSvg.querySelector("#ctx-jack-fill"), cJackTag=ctxSvg.querySelector("#ctx-jack-tag");
+  const cLink1=ctxSvg.querySelector("#ctx-link-1"), cLink2=ctxSvg.querySelector("#ctx-link-2"), cLink3=ctxSvg.querySelector("#ctx-link-3");
+  ctxStage.append(ctxImg,ctxSvg);
+
   // C04-02 A frame designed to grow: draw added extension volume on MODEL 01 (left) -> slide right onto MODEL 02 (right)
   const growStage=element("div","grow-stage");
   growStage.hidden=true;
@@ -186,7 +229,7 @@ export function createEditorialStage(tour) {
   const gMover=growSvg.querySelector("#grow-mover"), gMoverSolid=growSvg.querySelector("#grow-mover-solid"), gMoverDash=growSvg.querySelector("#grow-mover-dash");
   growStage.append(growImg,growSvg);
 
-  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,growStage);figure.append(imageWindow,caption);
+  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
@@ -205,13 +248,15 @@ export function createEditorialStage(tour) {
       const isBrief=Boolean(page.briefStage);
       const isCol=Boolean(page.columnStage);
       const isUrb=Boolean(page.urbanStage);
+      const isCtx=Boolean(page.contextStage);
       const isGrow=Boolean(page.growStage);
       briefStage.hidden=!isBrief;
       colStage.hidden=!isCol;
       urbStage.hidden=!isUrb;
+      ctxStage.hidden=!isCtx;
       growStage.hidden=!isGrow;
-      detail.hidden=isBrief||isCol||isUrb||isGrow;
-      if(!isBrief&&!isCol&&!isUrb&&!isGrow){
+      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow;
+      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow){
         detail.src=page.image;
         const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
         priorDrawing.hidden=!sameSeries;
@@ -307,6 +352,34 @@ export function createEditorialStage(tour) {
       const sPop=Math.max(ramp(local,4.5,5.1),ramp(local,7.1,7.6));
       uSiteDot.style.opacity=String(sPop);
       uSiteRing.style.opacity=String(sPop*.85);
+      return;
+    }
+    if(page.contextStage){
+      const local=Math.max(0,time-page.at);
+      // C02-02 cues (local = time - page.at):
+      // 3.80..8.35: Sackville Street Building -> trace dashed box (4.10..5.65s)
+      // 8.35..13.77: Renold Building / Sister -> trace dashed box (8.85..10.35s)
+      // 13.77..20.42: Jackson's Mill (1827) -> trace dashed box (14.35..15.85s)
+      // 20.70..29.47: stitch neighbouring buildings back together -> draw stitch lines (21.10..22.60s), hold steady
+      const sP=reduced?1:ramp(local,4.1,5.65);
+      const rP=reduced?1:ramp(local,8.85,10.35);
+      const jP=reduced?1:ramp(local,14.35,15.85);
+      const lP=reduced?1:ramp(local,21.1,22.6);
+      cMaskSack.style.strokeDashoffset=String(680*(1-sP));
+      cSackFill.style.opacity=String(sP);
+      cSackTag.style.opacity=String(ramp(local,4.45,5.2));
+      cMaskRen.style.strokeDashoffset=String(356*(1-rP));
+      cRenFill.style.opacity=String(rP);
+      cRenTag.style.opacity=String(ramp(local,9.15,9.9));
+      cMaskJack.style.strokeDashoffset=String(412*(1-jP));
+      cJackFill.style.opacity=String(jP);
+      cJackTag.style.opacity=String(ramp(local,14.7,15.45));
+      cLink1.style.strokeDashoffset=String(190*(1-lP));
+      cLink1.style.opacity=String(lP>.02?1:0);
+      cLink2.style.strokeDashoffset=String(45*(1-lP));
+      cLink2.style.opacity=String(lP>.02?1:0);
+      cLink3.style.strokeDashoffset=String(45*(1-lP));
+      cLink3.style.opacity=String(lP>.02?1:0);
       return;
     }
     if(page.growStage){

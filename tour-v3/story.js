@@ -170,7 +170,7 @@ export const scenes = [
     "id": "C02",
     "chapter": "Collection",
     "start": 62.2858,
-    "end": 90.1162,
+    "end": 99.894,
     "title": "Urban Context",
     "cues": [
       {
@@ -187,31 +187,37 @@ export const scenes = [
       },
       {
         "start": 8.133,
-        "end": 11.938,
+        "end": 11.928,
         "text": "Within that campus, Staff House occupies a telling threshold:",
         "zh": "在校园肌理中，Staff House 正处在耐人寻味的交界处："
       },
       {
-        "start": 11.938,
-        "end": 15.523,
-        "text": "on one side stands the listed Victorian Sackville Street Building;",
-        "zh": "一侧是列入保护名录的维多利亚时期萨克维尔街大楼，"
+        "start": 11.928,
+        "end": 16.479,
+        "text": "to the north-west stands the listed Victorian Sackville Street Building;",
+        "zh": "西北侧是列入保护名录的维多利亚时期萨克维尔街大楼；"
       },
       {
-        "start": 15.523,
-        "end": 19.557,
-        "text": "on the other, the Grade II listed post-war modernist Renold Building.",
-        "zh": "另一侧是二级保护的战后现代主义雷诺德楼。"
+        "start": 16.479,
+        "end": 21.899,
+        "text": "beside us stands the Grade II listed modernist Renold Building, now home to Sister;",
+        "zh": "紧邻西侧是二级保护的战后现代主义雷诺德楼（现为 Sister 创新中心）；"
       },
       {
-        "start": 19.837,
-        "end": 24.745,
-        "text": "Sitting right between them, Staff House is positioned to stitch neighbouring buildings",
-        "zh": "夹在二者之间，Staff House 恰恰具备重新缝合周边建筑"
+        "start": 21.899,
+        "end": 28.557,
+        "text": "and directly across the courtyard rises Jackson’s Mill, the campus’s oldest cotton mill dating back to 1827.",
+        "zh": "而隔院相望的则是始建于 1827 年、校园内最古老的工业遗产——杰克逊棉纺厂（Jackson’s Mill）。"
       },
       {
-        "start": 24.745,
-        "end": 27.18,
+        "start": 28.837,
+        "end": 34.532,
+        "text": "Sitting right between these three eras, Staff House is positioned to stitch neighbouring buildings",
+        "zh": "置身于这三个历史时代的交汇点，Staff House 恰恰具备重新缝合周边建筑"
+      },
+      {
+        "start": 34.532,
+        "end": 36.959,
         "text": "and fragmented public spaces back together.",
         "zh": "与公共空间的位置优势。"
       }
@@ -244,19 +250,20 @@ export const scenes = [
         "study": {
           "number": 3,
           "heading": "Between two campuses",
-          "note": "The group’s map pairs the building footprints with the views from the streets between them.",
+          "note": "Sackville Street Building, Renold Building (Sister), and 1827 Jackson’s Mill frame Staff House on three sides.",
           "sheet": "Surrounding buildings and visual context",
           "original": "tour-v3/research/sheet-03-print.webp"
         },
-        "offset": 8.133
+        "offset": 8.133,
+        "contextStage": true
       }
     ]
   },
   {
     "id": "C03",
     "chapter": "Collection",
-    "start": 90.1162,
-    "end": 112.6586,
+    "start": 99.894,
+    "end": 122.4364,
     "title": "Origins of Staff House",
     "cues": [
       {
@@ -333,8 +340,8 @@ export const scenes = [
   {
     "id": "C04",
     "chapter": "Collection",
-    "start": 112.6586,
-    "end": 141.8565,
+    "start": 122.4364,
+    "end": 151.6343,
     "title": "A frame designed to grow",
     "cues": [
       {
@@ -436,8 +443,8 @@ export const scenes = [
   {
     "id": "C05",
     "chapter": "Collection",
-    "start": 141.8565,
-    "end": 165.7764,
+    "start": 151.6343,
+    "end": 175.5542,
     "title": "Existing Conditions",
     "cues": [
       {
@@ -505,8 +512,8 @@ export const scenes = [
   {
     "id": "S00",
     "chapter": "Selection",
-    "start": 165.7764,
-    "end": 170.3764,
+    "start": 175.5542,
+    "end": 180.1542,
     "title": "Selection",
     "cues": [],
     "pages": [
@@ -522,8 +529,8 @@ export const scenes = [
   {
     "id": "S01",
     "chapter": "Selection",
-    "start": 170.3764,
-    "end": 198.576,
+    "start": 180.1542,
+    "end": 208.3537,
     "title": "Heritage Value and Demolition",
     "cues": [
       {
@@ -621,8 +628,8 @@ export const scenes = [
   {
     "id": "S02",
     "chapter": "Selection",
-    "start": 198.576,
-    "end": 234.0895,
+    "start": 208.3537,
+    "end": 243.8673,
     "title": "Selection and Design Position",
     "cues": [
       {
@@ -720,8 +727,8 @@ export const scenes = [
   {
     "id": "O00",
     "chapter": "Organisation",
-    "start": 234.0895,
-    "end": 238.6895,
+    "start": 243.8673,
+    "end": 248.4673,
     "title": "Organisation",
     "cues": [],
     "pages": [
@@ -737,8 +744,8 @@ export const scenes = [
   {
     "id": "O01",
     "chapter": "Organisation",
-    "start": 238.6895,
-    "end": 262.8389,
+    "start": 248.4673,
+    "end": 272.6167,
     "title": "Urban Movement",
     "cues": [
       {
@@ -834,8 +841,8 @@ export const scenes = [
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 262.8389,
-    "end": 286.7482,
+    "start": 272.6167,
+    "end": 296.526,
     "title": "Northern Plaza",
     "cues": [
       {
@@ -908,8 +915,8 @@ export const scenes = [
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 286.7482,
-    "end": 319.3384,
+    "start": 296.526,
+    "end": 329.1162,
     "title": "Southwestern Plaza",
     "cues": [
       {
@@ -991,8 +998,8 @@ export const scenes = [
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 319.3384,
-    "end": 357.8844,
+    "start": 329.1162,
+    "end": 367.6622,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
@@ -1077,8 +1084,8 @@ export const scenes = [
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 357.8844,
-    "end": 386.4232,
+    "start": 367.6622,
+    "end": 396.201,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1152,8 +1159,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 386.4232,
-    "end": 414.7731,
+    "start": 396.201,
+    "end": 424.5508,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1242,8 +1249,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 414.7731,
-    "end": 442.0853,
+    "start": 424.5508,
+    "end": 451.863,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1331,8 +1338,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 442.0853,
-    "end": 470.1158,
+    "start": 451.863,
+    "end": 479.8936,
     "title": "Student Programme",
     "cues": [
       {
@@ -1418,8 +1425,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 470.1158,
-    "end": 493.7458,
+    "start": 479.8936,
+    "end": 503.5235,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1502,8 +1509,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 493.7458,
-    "end": 513.1746,
+    "start": 503.5235,
+    "end": 522.9524,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1580,8 +1587,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 513.1746,
-    "end": 517.7746,
+    "start": 522.9524,
+    "end": 527.5524,
     "title": "Transformation",
     "cues": [],
     "pages": [
@@ -1597,8 +1604,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 517.7746,
-    "end": 555.0136,
+    "start": 527.5524,
+    "end": 564.7914,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -1706,8 +1713,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 555.0136,
-    "end": 581.1878,
+    "start": 564.7914,
+    "end": 590.9655,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -1772,8 +1779,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 581.1878,
-    "end": 609.3274,
+    "start": 590.9655,
+    "end": 619.1052,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -1852,8 +1859,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 609.3274,
-    "end": 635.9705,
+    "start": 619.1052,
+    "end": 645.7483,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -1915,8 +1922,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 635.9705,
-    "end": 666.4549,
+    "start": 645.7483,
+    "end": 676.2327,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -1999,8 +2006,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 666.4549,
-    "end": 731.4633,
+    "start": 676.2327,
+    "end": 741.2411,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2188,8 +2195,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 731.4633,
-    "end": 736.0633,
+    "start": 741.2411,
+    "end": 745.8411,
     "title": "Renderings",
     "cues": [],
     "pages": [
@@ -2205,8 +2212,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 736.0633,
-    "end": 760.5634,
+    "start": 745.8411,
+    "end": 770.3411,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2283,8 +2290,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 760.5634,
-    "end": 789.5634,
+    "start": 770.3411,
+    "end": 799.3411,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2369,8 +2376,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 789.5634,
-    "end": 806.0634,
+    "start": 799.3411,
+    "end": 815.8412,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2426,8 +2433,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 806.0634,
-    "end": 833.7851,
+    "start": 815.8412,
+    "end": 843.5629,
     "title": "Conclusion",
     "cues": [
       {

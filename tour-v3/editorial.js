@@ -300,7 +300,31 @@ export function createEditorialStage(tour) {
   ]);
   cmpStage.append(cmpHeadL,cmpHeadR,cmpP59.el,cmpP65.el,cmpE59.el,cmpE65.el);
 
-  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,cmpStage);figure.append(imageWindow,caption);
+  // S01-02 Sequential 3-column neighbour triptych (Jackson's Mill -> Renold -> Barnes Wallis): enter in color -> B&W -> bold trait stamp
+  const tripStage=element("div","triptych-stage");
+  tripStage.hidden=true;
+  const tripCols=[
+    {src:"tour-v3/plates/s01-triptych-mill.webp",num:"01 · c. 1827",trait:"HISTORIC",name:"Jackson’s Mill",sub:"Industrial Brick Heritage"},
+    {src:"tour-v3/plates/s01-triptych-renold.webp",num:"02 · 1962",trait:"MODERNIST",name:"Renold Building",sub:"Grade II Listed Icon"},
+    {src:"tour-v3/plates/s01-triptych-barnes.webp",num:"03 · 1965",trait:"SCULPTURAL",name:"Barnes Wallis",sub:"Bold Monumental Form"},
+  ].map(d=>{
+    const col=element("div","trip-col");
+    const im=element("img","");im.src=d.src;im.alt=d.name;
+    const scrim=element("div","trip-scrim");
+    const stamp=element("div","trip-stamp");
+    stamp.append(
+      element("span","trip-num",d.num),
+      element("span","trip-trait",d.trait),
+      element("span","trip-rule"),
+      element("span","trip-name",d.name),
+      element("span","trip-sub",d.sub)
+    );
+    col.append(im,scrim,stamp);
+    tripStage.append(col);
+    return {col,im,scrim,stamp};
+  });
+
+  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,cmpStage,tripStage);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
@@ -323,6 +347,7 @@ export function createEditorialStage(tour) {
       const isGrow=Boolean(page.growStage);
       const isArch=Boolean(page.archiveStage);
       const isCmp=Boolean(page.compareStage);
+      const isTrip=Boolean(page.triptychStage);
       briefStage.hidden=!isBrief;
       colStage.hidden=!isCol;
       urbStage.hidden=!isUrb;
@@ -330,8 +355,9 @@ export function createEditorialStage(tour) {
       growStage.hidden=!isGrow;
       archStage.hidden=!isArch;
       cmpStage.hidden=!isCmp;
-      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isCmp;
-      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isCmp){
+      tripStage.hidden=!isTrip;
+      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isCmp||isTrip;
+      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isCmp&&!isTrip){
         detail.src=page.image;
         const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
         priorDrawing.hidden=!sameSeries;
@@ -524,6 +550,29 @@ export function createEditorialStage(tour) {
       cmpP65.hls[0].style.opacity=String(eastP);
       cmpE65.hls[0].style.opacity=String(eastP);
       cmpE65.hls[1].style.opacity=String(storyP);
+      return;
+    }
+    if(page.triptychStage){
+      const localScene=Math.max(0,time-page.scene.start);
+      const cues=page.scene.cues||[];
+      const baseAt=page.at-page.scene.start;
+      const starts=[
+        cues[3]?.start ?? baseAt,
+        cues[4]?.start ?? (baseAt+4.6),
+        cues[5]?.start ?? (baseAt+7.5),
+      ];
+      tripCols.forEach((c,i)=>{
+        const t0=starts[i];
+        const showP=reduced?Number(localScene>=t0-0.05):ramp(localScene,t0-0.08,t0+0.42);
+        const bwP=reduced?Number(localScene>=t0+0.35):ramp(localScene,t0+0.50,t0+1.18);
+        const stampP=reduced?Number(localScene>=t0+0.45):ramp(localScene,t0+0.82,t0+1.34);
+        c.col.style.opacity=String(showP);
+        c.col.style.transform=`translateY(${((1-showP)*18).toFixed(1)}px)`;
+        c.im.style.filter=`grayscale(${bwP.toFixed(3)}) contrast(${(1+0.15*bwP).toFixed(3)}) brightness(${(1-0.16*bwP).toFixed(3)})`;
+        c.scrim.style.opacity=String(bwP);
+        c.stamp.style.opacity=String(stampP);
+        c.stamp.style.transform=`translateY(-50%) scale(${(1.07-0.07*stampP).toFixed(4)})`;
+      });
       return;
     }
     if(page.columnStage){

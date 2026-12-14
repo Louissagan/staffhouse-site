@@ -69,7 +69,7 @@
 
 /* C05-02 Frontal photo -> red circular-to-rectangular guide lines -> continuous morph to figure-34 */
 .column-stage{position:relative;width:min(100cqw,calc(100cqh * 1501 / 1019));height:auto;aspect-ratio:1501/1019;background:#ffffff;overflow:hidden}
-.column-stage[hidden],.urban-stage[hidden],.context-stage[hidden],.grow-stage[hidden],.archive-stage[hidden],.compare-stage[hidden]{display:none!important}
+.column-stage[hidden],.urban-stage[hidden],.context-stage[hidden],.grow-stage[hidden],.archive-stage[hidden],.compare-stage[hidden],.triptych-stage[hidden]{display:none!important}
 .column-stage img,.column-stage svg,.urban-stage img,.urban-stage svg,.context-stage img,.context-stage svg,.grow-stage img,.grow-stage svg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;will-change:opacity,transform}
 .column-stage svg,.urban-stage svg,.context-stage svg,.grow-stage svg{pointer-events:none}
 .urban-stage,.context-stage{position:relative;width:min(100cqw,calc(100cqh * 1910 / 1352));height:auto;aspect-ratio:1910/1352;background:#ffffff;overflow:hidden}
@@ -91,3 +91,14 @@
 .archive-sheet img{display:block;width:100%;height:100%;object-fit:contain;background:#faf7f0}
 .archive-tag{position:absolute;left:14px;top:14px;padding:4px 9px;border-radius:3px;background:rgba(24,24,22,.84);color:#faf8f2;font-family:monospace;font-size:11px;letter-spacing:.08em;line-height:1.2;pointer-events:none}
 .archive-count{position:absolute;right:14px;bottom:12px;padding:5px 10px;border-radius:3px;background:rgba(200,53,32,.92);color:#fff;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:.1em;z-index:20;pointer-events:none}
+/* S01-02 Three-column neighbour B&W comparison triptych (Jackson's Mill -> Renold -> Barnes Wallis) */
+.triptych-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);width:min(100%,1380px);height:100%;margin:0 auto;padding:clamp(8px,1.2vh,14px) 0;box-sizing:border-box;background:#ffffff}
+.trip-col{position:relative;overflow:hidden;background:#161615;border-radius:2px;opacity:0;will-change:transform,opacity}
+.trip-col img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%;will-change:filter}
+.trip-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,13,.22) 0%,rgba(14,14,13,.56) 46%,rgba(14,14,13,.38) 100%);opacity:0;pointer-events:none;will-change:opacity}
+.trip-stamp{position:absolute;left:0;right:0;top:45%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 18px;opacity:0;pointer-events:none;will-change:transform,opacity}
+.trip-num{display:inline-block;padding:4px 10px;border-radius:3px;background:#c83520;color:#ffffff;font-family:monospace;font-size:clamp(11px,.9vw,13px);font-weight:700;letter-spacing:.14em;margin-bottom:12px}
+.trip-trait{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:clamp(26px,3.1vw,46px);font-weight:800;letter-spacing:.10em;color:#ffffff;line-height:1.05;text-shadow:0 4px 22px rgba(0,0,0,.45)}
+.trip-rule{width:46px;height:2.5px;background:#c83520;margin:13px 0 11px}
+.trip-name{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:clamp(12px,1.05vw,15px);font-weight:700;letter-spacing:.12em;color:#ffffff;text-transform:uppercase}
+.trip-sub{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:clamp(11px,.88vw,13px);font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.86);margin-top:4px}

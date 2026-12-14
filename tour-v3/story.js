@@ -545,7 +545,7 @@ export const scenes = [
     "id": "S01",
     "chapter": "Selection",
     "start": 179.2999,
-    "end": 210.0935,
+    "end": 213.9049,
     "title": "Heritage Value and Demolition",
     "cues": [
       {
@@ -568,31 +568,37 @@ export const scenes = [
       },
       {
         "start": 11.007,
-        "end": 16.57,
+        "end": 16.419,
         "text": "Its vulnerability comes from sitting in between: neither as old as 1827 Jackson’s Mill,",
         "zh": "它之所以面临拆除，恰恰在于“既不够老、也不够新”：既不如 1827 年的 Jackson’s Mill 历史久远，"
       },
       {
-        "start": 16.57,
-        "end": 19.518,
-        "text": "nor as formally distinctive as its listed neighbours.",
-        "zh": "也不如旁边两栋保留建筑那样造型鲜明。"
+        "start": 16.419,
+        "end": 20.541,
+        "text": "nor as formally distinctive as the Grade II listed Renold Building",
+        "zh": "也不如二级保护建筑雷诺德楼（Renold Building）那样具有鲜明的现代主义标志性，"
       },
       {
-        "start": 19.797,
-        "end": 22.269,
+        "start": 20.541,
+        "end": 23.329,
+        "text": "or the sculptural Barnes Wallis complex beside it.",
+        "zh": "或是旁边造型极具雕塑感的 Barnes Wallis 建筑群。"
+      },
+      {
+        "start": 23.609,
+        "end": 26.081,
         "text": "Our strategy turns that weakness into an anchor:",
         "zh": "我们的策略，正是把这一短板转化为枢纽："
       },
       {
-        "start": 22.269,
-        "end": 26.922,
+        "start": 26.081,
+        "end": 30.734,
         "text": "retaining its reusable concrete frame and wrapping it in an expressive high-tech façade",
         "zh": "保留可再利用的混凝土框架，并包裹一层高技派现代外立面，"
       },
       {
-        "start": 26.922,
-        "end": 30.143,
+        "start": 30.734,
+        "end": 33.955,
         "text": "to elevate Staff House into a vital new core for the campus.",
         "zh": "将其焕新为更具价值与辨识度的校园新核心。"
       }
@@ -607,24 +613,31 @@ export const scenes = [
       },
       {
         "key": "S01-02",
-        "subject": "01 · Heritage & Urban Threshold (Placeholder)",
-        "image": "tour-v3/analysis/sel-01-heritage.svg",
-        "layout": "plate",
+        "subject": "Sitting In Between · Jackson’s Mill (1827), Renold (1962) & Barnes Wallis (1965)",
+        "image": "tour-v3/plates/s01-triptych-mill.webp",
+        "layout": "research",
+        "triptychStage": true,
+        "study": {
+          "heading": "Neither old enough, nor formally iconic",
+          "note": "Jackson’s Mill (Historic 1827), Renold Building (Listed Modernist 1962), Barnes Wallis (Sculptural 1965).",
+          "sheet": "Adjacent character comparison",
+          "original": "tour-v3/plates/s01-triptych-mill.webp"
+        },
         "offset": 11.007
       },
       {
         "key": "S01-03",
         "subject": "A case for continued use",
         "image": "tour-v3/plates/drone-27-wide.webp",
-        "offset": 19.797
+        "offset": 23.609
       }
     ]
   },
   {
     "id": "S02",
     "chapter": "Selection",
-    "start": 210.0935,
-    "end": 259.1669,
+    "start": 213.9049,
+    "end": 262.9782,
     "title": "Selection and Design Position",
     "cues": [
       {
@@ -691,34 +704,41 @@ export const scenes = [
     "pages": [
       {
         "key": "S02-01",
-        "subject": "02 · Access & Separated Arrivals (Placeholder)",
-        "image": "tour-v3/analysis/sel-02-access.svg",
+        "subject": "01 · Heritage & Urban Threshold (Placeholder)",
+        "image": "tour-v3/analysis/sel-01-heritage.svg",
         "layout": "plate",
         "offset": 0
       },
       {
         "key": "S02-02",
+        "subject": "02 · Access & Separated Arrivals (Placeholder)",
+        "image": "tour-v3/analysis/sel-02-access.svg",
+        "layout": "plate",
+        "offset": 5.954
+      },
+      {
+        "key": "S02-03",
         "subject": "03 · Public Passage & Courtyard Flow (Placeholder)",
         "image": "tour-v3/analysis/sel-03-passage.svg",
         "layout": "plate",
         "offset": 12.703
       },
       {
-        "key": "S02-03",
+        "key": "S02-04",
         "subject": "04 · Water Memory · Medlock Culvert (Placeholder)",
         "image": "tour-v3/analysis/sel-04-medlock.svg",
         "layout": "plate",
         "offset": 21.503
       },
       {
-        "key": "S02-04",
+        "key": "S02-05",
         "subject": "05 · Green & Open Space Continuity (Placeholder)",
         "image": "tour-v3/analysis/sel-05-green.svg",
         "layout": "plate",
         "offset": 28.608
       },
       {
-        "key": "S02-05",
+        "key": "S02-06",
         "subject": "Live 3D model · site overview",
         "image": "tour-v3/plates/cam-BL04.webp",
         "motion": {
@@ -731,8 +751,8 @@ export const scenes = [
   {
     "id": "O00",
     "chapter": "Organisation",
-    "start": 259.1669,
-    "end": 263.7669,
+    "start": 262.9782,
+    "end": 267.5782,
     "title": "Organisation",
     "cues": [],
     "pages": [
@@ -748,8 +768,8 @@ export const scenes = [
   {
     "id": "O01",
     "chapter": "Organisation",
-    "start": 263.7669,
-    "end": 292.3662,
+    "start": 267.5782,
+    "end": 296.1775,
     "title": "Urban Movement",
     "cues": [
       {
@@ -851,8 +871,8 @@ export const scenes = [
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 292.3662,
-    "end": 316.2755,
+    "start": 296.1775,
+    "end": 320.0868,
     "title": "Northern Plaza",
     "cues": [
       {
@@ -925,8 +945,8 @@ export const scenes = [
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 316.2755,
-    "end": 348.8657,
+    "start": 320.0868,
+    "end": 352.677,
     "title": "Southwestern Plaza",
     "cues": [
       {
@@ -1008,8 +1028,8 @@ export const scenes = [
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 348.8657,
-    "end": 387.4117,
+    "start": 352.677,
+    "end": 391.223,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
@@ -1094,8 +1114,8 @@ export const scenes = [
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 387.4117,
-    "end": 415.9505,
+    "start": 391.223,
+    "end": 419.7618,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1169,8 +1189,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 415.9505,
-    "end": 445.0187,
+    "start": 419.7618,
+    "end": 448.83,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1259,8 +1279,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 445.0187,
-    "end": 472.261,
+    "start": 448.83,
+    "end": 476.0724,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1348,8 +1368,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 472.261,
-    "end": 505.0408,
+    "start": 476.0724,
+    "end": 508.8522,
     "title": "Student Programme",
     "cues": [
       {
@@ -1435,8 +1455,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 505.0408,
-    "end": 533.6295,
+    "start": 508.8522,
+    "end": 537.4408,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1519,8 +1539,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 533.6295,
-    "end": 557.7676,
+    "start": 537.4408,
+    "end": 561.579,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1597,8 +1617,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 557.7676,
-    "end": 562.3676,
+    "start": 561.579,
+    "end": 566.179,
     "title": "Transformation",
     "cues": [],
     "pages": [
@@ -1614,8 +1634,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 562.3676,
-    "end": 599.6066,
+    "start": 566.179,
+    "end": 603.418,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -1723,8 +1743,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 599.6066,
-    "end": 625.7808,
+    "start": 603.418,
+    "end": 629.5921,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -1789,8 +1809,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 625.7808,
-    "end": 653.9205,
+    "start": 629.5921,
+    "end": 657.7318,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -1869,8 +1889,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 653.9205,
-    "end": 680.5635,
+    "start": 657.7318,
+    "end": 684.3749,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -1932,8 +1952,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 680.5635,
-    "end": 711.0479,
+    "start": 684.3749,
+    "end": 714.8592,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2016,8 +2036,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 711.0479,
-    "end": 776.0563,
+    "start": 714.8592,
+    "end": 779.8677,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2205,8 +2225,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 776.0563,
-    "end": 780.6563,
+    "start": 779.8677,
+    "end": 784.4677,
     "title": "Renderings",
     "cues": [],
     "pages": [
@@ -2222,8 +2242,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 780.6563,
-    "end": 805.1564,
+    "start": 784.4677,
+    "end": 808.9677,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2300,8 +2320,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 805.1564,
-    "end": 834.1564,
+    "start": 808.9677,
+    "end": 837.9677,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2386,8 +2406,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 834.1564,
-    "end": 850.6564,
+    "start": 837.9677,
+    "end": 854.4678,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2443,8 +2463,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 850.6564,
-    "end": 878.3781,
+    "start": 854.4678,
+    "end": 882.1895,
     "title": "Conclusion",
     "cues": [
       {

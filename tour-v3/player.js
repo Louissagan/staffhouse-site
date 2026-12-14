@@ -1,5 +1,5 @@
 import {chapterPicker} from "./chapter-picker.js?v=spoken1";
-import {scenes} from "./story.js?v=editorial3";
+import {scenes} from "./story.js?v=hybrid4";
 import {createEditorialStage} from "./editorial.js?v=spoken1";
 
 const pageList = scenes.flatMap((scene, sceneIndex) => scene.pages.map((page, index) => ({
@@ -17,7 +17,7 @@ export function createGuidedTour({paint, release}) {
   const mode = byId("tour-mode"), clock = byId("tour-clock");
   const previous = byId("tour-prev"), next = byId("tour-next");
   const drawEditorial = createEditorialStage(tour);
-  const audio = new Audio("tour-v3/narration.mp3?v=editorial3");
+  const audio = new Audio("tour-v3/narration.mp3?v=hybrid4");
   audio.preload = "none";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const guided = [null, "", "tour"].includes(new URLSearchParams(location.search).get("view"));
@@ -79,7 +79,7 @@ export function createGuidedTour({paint, release}) {
       byId("tour-title").textContent=page.scene.title;
       chapters.setCurrent(page.scene.id);
       plate.hidden=native||page.layout==="chapter"||page.layout==="research";
-      if(!plate.hidden){plate.src=page.image;plate.alt=page.subject;}
+      if(!plate.hidden){plate.src=page.image;plate.alt=page.subject;if(page.layout==="plate")plate.style.transform="none";}
       byId("tour-game").hidden=page.scene.id!=="T06";
       const source=byId("tour-source");source.hidden=!page.source;
       if(page.source){source.href=page.source;source.textContent=page.sourceLabel||"Source";}
@@ -99,7 +99,7 @@ export function createGuidedTour({paint, release}) {
       fitCaption();
     }
     const progress=Math.min(1,Math.max(0,(time-page.at)/(page.end-page.at)));
-    if(!native && page.layout!=="chapter"){
+    if(!native && page.layout!=="chapter" && page.layout!=="plate"){
       const img=page.layout==="research"?tour.querySelector(".study-detail"):plate;
       if(img){
         const ease=progress*progress*(3-2*progress);

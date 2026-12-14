@@ -1181,48 +1181,36 @@ export const scenes = [
     "id": "O04",
     "chapter": "Organisation",
     "start": 387.7487,
-    "end": 426.2947,
+    "end": 417.963,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
         "start": 0.4,
-        "end": 5.349,
-        "text": "Reading the Ground Floor in plan and section shows how deliberately we adjust the existing frame.",
-        "zh": "对照首层平面与剖面，可以看到我们对既有框架的精准调整。"
+        "end": 5.486,
+        "text": "Cutting live through the Ground Floor, we excavate two feet across the principal spaces—",
+        "zh": "实时剖切首层，我们将主要空间地坪下挖两英尺——"
       },
       {
-        "start": 5.629,
-        "end": 9.593,
-        "text": "Originally, the Ground Floor had a clear height of just ten feet.",
-        "zh": "原建筑首层净高仅有十英尺。"
+        "start": 5.486,
+        "end": 12.772,
+        "text": "lifting the original ten-foot clear height to match the uniform twelve-foot rhythm above, subject to foundation verification.",
+        "zh": "使原十英尺首层净高与上方统一的十二英尺层高对齐，具体开挖仍须地基结构核验。"
       },
       {
-        "start": 9.593,
-        "end": 15.523,
-        "text": "By excavating two feet across the principal ground spaces, we raise it to a uniform twelve feet—",
-        "zh": "通过将主要首层地坪下挖两英尺，我们把层高统一至十二英尺，"
-      },
-      {
-        "start": 15.523,
-        "end": 21.104,
-        "text": "matching the twelve-foot storey height of every floor above, subject to foundation verification.",
-        "zh": "与上方各层的十二英尺层高对齐，当然具体开挖仍须地基结构核验。"
-      },
-      {
-        "start": 21.384,
-        "end": 26.755,
+        "start": 13.052,
+        "end": 18.423,
         "text": "Wrapped along the north, west, and short south return is a ten-foot perimeter band:",
         "zh": "沿北侧、西侧及南侧短边包裹出一圈十英尺宽的边界空间："
       },
       {
-        "start": 26.755,
-        "end": 32.146,
+        "start": 18.423,
+        "end": 23.814,
         "text": "in summer, it opens as a sheltered semi-outdoor grey space stepping into the sunken plaza;",
         "zh": "夏季敞开作为连接下沉广场的半室外灰空间；"
       },
       {
-        "start": 32.146,
-        "end": 37.896,
+        "start": 23.814,
+        "end": 29.564,
         "text": "in winter, closing the outer skin turns that very same ten-foot band into warm interior space.",
         "zh": "冬季关闭外层表皮，这十英尺即刻转化为舒适的室内空间。"
       }
@@ -1230,29 +1218,17 @@ export const scenes = [
     "pages": [
       {
         "key": "O04-01",
-        "subject": "R04 S01 Long wing section · 10 ft → −2 ft → 12 ft",
-        "image": "tour-v3/plates/r04-s01-long-section.webp?v=h45",
-        "layout": "plate",
-        "offset": 0
-      },
-      {
-        "key": "O04-01B",
-        "subject": "Existing Ground Colonnade · Original 10 ft Clear Height",
-        "image": "tour-v3/plates/drone-25-colonnade.webp",
-        "offset": 5.629
-      },
-      {
-        "key": "O04-01C",
-        "subject": "Excavated −2 ft Perimeter Steps & 12 ft Glazed Ground Floor · Blender Render",
+        "subject": "Live 3D · Animated section sweep · 10 ft → −2 ft → 12 ft",
         "image": "tour-v3/renders/EXT-03.webp",
-        "offset": 9.593
-      },
-      {
-        "key": "O04-01D",
-        "subject": "Orthographic North Elevation · Uniform 12 ft Storey Rhythm",
-        "image": "tour-v3/renders/EXT-25N.webp",
-        "layout": "plate",
-        "offset": 15.523
+        "motion": {
+          "camera": "section",
+          "cut": "x",
+          "cutRatio": [
+            0.16,
+            0.56
+          ]
+        },
+        "offset": 0
       },
       {
         "key": "O04-02",
@@ -1267,44 +1243,27 @@ export const scenes = [
             "G-office"
           ]
         },
-        "offset": 21.384
+        "offset": 13.052
       },
       {
         "key": "O04-03",
-        "subject": "Live 3D · Ground Floor plan cut",
-        "image": "tour-v3/plates/cam-cafe.webp",
-        "motion": {
-          "orbit": {
-            "az": [
-              -28,
-              12
-            ],
-            "el": [
-              40,
-              36
-            ],
-            "dist": [
-              245,
-              225
-            ]
-          },
-          "cut": "G"
-        },
-        "offset": 26.755
+        "subject": "Summer 10 ft Grey Space & Excavated −2 ft Perimeter Steps · Blender Render",
+        "image": "tour-v3/renders/EXT-03.webp",
+        "offset": 18.423
       },
       {
         "key": "O04-04",
-        "subject": "Sunken plaza & 10 ft seasonal grey space · Blender Render",
-        "image": "tour-v3/renders/EXT-05.webp",
-        "offset": 32.146
+        "subject": "Winter Enclosed 10 ft Perimeter Band · Blender Render",
+        "image": "tour-v3/renders/EXT-02.webp",
+        "offset": 23.814
       }
     ]
   },
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 426.2947,
-    "end": 454.8335,
+    "start": 417.963,
+    "end": 446.5018,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1347,14 +1306,14 @@ export const scenes = [
     "pages": [
       {
         "key": "O05-01",
-        "subject": "Live 3D · Animated section sweep through outer bay",
-        "image": "tour-v3/plates/r04-s01-long-section.webp?v=h45",
+        "subject": "Live 3D · Animated section sweep · 1F +10 ft to 2F–3F +5 ft step-back",
+        "image": "tour-v3/renders/EXT-24.webp",
         "motion": {
           "camera": "section",
           "cut": "x",
           "cutRatio": [
-            0.22,
-            0.72
+            0.3,
+            0.76
           ]
         },
         "offset": 0
@@ -1362,7 +1321,7 @@ export const scenes = [
       {
         "key": "O05-02",
         "subject": "Live 3D Floor Plan · First Floor Spaces & +10 ft Year-Round Perimeter",
-        "image": "tour-v3/plates/cam-museum.webp",
+        "image": "tour-v3/plates/v8-museum.webp",
         "motion": {
           "plan": "1",
           "rooms": [
@@ -1376,19 +1335,12 @@ export const scenes = [
       },
       {
         "key": "O05-03",
-        "subject": "R04 S02 Short wing section · 2F–3F +5 ft void & nodes",
-        "image": "tour-v3/plates/r04-s02-short-section.webp?v=h45",
-        "layout": "plate",
+        "subject": "Stepped +5 ft Vertical Perimeter Void Along the Upper Facade · Blender Render",
+        "image": "tour-v3/renders/EXT-24.webp",
         "offset": 14.779
       },
       {
-        "key": "O05-03B",
-        "subject": "Vertical Perimeter Void Along the Upper Facade · Blender Render",
-        "image": "tour-v3/renders/EXT-24.webp",
-        "offset": 19.978
-      },
-      {
-        "key": "O05-03C",
+        "key": "O05-04",
         "subject": "Cross-Level Stairs & Cantilevered Viewing Balconies · Blender Render",
         "image": "tour-v3/renders/INT-10B.webp",
         "offset": 23.148
@@ -1398,8 +1350,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 454.8335,
-    "end": 486.2763,
+    "start": 446.5018,
+    "end": 477.9446,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1523,8 +1475,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 486.2763,
-    "end": 511.2232,
+    "start": 477.9446,
+    "end": 502.8915,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1639,8 +1591,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 511.2232,
-    "end": 539.9322,
+    "start": 502.8915,
+    "end": 531.6005,
     "title": "Student Programme",
     "cues": [
       {
@@ -1764,8 +1716,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 539.9322,
-    "end": 564.9889,
+    "start": 531.6005,
+    "end": 556.6572,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1886,8 +1838,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 564.9889,
-    "end": 584.3579,
+    "start": 556.6572,
+    "end": 576.0262,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -2008,8 +1960,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 584.3579,
-    "end": 589.2932,
+    "start": 576.0262,
+    "end": 580.9615,
     "title": "Transformation",
     "cues": [
       {
@@ -2032,8 +1984,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 589.2932,
-    "end": 626.5322,
+    "start": 580.9615,
+    "end": 618.2005,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -2141,8 +2093,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 626.5322,
-    "end": 652.7063,
+    "start": 618.2005,
+    "end": 644.3746,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -2213,8 +2165,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 652.7063,
-    "end": 680.846,
+    "start": 644.3746,
+    "end": 672.5143,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -2293,8 +2245,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 680.846,
-    "end": 707.4891,
+    "start": 672.5143,
+    "end": 699.1574,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -2356,8 +2308,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 707.4891,
-    "end": 737.9734,
+    "start": 699.1574,
+    "end": 729.6417,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2475,8 +2427,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 737.9734,
-    "end": 802.9819,
+    "start": 729.6417,
+    "end": 794.6502,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2664,8 +2616,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 802.9819,
-    "end": 807.6377,
+    "start": 794.6502,
+    "end": 799.306,
     "title": "Renderings",
     "cues": [
       {
@@ -2688,8 +2640,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 807.6377,
-    "end": 829.6378,
+    "start": 799.306,
+    "end": 821.3061,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2766,8 +2718,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 829.6378,
-    "end": 854.6378,
+    "start": 821.3061,
+    "end": 846.3061,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2852,8 +2804,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 854.6378,
-    "end": 869.1378,
+    "start": 846.3061,
+    "end": 860.8061,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2909,8 +2861,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 869.1378,
-    "end": 896.8595,
+    "start": 860.8061,
+    "end": 888.5278,
     "title": "Conclusion",
     "cues": [
       {

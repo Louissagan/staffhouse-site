@@ -545,54 +545,54 @@ export const scenes = [
     "id": "S01",
     "chapter": "Selection",
     "start": 179.2999,
-    "end": 209.9439,
+    "end": 210.0935,
     "title": "Heritage Value and Demolition",
     "cues": [
       {
         "start": 0.4,
-        "end": 3.968,
-        "text": "On the Plot C planning drawing from April 2025,",
-        "zh": "在 2025 年 4 月的 C 地块规划图纸上，"
+        "end": 4.733,
+        "text": "In the Sister Plot C Design and Access Statement from May 2025,",
+        "zh": "在 2025 年 5 月的 Sister Plot C 规划设计说明书中，"
       },
       {
-        "start": 3.968,
-        "end": 7.811,
-        "text": "the hatched block marked for demolition as Manchester Meeting Place",
-        "zh": "以斜线标为拟议拆除的 Manchester Meeting Place，"
+        "start": 4.733,
+        "end": 7.943,
+        "text": "the red block marked for removal as Manchester Meeting Place",
+        "zh": "被标红列为拟议拆除的 Manchester Meeting Place，"
       },
       {
-        "start": 7.811,
-        "end": 10.577,
+        "start": 7.943,
+        "end": 10.727,
         "text": "is this very building—the former Staff House.",
         "zh": "正是这栋原 Staff House。"
       },
       {
-        "start": 10.857,
-        "end": 16.42,
+        "start": 11.007,
+        "end": 16.57,
         "text": "Its vulnerability comes from sitting in between: neither as old as 1827 Jackson’s Mill,",
         "zh": "它之所以面临拆除，恰恰在于“既不够老、也不够新”：既不如 1827 年的 Jackson’s Mill 历史久远，"
       },
       {
-        "start": 16.42,
-        "end": 19.368,
+        "start": 16.57,
+        "end": 19.518,
         "text": "nor as formally distinctive as its listed neighbours.",
         "zh": "也不如旁边两栋保留建筑那样造型鲜明。"
       },
       {
-        "start": 19.648,
-        "end": 22.12,
+        "start": 19.797,
+        "end": 22.269,
         "text": "Our strategy turns that weakness into an anchor:",
         "zh": "我们的策略，正是把这一短板转化为枢纽："
       },
       {
-        "start": 22.12,
-        "end": 26.773,
+        "start": 22.269,
+        "end": 26.922,
         "text": "retaining its reusable concrete frame and wrapping it in an expressive high-tech façade",
         "zh": "保留可再利用的混凝土框架，并包裹一层高技派现代外立面，"
       },
       {
-        "start": 26.773,
-        "end": 29.994,
+        "start": 26.922,
+        "end": 30.143,
         "text": "to elevate Staff House into a vital new core for the campus.",
         "zh": "将其焕新为更具价值与辨识度的校园新核心。"
       }
@@ -600,42 +600,31 @@ export const scenes = [
     "pages": [
       {
         "key": "S01-01",
-        "subject": "Staff House in the Plot C proposal",
-        "source": "https://arcusbe.manchester.gov.uk/pr/sfc/servlet.shepherd/version/download/068Sl00000QKUwmIAH",
-        "sourceLabel": "Demolition drawing · P01",
-        "image": "tour-v3/analysis/s01-plot-c-demolition.svg",
-        "offset": 0,
-        "layout": "research",
-        "study": {
-          "heading": "Staff House in the Plot C proposal",
-          "note": "The hatching identifies the former Manchester Meeting Place. Our reasons for retaining it are set out alongside the planning evidence.",
-          "sheet": "Project team diagram after Plot C drawing 07001, revision P01 (25 April 2025)"
-        },
-        "analysis": {
-          "full": "tour-v3/analysis/s01-plot-c-demolition.svg",
-          "series": "plot-c"
-        }
+        "subject": "Sister Plot C · Design & Access Statement p.28 (Existing Building Analysis, May 2025)",
+        "image": "tour-v3/plates/s01-plotc-das-p28.webp",
+        "layout": "plate",
+        "offset": 0
       },
       {
         "key": "S01-02",
         "subject": "01 · Heritage & Urban Threshold (Placeholder)",
         "image": "tour-v3/analysis/sel-01-heritage.svg",
         "layout": "plate",
-        "offset": 10.857
+        "offset": 11.007
       },
       {
         "key": "S01-03",
         "subject": "A case for continued use",
         "image": "tour-v3/plates/drone-27-wide.webp",
-        "offset": 19.648
+        "offset": 19.797
       }
     ]
   },
   {
     "id": "S02",
     "chapter": "Selection",
-    "start": 209.9439,
-    "end": 259.0172,
+    "start": 210.0935,
+    "end": 259.1669,
     "title": "Selection and Design Position",
     "cues": [
       {
@@ -742,8 +731,8 @@ export const scenes = [
   {
     "id": "O00",
     "chapter": "Organisation",
-    "start": 259.0172,
-    "end": 263.6172,
+    "start": 259.1669,
+    "end": 263.7669,
     "title": "Organisation",
     "cues": [],
     "pages": [
@@ -759,8 +748,8 @@ export const scenes = [
   {
     "id": "O01",
     "chapter": "Organisation",
-    "start": 263.6172,
-    "end": 292.2165,
+    "start": 263.7669,
+    "end": 292.3662,
     "title": "Urban Movement",
     "cues": [
       {
@@ -862,8 +851,8 @@ export const scenes = [
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 292.2165,
-    "end": 316.1258,
+    "start": 292.3662,
+    "end": 316.2755,
     "title": "Northern Plaza",
     "cues": [
       {
@@ -936,8 +925,8 @@ export const scenes = [
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 316.1258,
-    "end": 348.716,
+    "start": 316.2755,
+    "end": 348.8657,
     "title": "Southwestern Plaza",
     "cues": [
       {
@@ -1019,8 +1008,8 @@ export const scenes = [
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 348.716,
-    "end": 387.262,
+    "start": 348.8657,
+    "end": 387.4117,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
@@ -1105,8 +1094,8 @@ export const scenes = [
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 387.262,
-    "end": 415.8008,
+    "start": 387.4117,
+    "end": 415.9505,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1180,8 +1169,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 415.8008,
-    "end": 444.869,
+    "start": 415.9505,
+    "end": 445.0187,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1270,8 +1259,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 444.869,
-    "end": 472.1114,
+    "start": 445.0187,
+    "end": 472.261,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1359,8 +1348,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 472.1114,
-    "end": 504.8912,
+    "start": 472.261,
+    "end": 505.0408,
     "title": "Student Programme",
     "cues": [
       {
@@ -1446,8 +1435,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 504.8912,
-    "end": 533.4798,
+    "start": 505.0408,
+    "end": 533.6295,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1530,8 +1519,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 533.4798,
-    "end": 557.618,
+    "start": 533.6295,
+    "end": 557.7676,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1608,8 +1597,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 557.618,
-    "end": 562.218,
+    "start": 557.7676,
+    "end": 562.3676,
     "title": "Transformation",
     "cues": [],
     "pages": [
@@ -1625,8 +1614,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 562.218,
-    "end": 599.457,
+    "start": 562.3676,
+    "end": 599.6066,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -1734,8 +1723,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 599.457,
-    "end": 625.6311,
+    "start": 599.6066,
+    "end": 625.7808,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -1800,8 +1789,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 625.6311,
-    "end": 653.7708,
+    "start": 625.7808,
+    "end": 653.9205,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -1880,8 +1869,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 653.7708,
-    "end": 680.4139,
+    "start": 653.9205,
+    "end": 680.5635,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -1943,8 +1932,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 680.4139,
-    "end": 710.8982,
+    "start": 680.5635,
+    "end": 711.0479,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2027,8 +2016,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 710.8982,
-    "end": 775.9067,
+    "start": 711.0479,
+    "end": 776.0563,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2216,8 +2205,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 775.9067,
-    "end": 780.5067,
+    "start": 776.0563,
+    "end": 780.6563,
     "title": "Renderings",
     "cues": [],
     "pages": [
@@ -2233,8 +2222,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 780.5067,
-    "end": 805.0067,
+    "start": 780.6563,
+    "end": 805.1564,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2311,8 +2300,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 805.0067,
-    "end": 834.0067,
+    "start": 805.1564,
+    "end": 834.1564,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2397,8 +2386,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 834.0067,
-    "end": 850.5068,
+    "start": 834.1564,
+    "end": 850.6564,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2454,8 +2443,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 850.5068,
-    "end": 878.2285,
+    "start": 850.6564,
+    "end": 878.3781,
     "title": "Conclusion",
     "cues": [
       {

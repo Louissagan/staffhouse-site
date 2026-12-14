@@ -1,6 +1,6 @@
 /* Floating controls share the palette, corner radius and material of the Building view. */
 #tour {
-  --paper:#faf9f6;--ink:#161615;--secondary:#5c5b57;--brick:#a73d29;--accent:#c84b31;
+  --paper:#ffffff;--ink:#161615;--secondary:#5c5b57;--brick:#a73d29;--accent:#c84b31;
   --edge:clamp(12px,2vw,28px);--font:Inter,"Segoe UI","Microsoft YaHei",sans-serif;
   font-family:var(--font);
 }
@@ -9,11 +9,11 @@
 #tour:is([data-layout=research],[data-layout=chapter],[data-layout=document]) {background:var(--paper);color:var(--ink)}
 #tour:is([data-layout=research],[data-layout=chapter],[data-layout=document])::before{display:none}
 #tour .tour-glass{
-  background:rgb(250 249 246/.93);color:var(--ink);border:1px solid rgb(0 0 0/.12);
-  border-radius:12px;box-shadow:0 1px 3px #1918130d,0 3px 12px #19181307;
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+  background:rgb(255 255 255/.90);color:var(--ink);border:1px solid rgb(0 0 0/.10);
+  border-radius:12px;box-shadow:0 2px 6px rgba(18,18,16,.07),0 8px 24px rgba(18,18,16,.06);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
 }
-#tour .tour-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--edge) + env(safe-area-inset-top)) var(--edge) 6px;gap:8px;text-shadow:none;pointer-events:none;background:transparent}
+#tour .tour-top{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--edge) + env(safe-area-inset-top)) var(--edge) 6px;gap:8px;text-shadow:none;pointer-events:none;background:transparent}
 #tour .tour-brand,#tour .tour-views{pointer-events:auto;display:flex;align-items:center}
 #tour .tour-brand{align-self:center;gap:10px;margin:0;padding:9px 14px;font:700 12px/17px var(--font);letter-spacing:-.025em;white-space:nowrap}
 #tour .tour-brand i{width:10px;height:10px;flex:none;border-radius:50%;background:#c84b31}
@@ -31,11 +31,12 @@
 #tour .chapter-strap,#tour .research-credit{font-size:clamp(11px,.9vw,14px);font-weight:650;text-transform:none;letter-spacing:.01em;color:var(--brick)}
 #tour .study-credit{font-size:clamp(11px,.85vw,14px);font-weight:500;letter-spacing:0;color:var(--secondary);border-color:#16161524}
 #tour .research-title{font-weight:565;letter-spacing:-.055em}
-#tour .research-spread{padding-block:clamp(8px,1.6vh,20px)}
+#tour .research-spread{padding:clamp(50px,6.2vh,64px) clamp(16px,2.4vw,36px) clamp(74px,9vh,94px)}
 #tour .tour-bottom,#tour:is([data-layout=chapter],[data-layout=research]) .tour-bottom{
-  display:flex;flex-direction:column;align-items:center;grid-row:3;position:relative;inset:auto;z-index:2;min-width:0;
-  background:transparent;text-shadow:none;padding:4px var(--edge) calc(var(--edge) + env(safe-area-inset-bottom))
+  display:flex;flex-direction:column;align-items:center;grid-row:3;position:relative;inset:auto;z-index:20;min-width:0;
+  background:transparent;text-shadow:none;padding:4px var(--edge) calc(var(--edge) + env(safe-area-inset-bottom));pointer-events:none
 }
+#tour .tour-bottom .tour-dock{pointer-events:auto}
 #tour .tour-description{align-self:start;margin-left:calc(var(--margin) - var(--edge));max-width:min(75ch,95%);color:white;text-shadow:0 2px 5px #181811c2}
 #tour:is([data-layout=chapter],[data-layout=research]) .tour-description{display:none}
 #tour[data-layout=document] .tour-description{color:var(--ink);text-shadow:none}
@@ -47,10 +48,10 @@
 #tour #tour-placeholder{background:var(--paper);color:var(--secondary);padding:3px 7px;border-radius:5px;text-shadow:none}
 #tour .tour-subtitle-space{display:grid;place-items:center;width:100%;min-height:clamp(43px,6.4vh,64px);margin:0 0 6px}
 #tour #tour-caption,#tour:is([data-layout=chapter],[data-layout=research]) #tour-caption,#tour:has(#tour-game:not([hidden])) #tour-caption{
-  width:fit-content;max-width:min(76ch,100%);margin:0;padding:5px 14px;border:1px solid #16161512;
-  background:rgb(250 249 246/.92);color:#20201f;border-radius:9px;text-align:center;
+  width:fit-content;max-width:min(76ch,100%);margin:0;padding:5px 14px;border:1px solid #16161514;
+  background:rgb(255 255 255/.92);color:#20201f;border-radius:9px;text-align:center;
   font:500 clamp(14px,1.15vw,19px)/1.35 var(--font);letter-spacing:-.012em;min-height:0;
-  text-wrap:pretty;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)
+  text-wrap:pretty;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)
 }
 #tour #tour-caption:empty{visibility:hidden}
 #tour .tour-dock{width:min(630px,100%);padding:5px 9px 7px}
@@ -138,7 +139,7 @@
 @media(max-width:640px){#tour .tour-subtitle-space{min-height:72px}}
 @media(max-height:520px){#tour .tour-subtitle-space{min-height:48px}}
 
-#tour .study-window{padding:1.8% 1.5%}
+#tour .study-window{padding:0}
 @media(prefers-reduced-motion:reduce){#tour .study-detail,#tour-plate{transform:none!important}}
 
 #tour .study-window{display:grid}
@@ -155,17 +156,20 @@
   margin:0!important;pointer-events:none;box-shadow:0 4px 18px rgba(18,18,16,.12)
 }
 #tour .tour-description{margin-bottom:clamp(74px,8.8vh,92px)}
-#tour:is([data-layout=chapter],[data-layout=research]) .editorial-stage{padding-bottom:clamp(68px,8vh,86px);box-sizing:border-box}
-#tour:is([data-layout=chapter],[data-layout=research]) .tour-bottom{padding-top:0}
+#tour[data-layout=chapter] .editorial-stage{padding-bottom:clamp(68px,8vh,86px);box-sizing:border-box}
+#tour[data-layout=research] .editorial-stage{position:fixed;inset:0;z-index:1;padding:0!important;box-sizing:border-box}
+#tour[data-layout=research] .tour-top{position:fixed!important;top:0;left:0;right:0;z-index:30!important}
+#tour[data-layout=research] .tour-bottom{position:fixed!important;left:0;right:0;bottom:0;z-index:30!important;padding-top:0}
+#tour[data-layout=chapter] .tour-bottom{padding-top:0}
 @media(max-width:640px){
   #tour .tour-subtitle-space{width:100%!important}
   #tour #tour-caption,#tour:is([data-layout=chapter],[data-layout=research]) #tour-caption,#tour:has(#tour-game:not([hidden])) #tour-caption{
     bottom:8px;max-width:calc(100vw - 16px)
   }
   #tour .tour-description{margin-bottom:74px}
-  #tour:is([data-layout=chapter],[data-layout=research]) .editorial-stage{padding-bottom:70px}
+  #tour[data-layout=chapter] .editorial-stage{padding-bottom:70px}
 }
 @media(max-height:520px){
   #tour .tour-description{margin-bottom:50px}
-  #tour:is([data-layout=chapter],[data-layout=research]) .editorial-stage{padding-bottom:46px}
+  #tour[data-layout=chapter] .editorial-stage{padding-bottom:46px}
 }

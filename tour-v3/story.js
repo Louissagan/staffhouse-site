@@ -857,57 +857,43 @@ export const scenes = [
     "id": "O01",
     "chapter": "Organisation",
     "start": 309.1564,
-    "end": 342.006,
+    "end": 345.7974,
     "title": "Urban Movement",
     "cues": [
       {
         "start": 0.4,
-        "end": 9.337,
-        "text": "First, see how three vertical cuts slice the L-shaped volume into three functional boxes: Visitor on the south-west, Student in the centre, and Staff on the east—",
-        "zh": "先看整个 L 形体量如何被三刀竖向切分为三大功能体块：西南侧的访客盒子、中段的学生盒子，以及东侧的教职工盒子——"
+        "end": 9.02,
+        "text": "Entering the live model, three distinct routes organise the site: from the north, students arrive down the Butterfly Staircase alongside a parallel step-free ramp.",
+        "zh": "进入三维模型，三条清晰流线统领整座场地：北侧，学生沿蝴蝶楼梯步行到达，一侧并行设置无障碍坡道。"
       },
       {
-        "start": 9.337,
-        "end": 16.005,
-        "text": "with the main circulation core sandwiched right between Visitor and Student, and a red service core dividing students from staff.",
-        "zh": "其中主交通核心恰好夹在访客与学生盒子之间，而红色服务核则将学生区与教职工办公区清晰隔开。"
-      },
-      {
-        "start": 16.285,
-        "end": 21.872,
-        "text": "From the north, students arrive down the Butterfly Staircase alongside a parallel step-free ramp.",
-        "zh": "北侧，学生沿蝴蝶楼梯步行到达，一侧并行设置无障碍坡道。"
-      },
-      {
-        "start": 22.152,
-        "end": 27.47,
+        "start": 9.3,
+        "end": 14.618,
         "text": "From the south-west, city visitors curve gently in through a softer garden from the main vehicular road.",
         "zh": "西南侧，城市访客从主车行路一侧经曲线花园舒缓步入。"
       },
       {
-        "start": 27.75,
-        "end": 32.2,
+        "start": 14.898,
+        "end": 19.348,
         "text": "And from the east, staff enter directly through the retained original doorway.",
         "zh": "东侧，教职工直接经保留的原有大门安静进楼。"
+      },
+      {
+        "start": 19.628,
+        "end": 29.322,
+        "text": "Once these three routes are set, three vertical cuts slice the L-shaped volume into three functional boxes: Visitor on the south-west, Student in the centre, and Staff on the east—",
+        "zh": "当这三条流线确立之后，三刀竖向切分便将 L 形体量划分为三大功能体块：西南侧的访客盒子、中段的学生盒子，以及东侧的教职工盒子——"
+      },
+      {
+        "start": 29.322,
+        "end": 35.991,
+        "text": "with the main circulation core sandwiched right between Visitor and Student, and a red service core dividing students from staff.",
+        "zh": "其中主交通核心恰好夹在访客与学生盒子之间，而红色服务核则将学生区与教职工办公区清晰隔开。"
       }
     ],
     "pages": [
       {
         "key": "O01-01",
-        "subject": "BIG-Style Massing Diagram · Three Slices, Three Vertical Boxes & Sandwiched Cores",
-        "image": "tour-v3/plates/v10-route-main.webp",
-        "layout": "research",
-        "zoningStage": true,
-        "study": {
-          "heading": "Three cuts, three vertical boxes",
-          "note": "Animated axonometric slicing of the L-shaped Staff House into Visitor, Student, and Staff Boxes with sandwiched cores.",
-          "sheet": "Organisation · Vertical Box Zoning Diagram",
-          "original": "tour-v3/plates/v10-route-main.webp"
-        },
-        "offset": 0
-      },
-      {
-        "key": "O01-02",
         "subject": "Live 3D · Students (Butterfly Staircase & step-free)",
         "image": "tour-v3/plates/cam-BL06.webp",
         "motion": {
@@ -929,10 +915,10 @@ export const scenes = [
             "main"
           ]
         },
-        "offset": 16.285
+        "offset": 0
       },
       {
-        "key": "O01-03",
+        "key": "O01-02",
         "subject": "Live 3D · Visitors (south-west garden approach)",
         "image": "tour-v3/plates/v10-route-secondary.webp",
         "motion": {
@@ -954,10 +940,10 @@ export const scenes = [
             "secondary"
           ]
         },
-        "offset": 22.152
+        "offset": 9.3
       },
       {
-        "key": "O01-04",
+        "key": "O01-03",
         "subject": "Live 3D · Staff (retained eastern entrance)",
         "image": "tour-v3/plates/v10-route-end.webp",
         "motion": {
@@ -980,15 +966,29 @@ export const scenes = [
             "end"
           ]
         },
-        "offset": 27.75
+        "offset": 14.898
+      },
+      {
+        "key": "O01-04",
+        "subject": "BIG-Style Massing Diagram · Three Slices, Three Vertical Boxes & Sandwiched Cores",
+        "image": "tour-v3/plates/v10-route-main.webp",
+        "layout": "research",
+        "zoningStage": true,
+        "study": {
+          "heading": "Three cuts, three vertical boxes",
+          "note": "Animated axonometric slicing of the L-shaped Staff House into Visitor, Student, and Staff Boxes with sandwiched cores.",
+          "sheet": "Organisation · Vertical Box Zoning Diagram",
+          "original": "tour-v3/plates/v10-route-main.webp"
+        },
+        "offset": 19.628
       }
     ]
   },
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 342.006,
-    "end": 360.6167,
+    "start": 345.7974,
+    "end": 364.4081,
     "title": "Northern Plaza",
     "cues": [
       {
@@ -1053,8 +1053,8 @@ export const scenes = [
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 360.6167,
-    "end": 383.9573,
+    "start": 364.4081,
+    "end": 387.7487,
     "title": "Southwestern Plaza",
     "cues": [
       {
@@ -1136,8 +1136,8 @@ export const scenes = [
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 383.9573,
-    "end": 422.5033,
+    "start": 387.7487,
+    "end": 426.2947,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
@@ -1259,8 +1259,8 @@ export const scenes = [
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 422.5033,
-    "end": 451.0421,
+    "start": 426.2947,
+    "end": 454.8335,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1354,8 +1354,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 451.0421,
-    "end": 482.4849,
+    "start": 454.8335,
+    "end": 486.2763,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1479,8 +1479,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 482.4849,
-    "end": 507.4318,
+    "start": 486.2763,
+    "end": 511.2232,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1595,8 +1595,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 507.4318,
-    "end": 536.1409,
+    "start": 511.2232,
+    "end": 539.9322,
     "title": "Student Programme",
     "cues": [
       {
@@ -1720,8 +1720,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 536.1409,
-    "end": 561.1976,
+    "start": 539.9322,
+    "end": 564.9889,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1842,8 +1842,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 561.1976,
-    "end": 580.5665,
+    "start": 564.9889,
+    "end": 584.3579,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1948,8 +1948,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 580.5665,
-    "end": 585.5018,
+    "start": 584.3579,
+    "end": 589.2932,
     "title": "Transformation",
     "cues": [
       {
@@ -1972,8 +1972,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 585.5018,
-    "end": 622.7408,
+    "start": 589.2932,
+    "end": 626.5322,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -2081,8 +2081,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 622.7408,
-    "end": 648.9149,
+    "start": 626.5322,
+    "end": 652.7063,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -2153,8 +2153,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 648.9149,
-    "end": 677.0546,
+    "start": 652.7063,
+    "end": 680.846,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -2233,8 +2233,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 677.0546,
-    "end": 703.6977,
+    "start": 680.846,
+    "end": 707.4891,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -2296,8 +2296,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 703.6977,
-    "end": 734.182,
+    "start": 707.4891,
+    "end": 737.9734,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2415,8 +2415,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 734.182,
-    "end": 799.1905,
+    "start": 737.9734,
+    "end": 802.9819,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2604,8 +2604,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 799.1905,
-    "end": 803.8463,
+    "start": 802.9819,
+    "end": 807.6377,
     "title": "Renderings",
     "cues": [
       {
@@ -2628,8 +2628,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 803.8463,
-    "end": 825.8464,
+    "start": 807.6377,
+    "end": 829.6378,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2706,8 +2706,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 825.8464,
-    "end": 850.8464,
+    "start": 829.6378,
+    "end": 854.6378,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2792,8 +2792,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 850.8464,
-    "end": 865.3464,
+    "start": 854.6378,
+    "end": 869.1378,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2849,8 +2849,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 865.3464,
-    "end": 893.0682,
+    "start": 869.1378,
+    "end": 896.8595,
     "title": "Conclusion",
     "cues": [
       {

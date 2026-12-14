@@ -89,7 +89,31 @@ export function createEditorialStage(tour) {
   });
   briefZoom.append(bzImg,briefLines);
   briefStage.append(briefSpread,briefZoom);
-  imageWindow.append(priorDrawing,detail,briefStage);figure.append(imageWindow,caption);
+
+  // C04-01 Continuous circular-to-rectangular red guide line morph (frontal photo -> figure-34 diagram)
+  const colStage=element("div","column-stage");
+  colStage.hidden=true;
+  const colPhoto=element("img","");colPhoto.src="tour-v3/plates/c04-frontal-elevation.webp";colPhoto.alt="Frontal elevation detail of Staff House columns";
+  const colDiag=element("img","");colDiag.src="tour-v3/research/figure-34-print.webp";colDiag.alt="Circular to rectangular column transition diagram";
+  const NS="http://www.w3.org/2000/svg";
+  const colSvg=document.createElementNS(NS,"svg");
+  colSvg.setAttribute("viewBox","0 0 1501 1019");
+  colSvg.setAttribute("preserveAspectRatio","xMidYMid meet");
+  colSvg.innerHTML=`<defs><marker id="col-arr" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1.5 L10.5,6 L1,10.5 L3.4,6 Z" fill="#c83520"/></marker></defs>
+    <path id="col-line-l" fill="none" stroke="#c83520" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#col-arr)"/>
+    <path id="col-line-r" fill="none" stroke="#c83520" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#col-arr)"/>
+    <g id="col-tags" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" letter-spacing="2.2">
+      <rect x="854" y="182" width="290" height="44" rx="5" fill="#181816" fill-opacity=".82"/>
+      <text x="999" y="212" text-anchor="middle" fill="#ffffff">RECTANGULAR ABOVE</text>
+      <rect x="854" y="646" width="268" height="44" rx="5" fill="#c83520" fill-opacity=".92"/>
+      <text x="988" y="676" text-anchor="middle" fill="#ffffff">CIRCULAR BELOW</text>
+    </g>`;
+  const colLineL=colSvg.querySelector("#col-line-l");
+  const colLineR=colSvg.querySelector("#col-line-r");
+  const colTags=colSvg.querySelector("#col-tags");
+  colStage.append(colPhoto,colDiag,colSvg);
+
+  imageWindow.append(priorDrawing,detail,briefStage,colStage);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
@@ -106,9 +130,11 @@ export function createEditorialStage(tour) {
       title.textContent=study.heading;
       reading.textContent=study.note;
       const isBrief=Boolean(page.briefStage);
+      const isCol=Boolean(page.columnStage);
       briefStage.hidden=!isBrief;
-      detail.hidden=isBrief;
-      if(!isBrief){
+      colStage.hidden=!isCol;
+      detail.hidden=isBrief||isCol;
+      if(!isBrief&&!isCol){
         detail.src=page.image;
         const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
         priorDrawing.hidden=!sameSeries;
@@ -169,6 +195,34 @@ export function createEditorialStage(tour) {
           m.el.style.transform="scaleX("+p+")";
         });
       }
+      return;
+    }
+    if(page.columnStage){
+      const local=Math.max(0,time-page.at);
+      // 0..3.0s: red vertical->flaring guide lines draw upward on the frontal elevation photo
+      // 3.3..5.9s: lines smoothly follow/morph into figure-34 column edges as photo dissolves to diagram
+      // 6.0..10.5s: figure-34 holds crisp with subtle red trace accent
+      const drawP=reduced?1:ramp(local,.35,2.95);
+      const morph=reduced?Number(local>=3.6):ramp(local,3.3,5.85);
+      const lerp=(a,b,k)=>a+(b-a)*k;
+      const xBotL=lerp(712,680,morph), xBotR=lerp(778,815,morph);
+      const xTopL=lerp(702,637,morph), xTopR=lerp(772,854,morph);
+      const yStart=lerp(810,849,morph), ySlabBot=lerp(468,487,morph), ySlabTop=lerp(398,398,morph), yEnd=lerp(92,119,morph);
+      const dL=`M ${xBotL.toFixed(1)} ${yStart.toFixed(1)} L ${xBotL.toFixed(1)} ${ySlabBot.toFixed(1)} L ${xTopL.toFixed(1)} ${ySlabTop.toFixed(1)} L ${xTopL.toFixed(1)} ${yEnd.toFixed(1)}`;
+      const dR=`M ${xBotR.toFixed(1)} ${yStart.toFixed(1)} L ${xBotR.toFixed(1)} ${ySlabBot.toFixed(1)} L ${xTopR.toFixed(1)} ${ySlabTop.toFixed(1)} L ${xTopR.toFixed(1)} ${yEnd.toFixed(1)}`;
+      colLineL.setAttribute("d",dL);
+      colLineR.setAttribute("d",dR);
+      const len=780;
+      colLineL.style.strokeDasharray=String(len);
+      colLineR.style.strokeDasharray=String(len);
+      colLineL.style.strokeDashoffset=String(len*(1-drawP));
+      colLineR.style.strokeDashoffset=String(len*(1-drawP));
+      colPhoto.style.opacity=String(1-morph);
+      colDiag.style.opacity=String(morph);
+      colTags.style.opacity=String(ramp(local,1.4,2.5)*(1-ramp(local,3.4,4.5)));
+      const traceFade=1-.62*ramp(local,6.4,8.2);
+      colLineL.style.opacity=String(drawP>.02?traceFade:0);
+      colLineR.style.opacity=String(drawP>.02?traceFade:0);
       return;
     }
     if(page.layout!=="chapter")return;

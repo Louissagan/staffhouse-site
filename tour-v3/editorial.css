@@ -72,3 +72,9 @@
   .brief-page{height:auto;max-height:100%;max-width:47%}
   .brief-hl{border-bottom-width:2px}
 }
+
+/* C04-01 Frontal photo -> red circular-to-rectangular guide lines -> continuous morph to figure-34 */
+.column-stage{position:relative;width:min(100%,920px);max-height:100%;aspect-ratio:1501/1019;background:#fff;border-radius:3px;box-shadow:0 10px 32px rgba(24,24,22,.10);overflow:hidden}
+.column-stage[hidden]{display:none!important}
+.column-stage img,.column-stage svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;will-change:opacity,transform}
+.column-stage svg{pointer-events:none}

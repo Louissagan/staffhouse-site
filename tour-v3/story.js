@@ -308,6 +308,12 @@ export const scenes = [
         "sourceLabel": "Historic England",
         "image": "tour-v3/plates/drone2.webp",
         "offset": 12.822
+      },
+      {
+        "key": "C03-03",
+        "subject": "Frontal north elevation · existing concrete bay",
+        "image": "tour-v3/plates/c04-frontal-elevation.webp",
+        "offset": 18.5
       }
     ]
   },
@@ -376,7 +382,8 @@ export const scenes = [
           "sheet": "Circular to rectangular columns",
           "original": "tour-v3/research/sheet-34-print.webp"
         },
-        "offset": 0
+        "offset": 0,
+        "columnStage": true
       },
       {
         "key": "C04-02",

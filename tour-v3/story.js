@@ -627,8 +627,9 @@ export const scenes = [
       },
       {
         "key": "S01-03",
-        "subject": "High-Tech Steel & Glass Outer Core · Twilight Proposal",
-        "image": "tour-v3/renders/EXT-06.webp",
+        "subject": "Expressive High-Tech Outer Core · Nine Manchester Weathers & Seasons",
+        "image": "tour-v3/renders/EXT05-9weathers.webp",
+        "layout": "plate",
         "offset": 23.609
       }
     ]

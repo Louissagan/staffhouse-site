@@ -189,14 +189,28 @@ export function createEditorialStage(tour) {
       <rect x="576" y="554" width="272" height="38" rx="5" fill="#c83520"/>
       <text x="712" y="580" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="19" letter-spacing="1">JACKSON’S MILL · c. 1827</text>
     </g>
-    <!-- Stitch links tying all three neighbours back to Staff House (456, 518) -->
-    <path id="ctx-link-1" d="M 314 378 L 444 504" fill="none" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="190" stroke-dashoffset="190"/>
-    <path id="ctx-link-2" d="M 405 504 L 440 515" fill="none" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="45" stroke-dashoffset="45"/>
-    <path id="ctx-link-3" d="M 488 532 L 474 522" fill="none" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="30" stroke-dashoffset="30"/>`;
+    <!-- 3 converging morph echoes (Sackville, Renold, Jackson's Mill -> solid red L-shaped Staff House) -->
+    <polygon id="ctx-morph-0" fill="#c83520" stroke="#c83520" stroke-width="4" stroke-linejoin="round" opacity="0"/>
+    <polygon id="ctx-morph-1" fill="#c83520" stroke="#c83520" stroke-width="4" stroke-linejoin="round" opacity="0"/>
+    <polygon id="ctx-morph-2" fill="#c83520" stroke="#c83520" stroke-width="4" stroke-linejoin="round" opacity="0"/>
+    <polygon id="ctx-site-l" points="434,526 507,496 513,511 456,534 464,553 447,560" fill="#c83520" stroke="none" opacity="0"/>`;
   const cMaskSack=ctxSvg.querySelector("#mask-sack-r"), cSackFill=ctxSvg.querySelector("#ctx-sack-fill"), cSackTag=ctxSvg.querySelector("#ctx-sack-tag");
   const cMaskRen=ctxSvg.querySelector("#mask-ren-r"), cRenFill=ctxSvg.querySelector("#ctx-ren-fill"), cRenTag=ctxSvg.querySelector("#ctx-ren-tag");
   const cMaskJack=ctxSvg.querySelector("#mask-jack-r"), cJackFill=ctxSvg.querySelector("#ctx-jack-fill"), cJackTag=ctxSvg.querySelector("#ctx-jack-tag");
-  const cLink1=ctxSvg.querySelector("#ctx-link-1"), cLink2=ctxSvg.querySelector("#ctx-link-2"), cLink3=ctxSvg.querySelector("#ctx-link-3");
+  const cMorphs=[ctxSvg.querySelector("#ctx-morph-0"),ctxSvg.querySelector("#ctx-morph-1"),ctxSvg.querySelector("#ctx-morph-2")];
+  const cSiteL=ctxSvg.querySelector("#ctx-site-l");
+  const rect6=(cx,cy,w,h,deg)=>{
+    const rad=deg*Math.PI/180, ca=Math.cos(rad), sa=Math.sin(rad);
+    const pt=(x,y)=>[cx+x*ca-y*sa,cy+x*sa+y*ca];
+    const hw=w/2, hh=h/2;
+    return [pt(-hw,-hh),pt(hw,-hh),pt(hw,-hh*0.1),pt(hw,hh),pt(0,hh),pt(-hw,hh)];
+  };
+  const cSrcPolys=[
+    rect6(246,311,202,136,-22),
+    rect6(356,515,110,66,-21),
+    rect6(512,562,56,86,-26.5),
+  ];
+  const cDstL=[[434,526],[507,496],[513,511],[456,534],[464,553],[447,560]];
   ctxStage.append(ctxImg,ctxSvg);
 
   // C04-01 A frame designed to grow: single red extension volume (incl. stair/lift core) drawn on MODEL 01 -> glides cleanly to MODEL 02 (no arrow, no leftover)
@@ -383,11 +397,11 @@ export function createEditorialStage(tour) {
       // 3.80..8.35: Sackville Street Building -> trace dashed box (4.10..5.65s)
       // 8.35..13.77: Renold Building / Sister -> trace dashed box (8.85..10.35s)
       // 13.77..20.42: Jackson's Mill (1827) -> trace dashed box (14.35..15.85s)
-      // 20.70..29.47: stitch neighbouring buildings back together -> draw stitch lines (21.10..22.60s), hold steady
+      // 19.90..28.50: 3 neighbour boxes stay in place while morphing copies glide slowly (2.8s) into solid red L-shaped Staff House!
       const sP=reduced?1:ramp(local,4.1,5.65);
       const rP=reduced?1:ramp(local,8.85,10.35);
       const jP=reduced?1:ramp(local,14.35,15.85);
-      const lP=reduced?1:ramp(local,21.1,22.6);
+      const mP=reduced?1:ramp(local,19.9,22.7);
       cMaskSack.style.strokeDashoffset=String(680*(1-sP));
       cSackFill.style.opacity=String(sP);
       cSackTag.style.opacity=String(ramp(local,4.45,5.2));
@@ -397,12 +411,19 @@ export function createEditorialStage(tour) {
       cMaskJack.style.strokeDashoffset=String(292*(1-jP));
       cJackFill.style.opacity=String(jP);
       cJackTag.style.opacity=String(ramp(local,14.7,15.45));
-      cLink1.style.strokeDashoffset=String(190*(1-lP));
-      cLink1.style.opacity=String(lP>.02?1:0);
-      cLink2.style.strokeDashoffset=String(45*(1-lP));
-      cLink2.style.opacity=String(lP>.02?1:0);
-      cLink3.style.strokeDashoffset=String(30*(1-lP));
-      cLink3.style.opacity=String(lP>.02?1:0);
+      const solidP=reduced?1:ramp(mP,.80,1.0);
+      const ghostFade=1-solidP;
+      cMorphs.forEach((poly,idx)=>{
+        if(mP<=.01||ghostFade<=.01){poly.style.opacity="0";return;}
+        const src=cSrcPolys[idx];
+        const pts=src.map((p,k)=>`${(p[0]+(cDstL[k][0]-p[0])*mP).toFixed(1)},${(p[1]+(cDstL[k][1]-p[1])*mP).toFixed(1)}`).join(" ");
+        poly.setAttribute("points",pts);
+        const env=ramp(mP,0,.15)*ghostFade;
+        poly.style.opacity=String(env);
+        poly.setAttribute("fill-opacity",String((.20+.52*mP).toFixed(2)));
+        poly.setAttribute("stroke-opacity",String((.85*(1-mP)).toFixed(2)));
+      });
+      cSiteL.style.opacity=String(solidP);
       return;
     }
     if(page.growStage){

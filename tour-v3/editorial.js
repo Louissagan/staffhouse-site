@@ -240,22 +240,26 @@ export function createEditorialStage(tour) {
   const gOutSolid=growSvg.querySelector("#grow-out-solid"), gInSolid=growSvg.querySelector("#grow-in-solid"), gDash=growSvg.querySelector("#grow-dash");
   growStage.append(growImg,growSvg);
 
-  // C03-01 Archive folio stack: 12 varied 1959 original + 1965 extension blueprints dropping briskly (~0.92s each)
+  // C03-01 Archive folio stack: 16 varied 1959 original + 1965 extension blueprints dropping briskly across the full 12.8s window (~0.78s each, zero dead gap)
   const archStage=element("div","archive-stage");
   archStage.hidden=true;
   const archSpec=[
     {src:"tour-v3/research/c03-01.webp",tag:"000132D0 · 1959 MASTER SHEET",at:0,rx:-1.4,tx:-8,ty:-4,fx:0,fy:0},
-    {src:"tour-v3/research/archive/arch-02-000207AD.webp",tag:"278/10 · 1959 GROUND FLOOR",at:.92,rx:1.6,tx:10,ty:5,fx:170,fy:25},
-    {src:"tour-v3/research/archive/arch-ext-05-000202D0.webp",tag:"278/100 · 1965 GROUND EXTENSION",at:1.84,rx:-1.8,tx:-12,ty:6,fx:-160,fy:30},
-    {src:"tour-v3/research/archive/arch-03-000207AE.webp",tag:"278/11 · 1959 FIRST FLOOR PLAN",at:2.76,rx:1.2,tx:8,ty:-6,fx:165,fy:-25},
-    {src:"tour-v3/research/archive/arch-ext-02-000206DE.webp",tag:"278/101 · 1965 EXTENSION PLAN",at:3.68,rx:-1.5,tx:-10,ty:4,fx:-155,fy:-30},
-    {src:"tour-v3/research/archive/arch-04-000207BC.webp",tag:"278/13 · 1959 ELEVATIONS",at:4.60,rx:1.8,tx:12,ty:3,fx:160,fy:40},
-    {src:"tour-v3/research/archive/arch-ext-01-000202DD.webp",tag:"278/105 · 1965 ELEVATIONS",at:5.52,rx:-1.3,tx:-6,ty:-5,fx:-165,fy:20},
-    {src:"tour-v3/research/archive/arch-05-000207BE.webp",tag:"278/14 · 1959 SECTIONS",at:6.44,rx:1.5,tx:9,ty:6,fx:155,fy:-35},
-    {src:"tour-v3/research/archive/arch-ext-03-00017566.webp",tag:"80/354 · ALL FLOOR PLANS",at:7.36,rx:-1.7,tx:-11,ty:5,fx:-150,fy:35},
-    {src:"tour-v3/research/archive/arch-06-00021074.webp",tag:"00021074 · CIRCULAR STAIR DETAIL",at:8.28,rx:1.9,tx:11,ty:-4,fx:165,fy:30},
-    {src:"tour-v3/research/archive/arch-ext-04-000178B7.webp",tag:"000178B7 · SOCIAL LOUNGE BAR",at:9.20,rx:-1.2,tx:-7,ty:3,fx:-160,fy:-25},
-    {src:"tour-v3/research/archive/arch-07-000210B4.webp",tag:"000210B4 · 1959 GENERAL FOLIO",at:10.12,rx:-.4,tx:0,ty:0,fx:0,fy:115},
+    {src:"tour-v3/research/archive/arch-02-000207AD.webp",tag:"278/10 · 1959 GROUND FLOOR",at:.78,rx:1.6,tx:10,ty:5,fx:170,fy:25},
+    {src:"tour-v3/research/archive/arch-ext-07-00020774.webp",tag:"278/99 · 1965 GROUND EXTENSION",at:1.56,rx:-1.8,tx:-12,ty:6,fx:-160,fy:30},
+    {src:"tour-v3/research/archive/arch-03-000207AE.webp",tag:"278/11 · 1959 FIRST FLOOR PLAN",at:2.34,rx:1.2,tx:8,ty:-6,fx:165,fy:-25},
+    {src:"tour-v3/research/archive/arch-ext-05-000202D0.webp",tag:"278/100 · 1965 DINING EXTENSION",at:3.12,rx:-1.5,tx:-10,ty:4,fx:-155,fy:-30},
+    {src:"tour-v3/research/archive/arch-08-000207B0.webp",tag:"278/12 · 1959 SECOND FLOOR PLAN",at:3.90,rx:1.7,tx:11,ty:3,fx:160,fy:35},
+    {src:"tour-v3/research/archive/arch-ext-08-000206E9.webp",tag:"278/101 · 1965 COMMON ROOM & BAR",at:4.68,rx:-1.3,tx:-6,ty:-5,fx:-165,fy:20},
+    {src:"tour-v3/research/archive/arch-04-000207BC.webp",tag:"278/13 · 1959 ELEVATIONS",at:5.46,rx:1.8,tx:12,ty:3,fx:160,fy:40},
+    {src:"tour-v3/research/archive/arch-ext-01-000202DD.webp",tag:"278/105 · 1965 ELEVATIONS",at:6.24,rx:-1.6,tx:-9,ty:5,fx:-155,fy:-25},
+    {src:"tour-v3/research/archive/arch-05-000207BE.webp",tag:"278/14 · 1959 SECTIONS",at:7.02,rx:1.5,tx:9,ty:6,fx:155,fy:-35},
+    {src:"tour-v3/research/archive/arch-ext-09-000206E1.webp",tag:"278/102 · 1965 THIRD FLOOR PLAN",at:7.80,rx:-1.7,tx:-11,ty:5,fx:-150,fy:35},
+    {src:"tour-v3/research/archive/arch-ext-02-000206DE.webp",tag:"278/101A · 1965 EXTENSION PLAN",at:8.58,rx:1.4,tx:8,ty:-4,fx:165,fy:25},
+    {src:"tour-v3/research/archive/arch-06-00021074.webp",tag:"00021074 · CIRCULAR STAIR DETAIL",at:9.36,rx:-1.4,tx:-8,ty:4,fx:-160,fy:30},
+    {src:"tour-v3/research/archive/arch-ext-03-00017566.webp",tag:"80/354 · STAFF HOUSE KEY PLANS",at:10.14,rx:1.6,tx:10,ty:-5,fx:160,fy:-25},
+    {src:"tour-v3/research/archive/arch-ext-10-000178B8.webp",tag:"80/354 · FOUR-FLOOR PROGRAMME",at:10.92,rx:-1.1,tx:-6,ty:3,fx:-155,fy:25},
+    {src:"tour-v3/research/archive/arch-07-000210B4.webp",tag:"000210B4 · 1959 GENERAL FOLIO",at:11.70,rx:-.4,tx:0,ty:0,fx:0,fy:115},
   ];
   const archSheets=archSpec.map((s,i)=>{
     const card=element("div","archive-sheet");
@@ -266,8 +270,58 @@ export function createEditorialStage(tour) {
     archStage.append(card);
     return {card,...s};
   });
-  const archCount=element("span","archive-count","ARCHIVE FOLIO · 01 / 12");
+  const archCount=element("span","archive-count","ARCHIVE FOLIO · 01 / 16");
   archStage.append(archCount);
+
+  // C03-02 Social Evidence Board: Annotated "The Mechanics Arms" plan + 4 authentic Staff House / Manchester Meeting Place interior photographs
+  const socialStage=element("div","social-stage");
+  socialStage.hidden=true;
+  const socPlanCol=element("div","soc-col");
+  const socPlanHead=element("div","soc-head plan");
+  socPlanHead.append(element("span","","1960s ARCHIVE · “THE MECHANICS ARMS”"),element("span","","Social Lounge & Bar Plan · 278/1"));
+  const socPlanFrame=element("div","soc-plan-frame");
+  const socPlanImg=element("img","");
+  socPlanImg.src="tour-v3/research/archive/arch-ext-04-000178B7.webp";
+  socPlanImg.alt="Archive sketch plan of The Mechanics Arms social lounge bar in Staff House";
+  socPlanImg.loading="eager";
+  const socZones=[
+    {label:"COMMON ROOM",cls:"soc-zone z-left",style:"left:0.6%;top:10.5%;width:9.2%;height:60.0%;",at:.30},
+    {label:"BAR & BEVERAGES",cls:"soc-zone z-bot",style:"left:10.2%;top:29.5%;width:26.5%;height:41.0%;",at:.65},
+    {label:"LOUNGE BAR · 110 SEATS",cls:"soc-zone z-top",style:"left:37.3%;top:10.5%;width:38.8%;height:39.8%;",at:1.00},
+    {label:"DARTS",cls:"soc-zone z-bot",style:"left:68.3%;top:51.0%;width:10.8%;height:19.5%;",at:1.35},
+  ].map(z=>{
+    const el=element("div",z.cls);
+    el.style.cssText=z.style;
+    el.append(element("span","soc-zone-lbl",z.label));
+    return {el,at:z.at};
+  });
+  socPlanFrame.append(socPlanImg,...socZones.map(z=>z.el));
+  const socPlanMeta=element("div","soc-plan-meta");
+  socPlanMeta.innerHTML="<span><b>Original Social Capacity:</b> ~110 seated + 36 standing · Dining, Common Room, Lounge Bar &amp; Games</span><span>UMIST Staff House</span>";
+  socPlanCol.append(socPlanHead,socPlanFrame,socPlanMeta);
+
+  const socPhotosCol=element("div","soc-col");
+  const socPhotosHead=element("div","soc-head photos");
+  socPhotosHead.append(element("span","","LIVED SOCIAL INTERIORS"),element("span","","Staff House · 1960–2024"));
+  const socGrid=element("div","soc-grid");
+  const socCards=[
+    {src:"tour-v3/research/social/int-1960-stair.webp",tag:"1960/61",title:"Original Social Stair",sub:"Terrazzo & glazed landing · MMU Archive",at:.75},
+    {src:"tour-v3/research/social/int-mmp-hub.webp",tag:"THE HUB",title:"Refreshment Lounge & Booths",sub:"Manchester Meeting Place · UoM Venue",at:1.40},
+    {src:"tour-v3/research/social/int-mmp-seminar.webp",tag:"GATHERING",title:"Workshops & Group Tables",sub:"Active seminar life · Staff House",at:2.05},
+    {src:"tour-v3/research/social/int-mmp-meeting.webp",tag:"EXCHANGE",title:"Daylit Meeting Rooms",sub:"Shared rooms overlooking campus · UoM",at:2.70},
+  ].map(d=>{
+    const card=element("div","soc-card");
+    const thumb=element("div","soc-thumb");
+    const im=element("img","");im.src=d.src;im.alt=d.title;im.loading="eager";
+    thumb.append(im,element("span","soc-tag",d.tag));
+    const cap=element("div","soc-cap");
+    cap.append(element("span","soc-cap-title",d.title),element("span","soc-cap-sub",d.sub));
+    card.append(thumb,cap);
+    socGrid.append(card);
+    return {card,at:d.at};
+  });
+  socPhotosCol.append(socPhotosHead,socGrid);
+  socialStage.append(socPlanCol,socPhotosCol);
 
   // C04-01 2x2 true 1:1 scale Original (1959) vs Extension (1965) Plan & West Elevation comparison board
   const cmpStage=element("div","compare-stage");
@@ -326,7 +380,7 @@ export function createEditorialStage(tour) {
     return {col,im,scrim,stamp};
   });
 
-  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,cmpStage,tripStage);figure.append(imageWindow,caption);
+  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,socialStage,cmpStage,tripStage);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
@@ -348,6 +402,7 @@ export function createEditorialStage(tour) {
       const isCtx=Boolean(page.contextStage);
       const isGrow=Boolean(page.growStage);
       const isArch=Boolean(page.archiveStage);
+      const isSoc=Boolean(page.socialStage);
       const isCmp=Boolean(page.compareStage);
       const isTrip=Boolean(page.triptychStage);
       briefStage.hidden=!isBrief;
@@ -356,10 +411,11 @@ export function createEditorialStage(tour) {
       ctxStage.hidden=!isCtx;
       growStage.hidden=!isGrow;
       archStage.hidden=!isArch;
+      socialStage.hidden=!isSoc;
       cmpStage.hidden=!isCmp;
       tripStage.hidden=!isTrip;
-      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isCmp||isTrip;
-      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isCmp&&!isTrip){
+      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isSoc||isCmp||isTrip;
+      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isSoc&&!isCmp&&!isTrip){
         detail.src=page.image;
         const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
         priorDrawing.hidden=!sameSeries;
@@ -523,7 +579,7 @@ export function createEditorialStage(tour) {
           s.card.style.transform=`translate(calc(-50% + ${s.tx}px), calc(-50% + ${s.ty}px)) rotate(${s.rx}deg)`;
           return;
         }
-        const p=reduced?Number(local>=s.at):ramp(local,s.at,s.at+.46);
+        const p=reduced?Number(local>=s.at):ramp(local,s.at,s.at+.42);
         if(p>.25)topIdx=i+1;
         const x=s.fx+(s.tx-s.fx)*p;
         const y=s.fy+(s.ty-s.fy)*p;
@@ -533,6 +589,29 @@ export function createEditorialStage(tour) {
         s.card.style.transform=`translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${sc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
       });
       archCount.textContent=`ARCHIVE FOLIO · ${String(topIdx).padStart(2,"0")} / ${String(archSheets.length).padStart(2,"0")}`;
+      return;
+    }
+    if(page.socialStage){
+      const local=Math.max(0,time-page.at);
+      const baseP=reduced?1:ramp(local,0,.45);
+      const photoHeadP=reduced?1:ramp(local,.45,.90);
+      [socPlanHead,socPlanFrame].forEach(el=>{
+        el.style.opacity=String(baseP);
+        el.style.transform=`translateY(${((1-baseP)*8).toFixed(1)}px)`;
+      });
+      socPlanMeta.style.opacity=String(baseP);
+      socPhotosHead.style.opacity=String(photoHeadP);
+      socPhotosHead.style.transform=`translateY(${((1-photoHeadP)*8).toFixed(1)}px)`;
+      socZones.forEach(z=>{
+        const zp=reduced?1:ramp(local,z.at,z.at+.45);
+        z.el.style.opacity=String(zp);
+        z.el.style.transform=`scale(${(.96+.04*zp).toFixed(4)})`;
+      });
+      socCards.forEach(c=>{
+        const cp=reduced?1:ramp(local,c.at,c.at+.50);
+        c.card.style.opacity=String(cp);
+        c.card.style.transform=`translateY(${((1-cp)*12).toFixed(1)}px)`;
+      });
       return;
     }
     if(page.compareStage){

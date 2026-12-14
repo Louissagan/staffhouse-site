@@ -351,7 +351,7 @@ export const scenes = [
           "number": 57,
           "heading": "The staff dining rooms",
           "note": "The 1959 ground-floor drawing records a building organised around a social programme.",
-          "sheet": "Worthington archive folio · 12 original & extension drawings",
+          "sheet": "Worthington archive folio · 16 original & extension drawings",
           "original": "tour-v3/research/sheet-57-print.webp",
           "credit": "Manchester archive drawing · 000132D0"
         },
@@ -360,13 +360,14 @@ export const scenes = [
       },
       {
         "key": "C03-02",
-        "subject": "Archive Social Plan · The Mechanics Arms Lounge & Dining Room",
+        "subject": "Archive Social Plan & Lived Interiors · Staff House / Manchester Meeting Place",
         "image": "tour-v3/research/archive/arch-ext-04-000178B7.webp",
         "layout": "research",
+        "socialStage": true,
         "study": {
           "heading": "Collective life from day one",
-          "note": "Original Staff House social lounge and bar plan.",
-          "sheet": "Archive drawing · 000178B7",
+          "note": "Original Staff House social lounge plan paired with archival & lived interior photographs.",
+          "sheet": "Archive 278/1 + Staff House & Manchester Meeting Place interiors",
           "original": "tour-v3/research/archive/arch-ext-04-000178B7.webp"
         },
         "offset": 12.822

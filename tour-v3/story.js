@@ -70,24 +70,30 @@ export const scenes = [
     "pages": [
       {
         "key": "C00-01",
-        "subject": "Existing Staff House · Former UMIST Campus (Drone Aerial)",
-        "image": "tour-v3/plates/drone1.webp",
+        "subject": "Sister Plot C · Illustrative Masterplan (Allies and Morrison, May 2025)",
+        "image": "tour-v3/plates/c00-masterplan-plotc.webp",
         "offset": 0
       },
       {
         "key": "C00-02",
-        "subject": "Existing 1960 Concrete Frame & Colonnade",
-        "image": "tour-v3/plates/drone2.webp",
+        "subject": "Existing Staff House · Former UMIST Campus (Drone Aerial)",
+        "image": "tour-v3/plates/drone1.webp",
         "offset": 9.121
       },
       {
         "key": "C00-03",
+        "subject": "Existing 1960 Concrete Frame & Colonnade",
+        "image": "tour-v3/plates/drone2.webp",
+        "offset": 12.301
+      },
+      {
+        "key": "C00-04",
         "subject": "Headquarters for Preservation · Preserving the Capacity for Change",
         "image": "renderings/A.jpg",
         "offset": 15.24
       },
       {
-        "key": "C00-04",
+        "key": "C00-05",
         "subject": "Four Steps · Collection, Selection, Organisation, Transformation",
         "image": "renderings/C.jpg",
         "layout": "chapter",

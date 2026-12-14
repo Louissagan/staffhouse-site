@@ -1100,7 +1100,10 @@ export const scenes = [
               255,
               240
             ]
-          }
+          },
+          "routes": [
+            "secondary"
+          ]
         },
         "offset": 26.524
       }
@@ -1447,7 +1450,10 @@ export const scenes = [
             ]
           },
           "cut": "G",
-          "room": "G-cafe"
+          "room": "G-cafe",
+          "routes": [
+            "secondary"
+          ]
         },
         "offset": 0
       },
@@ -1560,7 +1566,10 @@ export const scenes = [
             ]
           },
           "cut": "G",
-          "room": "G-commons"
+          "room": "G-commons",
+          "routes": [
+            "main"
+          ]
         },
         "offset": 0
       },

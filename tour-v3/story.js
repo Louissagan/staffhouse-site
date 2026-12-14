@@ -113,7 +113,7 @@ export const scenes = [
       {
         "key": "C00-05",
         "subject": "Headquarters for Preservation · Preserving the Capacity for Change",
-        "image": "renderings/A.jpg",
+        "image": "tour-v3/renders/EXT-01.webp",
         "offset": 15.24
       },
       {
@@ -627,8 +627,8 @@ export const scenes = [
       },
       {
         "key": "S01-03",
-        "subject": "A case for continued use",
-        "image": "tour-v3/plates/drone-27-wide.webp",
+        "subject": "High-Tech Steel & Glass Outer Core · Twilight Proposal",
+        "image": "tour-v3/renders/EXT-06.webp",
         "offset": 23.609
       }
     ]
@@ -2268,52 +2268,52 @@ export const scenes = [
     "pages": [
       {
         "key": "R01-01",
-        "subject": "Aerial overview",
-        "image": "tour-v3/plates/cam-BL04.webp",
-        "slot": "R01-01",
-        "offset": 0
+        "subject": "Aerial overview · Campus & S-curve garden",
+        "image": "tour-v3/renders/EXT-14.webp",
+        "offset": 0,
+        "renderSlot": "R01-01"
       },
       {
         "key": "R01-02",
-        "subject": "Northern entrance",
-        "image": "tour-v3/plates/cam-BL06.webp",
-        "slot": "R01-02",
-        "offset": 3.5
+        "subject": "Northern entrance · Summer plaza",
+        "image": "tour-v3/renders/EXT-01.webp",
+        "offset": 3.5,
+        "renderSlot": "R01-02"
       },
       {
         "key": "R01-03",
-        "subject": "Butterfly Staircase approach",
-        "image": "tour-v3/plates/cam-07.webp",
-        "slot": "R01-03",
-        "offset": 7.0
+        "subject": "Viaduct & Butterfly Staircase approach",
+        "image": "tour-v3/renders/EXT-09.webp",
+        "offset": 7.0,
+        "renderSlot": "R01-03"
       },
       {
         "key": "R01-04",
-        "subject": "Student plaza",
-        "image": "tour-v3/plates/cam-BL07.webp",
-        "slot": "R01-04",
-        "offset": 10.5
+        "subject": "Student plaza · Dusk arrival",
+        "image": "tour-v3/renders/EXT-04.webp",
+        "offset": 10.5,
+        "renderSlot": "R01-04"
       },
       {
         "key": "R01-05",
-        "subject": "South-western garden",
-        "image": "tour-v3/plates/cam-rear.webp",
-        "slot": "R01-05",
-        "offset": 14.0
+        "subject": "South-western terraced garden",
+        "image": "tour-v3/renders/EXT-19.webp",
+        "offset": 14.0,
+        "renderSlot": "R01-05"
       },
       {
         "key": "R01-06",
-        "subject": "Café and shop",
-        "image": "tour-v3/plates/cam-cafe.webp",
-        "slot": "R01-06",
-        "offset": 17.5
+        "subject": "Café terrace & Mill courtyard",
+        "image": "tour-v3/renders/EXT-20.webp",
+        "offset": 17.5,
+        "renderSlot": "R01-06"
       },
       {
         "key": "R01-07",
-        "subject": "Sunken plaza",
-        "image": "tour-v3/plates/cam-BL09.webp",
-        "slot": "R01-07",
-        "offset": 21.0
+        "subject": "Winter seasonal enclosure · Northern plaza",
+        "image": "tour-v3/renders/EXT-02.webp",
+        "offset": 21.0,
+        "renderSlot": "R01-07"
       }
     ]
   },
@@ -2340,66 +2340,66 @@ export const scenes = [
     "pages": [
       {
         "key": "R02-06",
-        "subject": "Workshop",
-        "image": "tour-v3/plates/v8-workshop.webp",
-        "slot": "R02-06",
-        "offset": 0
+        "subject": "Workshop & studio · Exposed 10 ft concrete grid",
+        "image": "tour-v3/renders/INT-14.webp",
+        "offset": 0,
+        "renderSlot": "R02-06"
       },
       {
         "key": "R02-04",
-        "subject": "Student gallery",
-        "image": "tour-v3/plates/cam-15.webp",
-        "slot": "R02-04",
-        "offset": 3.222
+        "subject": "Open lecture & student gallery",
+        "image": "tour-v3/renders/INT-13.webp",
+        "offset": 3.222,
+        "renderSlot": "R02-04"
       },
       {
         "key": "R02-07",
-        "subject": "Staff office",
-        "image": "tour-v3/plates/cam-office.webp",
-        "slot": "R02-07",
-        "offset": 6.444
+        "subject": "Eastern staff offices · Autumn view",
+        "image": "tour-v3/renders/INT-17.webp",
+        "offset": 6.444,
+        "renderSlot": "R02-07"
       },
       {
         "key": "R02-02",
-        "subject": "Red stair",
-        "image": "tour-v3/plates/cam-11.webp",
-        "slot": "R02-02",
-        "offset": 9.667
+        "subject": "Red sculptural student staircase",
+        "image": "tour-v3/renders/INT-03.webp",
+        "offset": 9.667,
+        "renderSlot": "R02-02"
       },
       {
         "key": "R03-02",
-        "subject": "Cross-storey stair",
-        "image": "tour-v3/plates/cam-03.webp",
-        "slot": "R03-02",
-        "offset": 12.889
+        "subject": "Cross-storey perimeter cavity stair",
+        "image": "tour-v3/renders/INT-18.webp",
+        "offset": 12.889,
+        "renderSlot": "R03-02"
       },
       {
         "key": "R03-01",
-        "subject": "Environmental void",
-        "image": "tour-v3/plates/detail-floor.webp",
-        "slot": "R03-01",
-        "offset": 16.111
+        "subject": "Red stairwell atrium & skylight",
+        "image": "tour-v3/renders/INT-02.webp",
+        "offset": 16.111,
+        "renderSlot": "R03-01"
       },
       {
         "key": "R02-01",
-        "subject": "Student lobby",
-        "image": "tour-v3/plates/v8-lobby.webp",
-        "slot": "R02-01",
-        "offset": 19.333
+        "subject": "Ground-floor lobby & salvaged-window screen",
+        "image": "tour-v3/renders/INT-01.webp",
+        "offset": 19.333,
+        "renderSlot": "R02-01"
       },
       {
         "key": "R02-03",
-        "subject": "UMIST museum",
-        "image": "tour-v3/plates/v8-museum.webp",
-        "slot": "R02-03",
-        "offset": 22.556
+        "subject": "UMIST heritage archive exhibition",
+        "image": "tour-v3/renders/INT-11.webp",
+        "offset": 22.556,
+        "renderSlot": "R02-03"
       },
       {
         "key": "R02-05",
-        "subject": "Meeting spaces",
-        "image": "tour-v3/plates/cam-seminar.webp",
-        "slot": "R02-05",
-        "offset": 25.778
+        "subject": "Student commons & flexible tables",
+        "image": "tour-v3/renders/INT-08.webp",
+        "offset": 25.778,
+        "renderSlot": "R02-05"
       }
     ]
   },
@@ -2432,31 +2432,31 @@ export const scenes = [
     "pages": [
       {
         "key": "R03-04",
-        "subject": "Large multipurpose hall",
-        "image": "tour-v3/plates/hall.webp",
-        "slot": "R03-04",
-        "offset": 0
+        "subject": "Atrium heart & archive exhibition stair",
+        "image": "tour-v3/renders/INT-10.webp",
+        "offset": 0,
+        "renderSlot": "R03-04"
       },
       {
         "key": "R03-05",
-        "subject": "Small academic lecture theatre",
-        "image": "tour-v3/plates/v8-theatre.webp",
-        "slot": "R03-05",
-        "offset": 4.125
+        "subject": "Ground-floor café & campus shop",
+        "image": "tour-v3/renders/INT-09.webp",
+        "offset": 4.125,
+        "renderSlot": "R03-05"
       },
       {
         "key": "R03-06",
-        "subject": "Roof garden",
-        "image": "tour-v3/plates/cam-roof.webp",
-        "slot": "R03-06",
-        "offset": 8.25
+        "subject": "Architectural physical model · Campus context",
+        "image": "tour-v3/renders/MOD-01.webp",
+        "offset": 8.25,
+        "renderSlot": "R03-06"
       },
       {
         "key": "R03-03",
-        "subject": "Viewing balcony",
-        "image": "tour-v3/plates/cam-balcony.webp",
-        "slot": "R03-03",
-        "offset": 12.375
+        "subject": "Quiet cantilevered perimeter viewing balcony",
+        "image": "tour-v3/renders/INT-10B.webp",
+        "offset": 12.375,
+        "renderSlot": "R03-03"
       }
     ]
   },
@@ -2519,33 +2519,30 @@ export const scenes = [
     "pages": [
       {
         "key": "R04-01",
-        "subject": "Existing ground-floor colonnade · original building",
-        "source": "https://historicengland.org.uk/listing/the-list/list-entry/1492062",
-        "sourceLabel": "Historic England",
-        "image": "tour-v3/plates/drone-18-context.webp",
+        "subject": "Autumn dusk approach · High-tech outer bay",
+        "image": "tour-v3/renders/EXT-18.webp",
         "offset": 0
       },
       {
         "key": "R04-02",
-        "subject": "The extended building · present-day site record",
-        "source": "https://historicengland.org.uk/listing/the-list/list-entry/1492062",
-        "sourceLabel": "Historic England",
-        "image": "tour-v3/plates/drone-20-courtyard.webp",
-        "offset": 4.222
+        "subject": "Orthographic North Elevation · Retained frame & new outer bay",
+        "image": "tour-v3/renders/EXT-25N.webp",
+        "offset": 4.222,
+        "layout": "plate"
       },
       {
         "key": "R03-07",
-        "subject": "Façade detail",
-        "image": "tour-v3/plates/cam-06.webp",
-        "slot": "R03-07",
-        "offset": 13.831
+        "subject": "High-tech steel-and-glass façade detail",
+        "image": "tour-v3/renders/EXT-03.webp",
+        "offset": 13.831,
+        "renderSlot": "R03-07"
       },
       {
         "key": "R03-08",
-        "subject": "Window furniture",
-        "image": "tour-v3/plates/v8-reuse-layout.webp",
-        "slot": "R03-08",
-        "offset": 16.868
+        "subject": "Movable salvaged-window modular partitions",
+        "image": "tour-v3/renders/INT-12.webp",
+        "offset": 16.868,
+        "renderSlot": "R03-08"
       },
       {
         "key": "R04-03",

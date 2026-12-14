@@ -69,18 +69,19 @@ export function createEditorialStage(tour) {
     {left:"89.40%",top:"15%",width:"13%",height:"16.3%"},
   ].map(st=>{const m=element("div","brief-mask");Object.assign(m.style,st);return m;});
   const briefBox=element("div","brief-focus-box");
-  // Strictly left-to-right red underlines anchored directly in Page 2 % coordinates!
+  // Strictly left-to-right red underlines anchored directly in Page 2 % coordinates,
+  // timed relative to C01-02 start (page.at) so C01-01 edits never shift marks!
   const briefMarks=[
-    {x:54.27,y:17.87,w:32.55,h:1.94,a:13.8,b:15.1},
-    {x:13.18,y:19.81,w:12.11,h:1.94,a:15.1,b:15.8},
-    {x:69.97,y:21.75,w:16.85,h:1.94,a:18.6,b:19.5},
-    {x:13.18,y:23.72,w:20.20,h:1.94,a:19.5,b:20.3},
-    {x:34.45,y:23.72,w:12.29,h:1.94,a:20.4,b:21.3},
-    {x:47.81,y:23.72,w:5.25,h:1.94,a:21.4,b:22.1},
-    {x:54.12,y:23.72,w:9.60,h:1.94,a:22.2,b:23.4},
-    {x:64.79,y:23.72,w:20.02,h:1.94,a:23.6,b:24.8},
-    {x:13.18,y:25.66,w:8.51,h:1.94,a:24.9,b:25.8},
-    {x:31.67,y:29.53,w:42.11,h:1.94,a:26.3,b:29.1},
+    {x:54.27,y:17.87,w:32.55,h:1.94,a:2.0,b:3.3},
+    {x:13.18,y:19.81,w:12.11,h:1.94,a:3.3,b:4.0},
+    {x:69.97,y:21.75,w:16.85,h:1.94,a:6.8,b:7.7},
+    {x:13.18,y:23.72,w:20.20,h:1.94,a:7.7,b:8.5},
+    {x:34.45,y:23.72,w:12.29,h:1.94,a:8.6,b:9.5},
+    {x:47.81,y:23.72,w:5.25,h:1.94,a:9.6,b:10.3},
+    {x:54.12,y:23.72,w:9.60,h:1.94,a:10.4,b:11.6},
+    {x:64.79,y:23.72,w:20.02,h:1.94,a:11.8,b:13.0},
+    {x:13.18,y:25.66,w:8.51,h:1.94,a:13.1,b:14.0},
+    {x:31.67,y:29.53,w:42.11,h:1.94,a:14.5,b:17.3},
   ].map(m=>{
     const el=element("div","brief-hl");
     el.style.left=m.x+"%";
@@ -174,7 +175,7 @@ export function createEditorialStage(tour) {
       priorDrawing.style.opacity=reduced?"0":String(.28*(1-ramp(time-page.at,0,.42)));
     }
     if(page.briefStage){
-      const local=time-page.scene.start;
+      const zLocal=Math.max(0,time-page.at);
       const sw=briefStage.clientWidth||800, sh=briefStage.clientHeight||500;
       const pw=bp2.offsetWidth||320, ph=bp2.offsetHeight||450;
       const fx=bp2.offsetLeft+pw*.5022, fy=bp2.offsetTop+ph*.2294;
@@ -203,7 +204,7 @@ export function createEditorialStage(tour) {
         briefBox.style.opacity=String(1-.55*maskP);
         briefBox.style.background="rgba(200,53,32,"+(0.06*(1-maskP)).toFixed(3)+")";
         briefMarks.forEach(m=>{
-          const p=reduced?Number(local>=m.a):ramp(local,m.a,m.b);
+          const p=reduced?Number(zLocal>=m.a):ramp(zLocal,m.a,m.b);
           m.el.style.opacity=String(p>0.01?1:0);
           m.el.style.transform="scaleX("+p+")";
         });

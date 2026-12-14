@@ -7,9 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UMIST · Staff House</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?atlas=fin-88e4b66b-hybrid55">
-  <link rel="stylesheet" href="tour-v3/editorial.css?v=hybrid55">
-  <link rel="stylesheet" href="tour-v3/player.css?v=hybrid55">
+  <link rel="stylesheet" href="style.css?atlas=fin-88e4b66b-hybrid56">
+  <link rel="stylesheet" href="tour-v3/editorial.css?v=hybrid56">
+  <link rel="stylesheet" href="tour-v3/player.css?v=hybrid56">
   <style>@media(min-width:1000px){#core-key:not([hidden]){top:16px;bottom:auto;left:302px}}</style>
   <style id="power-style">
     .power-tools{display:flex;gap:8px;align-items:center}
@@ -65,6 +65,7 @@
       <button type="button" id="btn-isolate-detail" class="top-view cam-btn" data-cam="detail" aria-pressed="false" disabled>Curtain wall detail</button>
       <button type="button" id="reuse-view" class="top-view" aria-pressed="false" aria-controls="reuse-study">Window reuse</button>
       <button type="button" id="open-renderings" class="top-view" aria-haspopup="dialog" aria-controls="renderings">Renderings</button>
+      <button type="button" id="open-drawings" class="top-view" aria-haspopup="dialog" aria-controls="drawings">Technical drawings</button>
     </div>
   </header>
 
@@ -369,6 +370,7 @@
       <div class="tour-brand tour-glass"><i aria-hidden="true"></i>UMIST · Staff House</div>
       <nav class="tour-views tour-glass" aria-label="Project views">
         <button type="button" id="tour-gallery" class="top-view">Renderings</button>
+        <button type="button" id="tour-drawings" class="top-view">Technical drawings</button>
         <button type="button" id="tour-free" class="top-view">Explore freely ↗</button>
       </nav>
     </header>
@@ -424,10 +426,28 @@
       </figcaption>
     </figure>
   </dialog>
+
+  <dialog id="drawings" aria-labelledby="drawings-heading">
+    <div class="renderings-bar">
+      <h2 id="drawings-heading">Technical drawings</h2>
+      <button type="button" id="drawings-all" hidden>All drawings</button>
+      <button type="button" id="drawings-close" aria-label="Close drawings" autofocus>×</button>
+    </div>
+    <div id="drawings-grid"></div>
+    <figure id="drawings-detail" hidden>
+      <img id="drawings-image" alt="">
+      <figcaption>
+        <strong id="drawings-caption"></strong>
+        <button type="button" id="drawings-prev" aria-label="Previous image">←</button>
+        <span id="drawings-count" aria-live="polite"></span>
+        <button type="button" id="drawings-next" aria-label="Next image">→</button>
+      </figcaption>
+    </figure>
+  </dialog>
   <footer id="project-footer">
     <span>Copyright © <a href="https://architect-wang.space" target="_blank" rel="noopener">Louis Wang</a> 2026</span>
     <a href="https://demopage.space" class="project-site">demopage.space</a>
     <div><button id="language-toggle" type="button" aria-label="Switch to Chinese">EN</button><a href="mailto:louis_wangqi@163.com">louis_wangqi@163.com</a></div>
   </footer>
-  <script type="module" src="viewer.js?atlas=fin-v11-024f5cf020-hybrid55"></script>
+  <script type="module" src="viewer.js?atlas=fin-v11-024f5cf020-hybrid56"></script>
 </body></html>

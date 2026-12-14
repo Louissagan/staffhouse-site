@@ -1,6 +1,6 @@
 import {chapterPicker} from "./chapter-picker.js?v=spoken1";
-import {scenes} from "./story.js?v=hybrid55";
-import {createEditorialStage} from "./editorial.js?v=hybrid55";
+import {scenes} from "./story.js?v=hybrid56";
+import {createEditorialStage} from "./editorial.js?v=hybrid56";
 
 const pageList = scenes.flatMap((scene, sceneIndex) => scene.pages.map((page, index) => ({
   ...page, scene, sceneIndex, at: scene.start + (page.offset ?? index * (scene.end - scene.start) / scene.pages.length),
@@ -12,7 +12,7 @@ const indexAt = time => Math.max(0, pageList.findLastIndex(page => page.at <= ti
 const byId = id => document.getElementById(id);
 
 export function createGuidedTour({paint, release}) {
-  const tour = byId("tour"), plate = byId("tour-plate"), gallery = byId("renderings");
+  const tour = byId("tour"), plate = byId("tour-plate"), gallery = byId("renderings"), drawings = byId("drawings");
   const play = byId("tour-play"), sound = byId("tour-sound"), range = byId("tour-position");
   const mode = byId("tour-mode"), clock = byId("tour-clock");
   const previous = byId("tour-prev"), next = byId("tour-next");
@@ -24,7 +24,7 @@ export function createGuidedTour({paint, release}) {
   splitRight.append(splitImgA, splitImgB);
   tour.append(splitRight);
   const drawEditorial = createEditorialStage(tour);
-  const audio = new Audio("tour-v3/narration.mp3?v=hybrid55");
+  const audio = new Audio("tour-v3/narration.mp3?v=hybrid56");
   audio.preload = "none";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const guided = [null, "", "tour"].includes(new URLSearchParams(location.search).get("view"));
@@ -181,7 +181,7 @@ export function createGuidedTour({paint, release}) {
   }
   function manual(ix){stop();seek(pageList[Math.max(0,Math.min(pageList.length-1,ix))].at);}
   function suspend(){if(running)resume=true;stop();}
-  function restore(){if(resume&&active&&!document.hidden&&!gallery.open&&!chapters.isOpen()){resume=false;startPlayback();}}
+  function restore(){if(resume&&active&&!document.hidden&&!gallery.open&&!drawings?.open&&!chapters.isOpen()){resume=false;startPlayback();}}
   audio.addEventListener("ended",()=>{stop();time=duration;held=false;draw();controls();});
   audio.addEventListener("error",()=>{stop();play.textContent="Retry audio";});
   play.onclick=()=>running?stop():startPlayback();
@@ -198,6 +198,9 @@ export function createGuidedTour({paint, release}) {
   byId("tour-free").onclick=()=>leave(false);byId("tour-game").onclick=()=>leave(true);
   byId("tour-gallery").onclick=()=>{suspend();byId("open-renderings").click();};
   gallery.addEventListener("close",restore);
+  const tDraw=byId("tour-drawings");
+  if(tDraw)tDraw.onclick=()=>{suspend();byId("open-drawings")?.click();};
+  if(drawings)drawings.addEventListener("close",restore);
   document.addEventListener("visibilitychange",()=>{if(active){if(document.hidden)suspend();else restore();}});
   document.addEventListener("keydown",event=>{
     if(!active||gallery.open||chapters.isOpen()||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.target.closest("input,select,textarea"))return;

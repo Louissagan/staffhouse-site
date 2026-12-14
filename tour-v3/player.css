@@ -184,3 +184,28 @@
   transform-origin:50% 50%
 }
 #tour:has(#tour-split-right:not([hidden])) .tour-description{max-width:min(44vw,68ch)}
+/* Technical drawings gallery dialog (matches #renderings visual architecture) */
+#drawings{position:fixed;inset:0;margin:auto;width:min(1280px,calc(100vw - 32px));height:min(900px,calc(100dvh - 40px));max-height:100dvh;padding:0;color:#272620;background:#faf9f6;border:1px solid #d2cec5;border-radius:16px;box-shadow:0 16px 60px #25231d38;overflow:hidden}
+#drawings[open]{display:flex;flex-direction:column}
+#drawings::backdrop{background:#24231f80}
+#drawings [hidden]{display:none}
+#drawings-detail figcaption{display:flex;align-items:center;gap:12px;padding:10px 18px}
+#drawings-detail button{min-height:38px;min-width:38px;padding:4px 10px;border-radius:7px;background:#eeebe4;font-size:20px}
+#drawings #drawings-close{font-size:20px}
+#drawings button:focus-visible{outline:2px solid #ab4029;outline-offset:-2px}
+#drawings button:hover{background:#e7e3d9}
+#drawings-grid{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));grid-auto-rows:max-content;align-content:start;gap:16px;padding:18px}
+#renderings-grid{flex:1;min-height:0;grid-auto-rows:max-content}
+#renderings-grid button,#drawings-grid button{display:flex;flex-direction:column;min-width:0;text-align:left;border-radius:6px;overflow:hidden;cursor:pointer}
+#renderings-grid img,#drawings-grid img{width:100%;height:auto;aspect-ratio:3/2;flex:none;object-fit:contain;background:#eeece6}
+#renderings-grid span,#drawings-grid span{display:block;padding:6px 4px;font-size:12.5px;line-height:1.35;font-weight:600}
+#drawings-detail{flex:1;min-height:0;display:flex;flex-direction:column}
+#drawings-image{flex:1;min-height:0;width:100%;object-fit:contain;background:#eae8e2}
+#drawings-detail strong{margin-right:auto}
+#drawings-count{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:640px){
+  #drawings{width:calc(100vw - 12px);height:calc(100dvh - 16px)}
+  #drawings-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
+  #drawings-detail figcaption{padding:8px;gap:6px}
+  #drawings-detail strong{font-size:13px}
+}

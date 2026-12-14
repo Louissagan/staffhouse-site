@@ -164,7 +164,7 @@ export function createEditorialStage(tour) {
   ctxSvg.innerHTML=`<defs>
       <mask id="mask-sack" maskUnits="userSpaceOnUse" x="0" y="0" width="1910" height="1352"><rect id="mask-sack-r" x="-101" y="-68" width="202" height="136" rx="4" fill="none" stroke="#fff" stroke-width="24" stroke-dasharray="680" stroke-dashoffset="680" transform="translate(246,311) rotate(-22)"/></mask>
       <mask id="mask-ren" maskUnits="userSpaceOnUse" x="0" y="0" width="1910" height="1352"><rect id="mask-ren-r" x="-55" y="-33" width="110" height="66" rx="4" fill="none" stroke="#fff" stroke-width="24" stroke-dasharray="356" stroke-dashoffset="356" transform="translate(356,515) rotate(-21)"/></mask>
-      <mask id="mask-jack" maskUnits="userSpaceOnUse" x="0" y="0" width="1910" height="1352"><rect id="mask-jack-r" x="-53" y="-49" width="106" height="98" rx="4" fill="none" stroke="#fff" stroke-width="24" stroke-dasharray="412" stroke-dashoffset="412" transform="translate(538,578) rotate(-18.5)"/></mask>
+      <mask id="mask-jack" maskUnits="userSpaceOnUse" x="0" y="0" width="1910" height="1352"><rect id="mask-jack-r" x="-28" y="-43" width="56" height="86" rx="3" fill="none" stroke="#fff" stroke-width="24" stroke-dasharray="292" stroke-dashoffset="292" transform="translate(512,562) rotate(-26.5)"/></mask>
     </defs>
     <!-- 1. Sackville Street Building (1902) -->
     <rect id="ctx-sack-fill" x="-101" y="-68" width="202" height="136" rx="4" fill="#c83520" fill-opacity=".16" transform="translate(246,311) rotate(-22)" opacity="0"/>
@@ -181,16 +181,16 @@ export function createEditorialStage(tour) {
       <text x="184" y="522" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="19" letter-spacing="1">RENOLD · SISTER</text>
     </g>
     <!-- 3. Jackson's Mill (c. 1827, oldest campus industrial survivor) -->
-    <rect id="ctx-jack-fill" x="-53" y="-49" width="106" height="98" rx="4" fill="#c83520" fill-opacity=".17" transform="translate(538,578) rotate(-18.5)" opacity="0"/>
-    <g mask="url(#mask-jack)"><rect x="-53" y="-49" width="106" height="98" rx="4" fill="none" stroke="#c83520" stroke-width="6.5" stroke-dasharray="15 9" transform="translate(538,578) rotate(-18.5)"/></g>
+    <rect id="ctx-jack-fill" x="-28" y="-43" width="56" height="86" rx="3" fill="#c83520" fill-opacity=".18" transform="translate(512,562) rotate(-26.5)" opacity="0"/>
+    <g mask="url(#mask-jack)"><rect x="-28" y="-43" width="56" height="86" rx="3" fill="none" stroke="#c83520" stroke-width="6" stroke-dasharray="13 8" transform="translate(512,562) rotate(-26.5)"/></g>
     <g id="ctx-jack-tag" opacity="0">
-      <rect x="616" y="558" width="272" height="38" rx="5" fill="#c83520"/>
-      <text x="752" y="584" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="19" letter-spacing="1">JACKSON’S MILL · c. 1827</text>
+      <rect x="576" y="554" width="272" height="38" rx="5" fill="#c83520"/>
+      <text x="712" y="580" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="19" letter-spacing="1">JACKSON’S MILL · c. 1827</text>
     </g>
     <!-- Stitch links tying all three neighbours back to Staff House (456, 518) -->
     <path id="ctx-link-1" d="M 314 378 L 444 504" fill="none" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="190" stroke-dashoffset="190"/>
     <path id="ctx-link-2" d="M 405 504 L 440 515" fill="none" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="45" stroke-dashoffset="45"/>
-    <path id="ctx-link-3" d="M 503 546 L 474 528" fill="none" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="45" stroke-dashoffset="45"/>`;
+    <path id="ctx-link-3" d="M 488 532 L 474 522" fill="none" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="30" stroke-dashoffset="30"/>`;
   const cMaskSack=ctxSvg.querySelector("#mask-sack-r"), cSackFill=ctxSvg.querySelector("#ctx-sack-fill"), cSackTag=ctxSvg.querySelector("#ctx-sack-tag");
   const cMaskRen=ctxSvg.querySelector("#mask-ren-r"), cRenFill=ctxSvg.querySelector("#ctx-ren-fill"), cRenTag=ctxSvg.querySelector("#ctx-ren-tag");
   const cMaskJack=ctxSvg.querySelector("#mask-jack-r"), cJackFill=ctxSvg.querySelector("#ctx-jack-fill"), cJackTag=ctxSvg.querySelector("#ctx-jack-tag");
@@ -397,14 +397,14 @@ export function createEditorialStage(tour) {
       cMaskRen.style.strokeDashoffset=String(356*(1-rP));
       cRenFill.style.opacity=String(rP);
       cRenTag.style.opacity=String(ramp(local,9.15,9.9));
-      cMaskJack.style.strokeDashoffset=String(412*(1-jP));
+      cMaskJack.style.strokeDashoffset=String(292*(1-jP));
       cJackFill.style.opacity=String(jP);
       cJackTag.style.opacity=String(ramp(local,14.7,15.45));
       cLink1.style.strokeDashoffset=String(190*(1-lP));
       cLink1.style.opacity=String(lP>.02?1:0);
       cLink2.style.strokeDashoffset=String(45*(1-lP));
       cLink2.style.opacity=String(lP>.02?1:0);
-      cLink3.style.strokeDashoffset=String(45*(1-lP));
+      cLink3.style.strokeDashoffset=String(30*(1-lP));
       cLink3.style.opacity=String(lP>.02?1:0);
       return;
     }

@@ -1,6 +1,6 @@
 import {chapterPicker} from "./chapter-picker.js?v=spoken1";
-import {scenes} from "./story.js?v=hybrid11";
-import {createEditorialStage} from "./editorial.js?v=hybrid11";
+import {scenes} from "./story.js?v=hybrid12";
+import {createEditorialStage} from "./editorial.js?v=hybrid12";
 
 const pageList = scenes.flatMap((scene, sceneIndex) => scene.pages.map((page, index) => ({
   ...page, scene, sceneIndex, at: scene.start + (page.offset ?? index * (scene.end - scene.start) / scene.pages.length),
@@ -17,7 +17,7 @@ export function createGuidedTour({paint, release}) {
   const mode = byId("tour-mode"), clock = byId("tour-clock");
   const previous = byId("tour-prev"), next = byId("tour-next");
   const drawEditorial = createEditorialStage(tour);
-  const audio = new Audio("tour-v3/narration.mp3?v=hybrid11");
+  const audio = new Audio("tour-v3/narration.mp3?v=hybrid12");
   audio.preload = "none";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const guided = [null, "", "tour"].includes(new URLSearchParams(location.search).get("view"));
@@ -99,16 +99,16 @@ export function createGuidedTour({paint, release}) {
       fitCaption();
     }
     const progress=Math.min(1,Math.max(0,(time-page.at)/(page.end-page.at)));
-    if(!native && page.layout!=="chapter" && page.layout!=="plate"){
-      const img=page.layout==="research"?tour.querySelector(".study-detail"):plate;
-      if(img){
-        const ease=progress*progress*(3-2*progress);
-        const drawing=page.layout==="research"||page.layout==="document";
-        const travel=page.analysis?0:drawing?Math.sin(Math.PI*progress):ix%2?1-ease:ease;
-        const scale=reduced.matches?1:1+travel*(drawing ? .026 : .055);
-        const dx=reduced.matches?0:(ix%2?1:-1)*travel*(drawing ? .28 : .8);
-        img.style.transform="translateX("+dx+"%) scale("+scale+")";
-      }
+    if(!native && (!page.layout || page.layout==="full")){
+      const ease=progress*progress*(3-2*progress);
+      const travel=ix%2?1-ease:ease;
+      const scale=reduced.matches?1:1+travel*.048;
+      const dx=reduced.matches?0:(ix%2?1:-1)*travel*.72;
+      plate.style.transform="translateX("+dx+"%) scale("+scale+")";
+    } else if(!native){
+      plate.style.transform="none";
+      const sd=tour.querySelector(".study-detail");
+      if(sd)sd.style.transform="none";
     }
     range.value=String(time);range.style.setProperty("--position",time/duration*100+"%");
     const stamp=timestamp(time>=duration?Math.round(duration):time)+" / "+timestamp(Math.round(duration));

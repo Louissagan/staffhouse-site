@@ -412,7 +412,8 @@ export const scenes = [
           "sheet": "Two structural states",
           "original": "tour-v3/research/sheet-33-print.webp"
         },
-        "offset": 10.208
+        "offset": 10.208,
+        "growStage": true
       },
       {
         "key": "C04-03",

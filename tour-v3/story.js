@@ -1124,12 +1124,14 @@ export const scenes = [
     "pages": [
       {
         "key": "O03-01",
-        "subject": "Live 3D Floor Plan · Ground Floor & S-Curved Garden Edge",
-        "image": "tour-v3/plates/cam-cafe.webp",
+        "subject": "Live 3D Ground Floor Plan & South-Western Garden Renders (Split View)",
+        "image": "tour-v3/renders/EXT-19.webp",
         "motion": {
           "plan": "G",
           "showSite": true,
-          "planZoom": 0.9,
+          "planZoom": 0.72,
+          "planShiftX": 11.4,
+          "planShiftZ": -2.0,
           "routes": [
             "secondary"
           ],
@@ -1137,22 +1139,14 @@ export const scenes = [
             "G-cafe"
           ]
         },
+        "splitRenders": [
+          "tour-v3/renders/EXT-19.webp",
+          "tour-v3/renders/EXT-18.webp"
+        ],
         "offset": 0
       },
       {
         "key": "O03-02",
-        "subject": "South-Western Curved Garden & Seating Threshold · Blender Render",
-        "image": "tour-v3/renders/EXT-19.webp",
-        "offset": 2.6
-      },
-      {
-        "key": "O03-03",
-        "subject": "Terraced Green Lawn & Glazed Café Colonnade · Blender Render",
-        "image": "tour-v3/renders/EXT-18.webp",
-        "offset": 8.8
-      },
-      {
-        "key": "O03-04",
         "subject": "Live 3D · South-Western Garden & Orange Visitor Route",
         "image": "tour-v3/plates/cam-rear.webp",
         "motion": {

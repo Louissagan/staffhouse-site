@@ -1,6 +1,6 @@
 import {chapterPicker} from "./chapter-picker.js?v=spoken1";
-import {scenes} from "./story.js?v=hybrid50";
-import {createEditorialStage} from "./editorial.js?v=hybrid50";
+import {scenes} from "./story.js?v=hybrid51";
+import {createEditorialStage} from "./editorial.js?v=hybrid51";
 
 const pageList = scenes.flatMap((scene, sceneIndex) => scene.pages.map((page, index) => ({
   ...page, scene, sceneIndex, at: scene.start + (page.offset ?? index * (scene.end - scene.start) / scene.pages.length),
@@ -16,8 +16,15 @@ export function createGuidedTour({paint, release}) {
   const play = byId("tour-play"), sound = byId("tour-sound"), range = byId("tour-position");
   const mode = byId("tour-mode"), clock = byId("tour-clock");
   const previous = byId("tour-prev"), next = byId("tour-next");
+  const splitRight = document.createElement("div");
+  splitRight.id = "tour-split-right";
+  splitRight.hidden = true;
+  const splitImgA = document.createElement("img");
+  const splitImgB = document.createElement("img");
+  splitRight.append(splitImgA, splitImgB);
+  tour.append(splitRight);
   const drawEditorial = createEditorialStage(tour);
-  const audio = new Audio("tour-v3/narration.mp3?v=hybrid50");
+  const audio = new Audio("tour-v3/narration.mp3?v=hybrid51");
   audio.preload = "none";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const guided = [null, "", "tour"].includes(new URLSearchParams(location.search).get("view"));
@@ -86,6 +93,13 @@ export function createGuidedTour({paint, release}) {
       byId("tour-placeholder").hidden=!page.slot;
       if(page.slot)byId("tour-placeholder").textContent="Model preview · "+page.slot+" · rendering pending";
       if(pageList[ix+1]&&!navigator.connection?.saveData){const img=new Image();img.src=pageList[ix+1].image;}
+      const sr=page.splitRenders;
+      splitRight.hidden=!(sr&&sr.length);
+      if(sr&&sr.length){
+        splitImgA.src=sr[0];splitImgA.alt=page.subject;
+        splitImgB.src=sr[1]||sr[0];splitImgB.alt=page.subject;
+        sr.forEach(u=>{const im=new Image();im.src=u;});
+      }
       controls();
     }
     drawEditorial(page,time,reduced.matches,pageList[ix-1]);
@@ -99,6 +113,20 @@ export function createGuidedTour({paint, release}) {
       fitCaption();
     }
     const progress=Math.min(1,Math.max(0,(time-page.at)/(page.end-page.at)));
+    if(page.splitRenders&&page.splitRenders.length){
+      const raw=Math.max(0,Math.min(1,(progress-.45)/.10));
+      const fade=reduced.matches?(progress>=.5?1:0):raw*raw*(3-2*raw);
+      splitImgA.style.opacity="1";
+      splitImgB.style.opacity=String(fade.toFixed(4));
+      if(reduced.matches){
+        splitImgA.style.transform="none";splitImgB.style.transform="none";
+      } else {
+        const sA=1+Math.min(1,progress/.55)*.045;
+        const sB=1.045-Math.max(0,(progress-.45)/.55)*.045;
+        splitImgA.style.transform=`scale(${sA.toFixed(4)})`;
+        splitImgB.style.transform=`scale(${sB.toFixed(4)})`;
+      }
+    }
     if(!native && (!page.layout || page.layout==="full")){
       const ease=progress*progress*(3-2*progress);
       const travel=ix%2?1-ease:ease;

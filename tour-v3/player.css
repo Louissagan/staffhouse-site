@@ -173,3 +173,14 @@
   #tour .tour-description{margin-bottom:50px}
   #tour[data-layout=chapter] .editorial-stage{padding-bottom:46px}
 }
+/* 50/50 split-screen: Live 3D orthographic plan (left) + crossfading renders (right) */
+#tour-split-right{
+  position:fixed;top:0;right:0;width:50vw;height:100vh;z-index:12;overflow:hidden;
+  pointer-events:none;background:#f4f3ef;border-left:2px solid rgba(255,255,255,.55);
+  box-shadow:-12px 0 36px rgba(0,0,0,.18)
+}
+#tour-split-right img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  transform-origin:50% 50%
+}
+#tour:has(#tour-split-right:not([hidden])) .tour-description{max-width:min(44vw,68ch)}

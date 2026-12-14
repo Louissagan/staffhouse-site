@@ -78,22 +78,28 @@ export const scenes = [
         "key": "C00-02",
         "subject": "Existing Staff House · Former UMIST Campus (Drone Aerial)",
         "image": "tour-v3/plates/drone1.webp",
-        "offset": 9.121
+        "offset": 4.397
       },
       {
         "key": "C00-03",
-        "subject": "Existing 1960 Concrete Frame & Colonnade",
-        "image": "tour-v3/plates/drone2.webp",
-        "offset": 12.301
+        "subject": "Staff House in Context · Renold, Jackson’s Mill & Sackville Street",
+        "image": "tour-v3/plates/drone-18-context.webp",
+        "offset": 9.121
       },
       {
         "key": "C00-04",
+        "subject": "Bird’s-Eye Campus Threshold · L-Shaped Frame & Courtyard",
+        "image": "tour-v3/plates/drone-20-courtyard.webp",
+        "offset": 12.301
+      },
+      {
+        "key": "C00-05",
         "subject": "Headquarters for Preservation · Preserving the Capacity for Change",
         "image": "renderings/A.jpg",
         "offset": 15.24
       },
       {
-        "key": "C00-05",
+        "key": "C00-06",
         "subject": "Four Steps · Collection, Selection, Organisation, Transformation",
         "image": "renderings/C.jpg",
         "layout": "chapter",
@@ -333,7 +339,7 @@ export const scenes = [
         "subject": "Existing ground-floor colonnade · original building",
         "source": "https://historicengland.org.uk/listing/the-list/list-entry/1492062",
         "sourceLabel": "Historic England",
-        "image": "tour-v3/plates/drone2.webp",
+        "image": "tour-v3/plates/drone-26-colonnade.webp",
         "offset": 12.822
       }
     ]
@@ -466,7 +472,7 @@ export const scenes = [
       {
         "key": "C05-01",
         "subject": "Site record · October 2026",
-        "image": "tour-v3/plates/drone1.webp",
+        "image": "tour-v3/plates/drone-21-campus.webp",
         "offset": 0
       },
       {
@@ -615,7 +621,7 @@ export const scenes = [
       {
         "key": "S01-03",
         "subject": "A case for continued use",
-        "image": "tour-v3/plates/drone1.webp",
+        "image": "tour-v3/plates/drone-27-wide.webp",
         "offset": 19.648
       }
     ]
@@ -2499,7 +2505,7 @@ export const scenes = [
         "subject": "Existing ground-floor colonnade · original building",
         "source": "https://historicengland.org.uk/listing/the-list/list-entry/1492062",
         "sourceLabel": "Historic England",
-        "image": "tour-v3/plates/drone2.webp",
+        "image": "tour-v3/plates/drone-18-context.webp",
         "offset": 0
       },
       {
@@ -2507,7 +2513,7 @@ export const scenes = [
         "subject": "The extended building · present-day site record",
         "source": "https://historicengland.org.uk/listing/the-list/list-entry/1492062",
         "sourceLabel": "Historic England",
-        "image": "tour-v3/plates/drone1.webp",
+        "image": "tour-v3/plates/drone-20-courtyard.webp",
         "offset": 4.222
       },
       {

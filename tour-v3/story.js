@@ -760,10 +760,23 @@ export const scenes = [
       },
       {
         "key": "S02-06",
-        "subject": "Live 3D model · site overview",
+        "subject": "Live 3D model · Aerial orbit overview",
         "image": "tour-v3/plates/cam-BL04.webp",
         "motion": {
-          "camera": "overview"
+          "orbit": {
+            "az": [
+              -24,
+              -10
+            ],
+            "el": [
+              28,
+              26
+            ],
+            "dist": [
+              330,
+              290
+            ]
+          }
         },
         "offset": 37.179
       }
@@ -849,7 +862,20 @@ export const scenes = [
         "subject": "Live 3D · Three user groups, four approaches",
         "image": "tour-v3/plates/v10-route-main.webp",
         "motion": {
-          "camera": "overview",
+          "orbit": {
+            "az": [
+              -10,
+              14
+            ],
+            "el": [
+              26,
+              30
+            ],
+            "dist": [
+              290,
+              270
+            ]
+          },
           "routes": [
             "main",
             "secondary",
@@ -863,7 +889,20 @@ export const scenes = [
         "subject": "Live 3D · Students (Butterfly Staircase & step-free)",
         "image": "tour-v3/plates/cam-BL06.webp",
         "motion": {
-          "camera": "north",
+          "orbit": {
+            "az": [
+              14,
+              -28
+            ],
+            "el": [
+              30,
+              26
+            ],
+            "dist": [
+              270,
+              245
+            ]
+          },
           "routes": [
             "main"
           ]
@@ -875,7 +914,20 @@ export const scenes = [
         "subject": "Live 3D · Visitors (south-west garden approach)",
         "image": "tour-v3/plates/v10-route-secondary.webp",
         "motion": {
-          "view": "rear",
+          "orbit": {
+            "az": [
+              -28,
+              -142
+            ],
+            "el": [
+              26,
+              34
+            ],
+            "dist": [
+              245,
+              260
+            ]
+          },
           "routes": [
             "secondary"
           ]
@@ -887,7 +939,20 @@ export const scenes = [
         "subject": "Live 3D · Staff (retained eastern entrance)",
         "image": "tour-v3/plates/v10-route-end.webp",
         "motion": {
-          "view": "east",
+          "orbit": {
+            "az": [
+              -142,
+              58
+            ],
+            "el": [
+              34,
+              44
+            ],
+            "dist": [
+              260,
+              275
+            ]
+          },
           "routes": [
             "end"
           ]
@@ -940,7 +1005,20 @@ export const scenes = [
         "subject": "Live 3D · Butterfly Staircase approach",
         "image": "tour-v3/plates/cam-BL04.webp",
         "motion": {
-          "view": "BL04",
+          "orbit": {
+            "az": [
+              58,
+              16
+            ],
+            "el": [
+              44,
+              28
+            ],
+            "dist": [
+              275,
+              245
+            ]
+          },
           "routes": [
             "main"
           ]
@@ -952,7 +1030,20 @@ export const scenes = [
         "subject": "Live 3D · North doors and step-free ramp",
         "image": "tour-v3/plates/cam-BL06.webp",
         "motion": {
-          "view": "BL06",
+          "orbit": {
+            "az": [
+              16,
+              -16
+            ],
+            "el": [
+              28,
+              25
+            ],
+            "dist": [
+              245,
+              225
+            ]
+          },
           "routes": [
             "main"
           ]
@@ -964,7 +1055,20 @@ export const scenes = [
         "subject": "Live 3D · Open ground-floor public passage",
         "image": "tour-v3/plates/cam-BL07.webp",
         "motion": {
-          "view": "BL07"
+          "orbit": {
+            "az": [
+              -16,
+              -42
+            ],
+            "el": [
+              25,
+              24
+            ],
+            "dist": [
+              225,
+              220
+            ]
+          }
         },
         "offset": 15.547
       }
@@ -1047,7 +1151,20 @@ export const scenes = [
         "subject": "Live 3D · South-western garden & café edge",
         "image": "tour-v3/plates/cam-rear.webp",
         "motion": {
-          "view": "courtyard"
+          "orbit": {
+            "az": [
+              -124,
+              -152
+            ],
+            "el": [
+              32,
+              34
+            ],
+            "dist": [
+              255,
+              240
+            ]
+          }
         },
         "offset": 26.524
       }
@@ -1123,18 +1240,28 @@ export const scenes = [
         "subject": "Live 3D · Ground Floor plan cut",
         "image": "tour-v3/plates/cam-cafe.webp",
         "motion": {
-          "camera": "plan",
+          "orbit": {
+            "az": [
+              -28,
+              12
+            ],
+            "el": [
+              40,
+              36
+            ],
+            "dist": [
+              245,
+              225
+            ]
+          },
           "cut": "G"
         },
         "offset": 26.755
       },
       {
         "key": "O04-04",
-        "subject": "Live 3D · Sunken plaza & seasonal grey space",
-        "image": "tour-v3/plates/cam-BL09.webp",
-        "motion": {
-          "view": "BL09"
-        },
+        "subject": "Sunken plaza & 10 ft seasonal grey space · Blender Render",
+        "image": "tour-v3/renders/EXT-05.webp",
         "offset": 32.146
       }
     ]
@@ -1264,7 +1391,20 @@ export const scenes = [
         "subject": "Live 3D · Floor-by-floor exploded organisation",
         "image": "tour-v3/plates/v8a-separated.webp",
         "motion": {
-          "camera": "overview",
+          "orbit": {
+            "az": [
+              -28,
+              18
+            ],
+            "el": [
+              28,
+              30
+            ],
+            "dist": [
+              310,
+              305
+            ]
+          },
           "explode": [
             0.0,
             0.92
@@ -1274,10 +1414,23 @@ export const scenes = [
       },
       {
         "key": "O06-02",
-        "subject": "Live 3D · Three wings connected by outer walkways",
+        "subject": "Live 3D · Three zones connected by outer walkways",
         "image": "tour-v3/plates/zoning.webp",
         "motion": {
-          "camera": "upper",
+          "orbit": {
+            "az": [
+              18,
+              -32
+            ],
+            "el": [
+              30,
+              32
+            ],
+            "dist": [
+              305,
+              265
+            ]
+          },
           "explode": [
             0.92,
             0.12
@@ -1297,7 +1450,20 @@ export const scenes = [
         "subject": "Live 3D · Third Floor plan cut",
         "image": "tour-v3/plates/v8a-third-axon.webp",
         "motion": {
-          "camera": "hall",
+          "orbit": {
+            "az": [
+              -32,
+              16
+            ],
+            "el": [
+              38,
+              35
+            ],
+            "dist": [
+              235,
+              220
+            ]
+          },
           "cut": "3"
         },
         "offset": 21.9
@@ -1354,7 +1520,20 @@ export const scenes = [
         "subject": "Live 3D · Ground Floor café & campus shop",
         "image": "tour-v3/plates/cam-cafe.webp",
         "motion": {
-          "camera": "plan",
+          "orbit": {
+            "az": [
+              -110,
+              -142
+            ],
+            "el": [
+              40,
+              38
+            ],
+            "dist": [
+              235,
+              220
+            ]
+          },
           "cut": "G",
           "room": "G-cafe"
         },
@@ -1365,7 +1544,20 @@ export const scenes = [
         "subject": "Live 3D · First Floor UMIST exhibition gallery",
         "image": "tour-v3/plates/v8-museum.webp",
         "motion": {
-          "camera": "upper",
+          "orbit": {
+            "az": [
+              -142,
+              -108
+            ],
+            "el": [
+              38,
+              36
+            ],
+            "dist": [
+              220,
+              215
+            ]
+          },
           "cut": "1",
           "room": "1-gallery"
         },
@@ -1373,11 +1565,8 @@ export const scenes = [
       },
       {
         "key": "O07-03",
-        "subject": "Live 3D · Gallery view overlooking the SW garden",
-        "image": "tour-v3/plates/cam-15.webp",
-        "motion": {
-          "view": "15"
-        },
+        "subject": "First Floor UMIST Archive Exhibition · Blender Render",
+        "image": "tour-v3/renders/INT-11.webp",
         "offset": 13.348
       },
       {
@@ -1385,7 +1574,20 @@ export const scenes = [
         "subject": "Live 3D · Second & Third Floor student galleries",
         "image": "tour-v3/plates/v8-gallery3.webp",
         "motion": {
-          "camera": "upper",
+          "orbit": {
+            "az": [
+              -108,
+              -145
+            ],
+            "el": [
+              36,
+              38
+            ],
+            "dist": [
+              215,
+              225
+            ]
+          },
           "cut": "2",
           "room": "2-gallery"
         },
@@ -1443,7 +1645,20 @@ export const scenes = [
         "subject": "Live 3D · Red stair & Ground Floor student commons",
         "image": "tour-v3/plates/v8-lobby.webp",
         "motion": {
-          "camera": "plan",
+          "orbit": {
+            "az": [
+              -32,
+              8
+            ],
+            "el": [
+              40,
+              38
+            ],
+            "dist": [
+              235,
+              220
+            ]
+          },
           "cut": "G",
           "room": "G-commons"
         },
@@ -1454,7 +1669,20 @@ export const scenes = [
         "subject": "Live 3D · First Floor collaboration & seminars",
         "image": "tour-v3/plates/cam-BL08.webp",
         "motion": {
-          "camera": "upper",
+          "orbit": {
+            "az": [
+              8,
+              -28
+            ],
+            "el": [
+              38,
+              36
+            ],
+            "dist": [
+              220,
+              215
+            ]
+          },
           "cut": "1",
           "room": "1-commons"
         },
@@ -1472,7 +1700,20 @@ export const scenes = [
         "subject": "Live 3D · Third Floor large multipurpose hall",
         "image": "tour-v3/plates/hall.webp",
         "motion": {
-          "camera": "hall",
+          "orbit": {
+            "az": [
+              -28,
+              18
+            ],
+            "el": [
+              36,
+              34
+            ],
+            "dist": [
+              220,
+              215
+            ]
+          },
           "cut": "3",
           "room": "3-large"
         },
@@ -1524,7 +1765,20 @@ export const scenes = [
         "subject": "Live 3D · Retained east entrance & Ground Floor offices",
         "image": "tour-v3/plates/v10-route-end.webp",
         "motion": {
-          "camera": "plan",
+          "orbit": {
+            "az": [
+              36,
+              62
+            ],
+            "el": [
+              44,
+              42
+            ],
+            "dist": [
+              260,
+              245
+            ]
+          },
           "cut": "G",
           "room": "G-office",
           "routes": [
@@ -1538,7 +1792,20 @@ export const scenes = [
         "subject": "Live 3D · Red service core buffer",
         "image": "tour-v3/plates/cam-office.webp",
         "motion": {
-          "camera": "upper",
+          "orbit": {
+            "az": [
+              62,
+              24
+            ],
+            "el": [
+              42,
+              40
+            ],
+            "dist": [
+              245,
+              235
+            ]
+          },
           "cut": "1",
           "room": "1-service"
         },
@@ -1546,10 +1813,23 @@ export const scenes = [
       },
       {
         "key": "O09-03",
-        "subject": "Live 3D · Small lecture theatre & Roof Garden (R04 P06)",
+        "subject": "Live 3D · Small academic lecture theatre & Roof Garden",
         "image": "tour-v3/plates/v8-theatre.webp",
         "motion": {
-          "camera": "hall",
+          "orbit": {
+            "az": [
+              24,
+              54
+            ],
+            "el": [
+              40,
+              38
+            ],
+            "dist": [
+              235,
+              230
+            ]
+          },
           "cut": "3",
           "room": "3-small"
         },
@@ -1608,7 +1888,20 @@ export const scenes = [
         "subject": "Live 3D · Vertical circulation cores network",
         "image": "tour-v3/plates/cam-11.webp",
         "motion": {
-          "camera": "overview",
+          "orbit": {
+            "az": [
+              -35,
+              18
+            ],
+            "el": [
+              30,
+              32
+            ],
+            "dist": [
+              295,
+              270
+            ]
+          },
           "routes": [
             "cores"
           ]
@@ -1617,10 +1910,23 @@ export const scenes = [
       },
       {
         "key": "O10-02",
-        "subject": "Live 3D · Red stair atrium & main lift",
+        "subject": "Live 3D · Red stair atrium & step-free Mill lift",
         "image": "tour-v3/plates/cam-11.webp",
         "motion": {
-          "view": "11",
+          "orbit": {
+            "az": [
+              18,
+              -48
+            ],
+            "el": [
+              32,
+              30
+            ],
+            "dist": [
+              270,
+              250
+            ]
+          },
           "routes": [
             "cores"
           ]
@@ -1629,10 +1935,23 @@ export const scenes = [
       },
       {
         "key": "O10-03",
-        "subject": "Live 3D · East link towards former Students’ Union",
+        "subject": "Live 3D · Retained east core & Students’ Union link",
         "image": "tour-v3/plates/cam-east.webp",
         "motion": {
-          "view": "east",
+          "orbit": {
+            "az": [
+              -48,
+              56
+            ],
+            "el": [
+              30,
+              44
+            ],
+            "dist": [
+              250,
+              275
+            ]
+          },
           "routes": [
             "cores",
             "end"
@@ -1823,20 +2142,14 @@ export const scenes = [
       },
       {
         "key": "T02-02",
-        "subject": "Live 3D · Cross-storey stair in the perimeter void",
-        "image": "tour-v3/plates/cam-03.webp",
-        "motion": {
-          "view": "03"
-        },
+        "subject": "Cross-storey stair in the perimeter void · Blender Render",
+        "image": "tour-v3/renders/INT-18.webp",
         "offset": 11.745
       },
       {
         "key": "T02-03",
-        "subject": "Live 3D · Circular viewing balconies",
-        "image": "tour-v3/plates/cam-balcony.webp",
-        "motion": {
-          "view": "balcony"
-        },
+        "subject": "Cantilevered viewing balconies & openable glazing · Blender Render",
+        "image": "tour-v3/renders/INT-10B.webp",
         "offset": 16.592
       }
     ]
@@ -2031,11 +2344,8 @@ export const scenes = [
     "pages": [
       {
         "key": "T05-01",
-        "subject": "Live 3D · Honest exposed ceiling aligned to 10×30 ft bay",
-        "image": "tour-v3/plates/cam-office.webp",
-        "motion": {
-          "view": "office"
-        },
+        "subject": "Honest exposed ceiling aligned to 10×30 ft bay · Blender Render",
+        "image": "tour-v3/renders/INT-14.webp",
         "offset": 0
       },
       {
@@ -2043,7 +2353,20 @@ export const scenes = [
         "subject": "Live 3D · Multipurpose hall · Seating extended",
         "image": "tour-v3/plates/hall.webp",
         "motion": {
-          "camera": "hall",
+          "orbit": {
+            "az": [
+              -26,
+              -6
+            ],
+            "el": [
+              36,
+              34
+            ],
+            "dist": [
+              215,
+              205
+            ]
+          },
           "cut": "3",
           "seating": [
             0,
@@ -2057,7 +2380,20 @@ export const scenes = [
         "subject": "Live 3D · Multipurpose hall · Retracting to clear floor",
         "image": "tour-v3/plates/hall-event.webp",
         "motion": {
-          "camera": "hall",
+          "orbit": {
+            "az": [
+              -6,
+              18
+            ],
+            "el": [
+              34,
+              34
+            ],
+            "dist": [
+              205,
+              205
+            ]
+          },
           "cut": "3",
           "seating": [
             0,
@@ -2592,7 +2928,20 @@ export const scenes = [
         "image": "tour-v3/plates/cam-BL04.webp",
         "offset": 20.419,
         "motion": {
-          "camera": "return"
+          "orbit": {
+            "az": [
+              -22,
+              36
+            ],
+            "el": [
+              24,
+              34
+            ],
+            "dist": [
+              245,
+              345
+            ]
+          }
         }
       }
     ]

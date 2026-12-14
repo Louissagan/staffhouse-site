@@ -31,9 +31,11 @@ export function createEditorialStage(tour) {
   const grid = element("div","letter-grid");
   const letters = steps.slice(0,4).map(([name])=>{
     const column = element("div","letter-cell");
-    column.append(element("span","letter",name[0]),element("span","word-label",name));
+    const init = element("span","letter",name[0]);
+    const rest = element("span","letter-rest",name.slice(1).toUpperCase());
+    column.append(init,rest);
     grid.append(column);
-    return column;
+    return {cell:column,init,rest,len:name.length-1};
   });
   const note = element("p","chapter-note");
   const drawing = element("img","chapter-drawing");
@@ -475,35 +477,60 @@ export function createEditorialStage(tour) {
     const span=Math.max(.01,page.end-page.at);
     const t=index===0?12*elapsed/span:elapsed;
     if(index===0) {
-      // Timed strictly to C00-04 (23.24..35.98s, span=12.74s -> t=0..12):
-      // 0..5.6: "four steps: Collection, Selection, Organisation, and Transformation." -> C S O T arrive & hold
-      // 5.7..7.5: "We begin with Collection—" -> S/O/T fade, C expands to COLLECTION
-      // 7.5..11.4: "reading the brief, the campus, the archive, and the existing building." -> glides left + site plan
-      const select=reduced?Number(t>=5.8):ramp(t,5.65,6.95);
-      grid.style.opacity=String(select>=1?0:1);
-      letters.forEach((cell,i)=>{
-        const arrive=reduced?1:ramp(t,.8+i*.95,1.8+i*.95);
-        cell.style.opacity=String((.12+.88*arrive)*(i?1-select:1-ramp(select,.82,1)));
-        cell.style.transform="translateY("+((1-arrive)*(i%2?-14:14))+"px)";
-        cell.firstChild.style.transform="translateY("+(i===0?select*12:0)+"px) scale("+(i===0?1+.24*select:1)+")";
+      // Cue-locked CSOT kinetic typography:
+      // cues[6]: "We will walk through the project in four steps:" -> all 4 C S O T equal & neutral ink
+      // cues[7..10]: "Collection." / "Selection." / "Organisation." / "And Transformation." -> inline pop-out of OLLECTION / ELECTION / RGANISATION / RANSFORMATION
+      // cues[11]: "We begin with Collection—" -> ONLY NOW C turns red (#c2422e), S/O/T fade, COLLECTION locks in big
+      // cues[12]: "reading the brief, the campus..." -> glides left + site plan enters on right
+      const localScene = Math.max(0, time - page.scene.start);
+      const cues = page.scene.cues || [];
+      const cWord = [cues[7], cues[8], cues[9], cues[10]];
+      const cBegin = cues[11]?.start ?? (page.at - page.scene.start + 6.5);
+      const cRead  = cues[12]?.start ?? (cBegin + 1.85);
+      const select = reduced ? Number(localScene >= cBegin) : ramp(localScene, cBegin, cBegin + 0.9);
+      const redP   = reduced ? Number(localScene >= cBegin) : ramp(localScene, cBegin - 0.04, cBegin + 0.45);
+      const settle = reduced ? Number(localScene >= cRead) : ramp(localScene, cRead - 0.15, cRead + 1.35);
+      grid.style.opacity = "1";
+      incoming.style.opacity = "0";
+
+      // Compute active inline pop-out for each of the 4 words (before "We begin with Collection—")
+      const pops = cWord.map((cw, i) => {
+        if (!cw) return 0;
+        const open = reduced ? Number(localScene >= cw.start && localScene < (cWord[i+1]?.start ?? cBegin)) : ramp(localScene, cw.start - 0.06, cw.start + 0.32);
+        const closeAt = i < 3 ? (cWord[i+1]?.start ?? cBegin) - 0.14 : cBegin - 0.16;
+        const close = reduced ? 0 : ramp(localScene, closeAt, closeAt + 0.24);
+        return open * (1 - close);
       });
-      grid.querySelectorAll(".word-label").forEach(label=>label.style.opacity=String(1-select));
-      incoming.style.opacity=String(ramp(select,.82,1));
-      const settle=reduced?Number(t>=8.0):ramp(t,7.55,9.35);
-      if(widthAtMeasurement!==field.clientWidth){
-        widthAtMeasurement=field.clientWidth;
-        scaleAtSwap=1.24*parseFloat(getComputedStyle(letters[0].firstChild).fontSize)/parseFloat(getComputedStyle(incoming).fontSize);
-      }
-      const settleLetter=reduced?1:ramp(t,6.85,7.65);
-      const scale=(scaleAtSwap+(1-scaleAtSwap)*settleLetter)*(1-.67*settle);
-      incoming.style.transformOrigin="left center";
-      incoming.style.transform="translateY("+(-28*settle)+"%) scale("+scale+")";
-      drawing.style.opacity=String(settle);
-      drawing.style.transform="translateX("+((1-settle)*4)+"%)";
-      const reveal=reduced?select:ramp(t,6.8,7.9);
-      incoming.lastChild.style.clipPath="inset(0 "+(100*(1-reveal))+"% 0 0)";
-      note.style.opacity=String(reveal);
-      strap.textContent=settle>.75?"01  /  Collection":"Staff House   /   A proposal in four steps";
+      const anyPop = Math.max(...pops);
+
+      letters.forEach(({cell, init, rest, len}, i) => {
+        const pop = pops[i];
+        const baseOp = anyPop > 0.01 ? (0.28 + 0.72 * Math.max(pop, 1 - anyPop)) : 1;
+        const op = i === 0 ? Math.max(baseOp, redP) : baseOp * (1 - select);
+        cell.style.opacity = String(Math.max(0, Math.min(1, op)));
+        // Only turn C red when "We begin with Collection—" begins!
+        if (i === 0) {
+          const r = Math.round(22 + (194 - 22) * redP);
+          const g = Math.round(22 + (66 - 22) * redP);
+          const b = Math.round(21 + (46 - 21) * redP);
+          init.style.color = `rgb(${r},${g},${b})`;
+          const grow = 1 + 0.16 * select * (1 - settle) - 0.28 * settle;
+          cell.style.transformOrigin = "left center";
+          cell.style.transform = `translateY(${(-22 * settle).toFixed(2)}%) scale(${grow.toFixed(4)})`;
+        } else {
+          init.style.color = "#161615";
+          cell.style.transform = "";
+        }
+        const rPop = i === 0 ? Math.max(pop, ramp(select, 0.05, 0.65)) : pop;
+        rest.style.maxWidth = (rPop * (len * 0.92 + 0.5)).toFixed(2) + "ch";
+        rest.style.opacity = String(rPop);
+        rest.style.transform = `translateX(${((1 - rPop) * -10).toFixed(1)}px)`;
+      });
+
+      drawing.style.opacity = String(settle);
+      drawing.style.transform = `translateX(${((1 - settle) * 4).toFixed(2)}%)`;
+      note.style.opacity = String(ramp(localScene, cRead - 0.1, cRead + 0.85));
+      strap.textContent = settle > 0.65 ? "01  /  Collection" : "Staff House   /   A proposal in four steps";
     } else {
       const collapse=reduced?1:ramp(t,.24,1.55);
       const swap=reduced?1:ramp(t,1.5,2.25);

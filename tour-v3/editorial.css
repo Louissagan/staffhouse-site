@@ -19,13 +19,12 @@
 .chapter-strap{color:#f9ab86;text-transform:uppercase}
 .letter-field{position:relative;display:flex;align-items:center;min-height:0}
 .letter-grid,.chapter-word{position:absolute;width:100%;line-height:.9;letter-spacing:-.075em;font-weight:520}
-.letter-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.letter-cell{display:flex;flex-direction:column;align-items:flex-start}
-.letter,.chapter-word{font-size:min(17cqw,28vh);font-weight:520}
-.letter{transform-origin:left center}
-.letter-cell:first-child .letter,.chapter-word .initial{color:#ff9b76}
-.word-label{display:block;margin-top:1.2em;font-weight:450;letter-spacing:.01em;line-height:1.1}
-.chapter-word{text-transform:uppercase;font-size:min(10.5cqw,25vh);white-space:nowrap}
+.letter-grid{display:flex;align-items:baseline;justify-content:space-between;width:100%;gap:clamp(10px,2vw,28px)}
+.letter-cell{display:inline-flex;align-items:baseline;white-space:nowrap;flex:0 1 auto}
+.letter{font-size:min(7.2cqw,16vh);font-weight:560;transform-origin:left center;color:#161615;letter-spacing:-.05em}
+.letter-rest{display:inline-block;overflow:hidden;vertical-align:baseline;font-size:min(7.2cqw,16vh);font-weight:500;text-transform:uppercase;letter-spacing:-.05em;color:#161615;max-width:0;opacity:0;will-change:max-width,opacity,transform}
+.chapter-word{text-transform:uppercase;font-size:min(10.5cqw,25vh);font-weight:520;white-space:nowrap}
+.chapter-word .initial{color:#c2422e}
 .chapter-word span{display:inline-block}
 .chapter-note{font-size:clamp(17px,2.3vw,38px);line-height:1.2;letter-spacing:-.03em;max-width:34ch;min-height:1.2em}
 .research-spread{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:0;background:#ffffff;color:#161615;padding:clamp(46px,5.8vh,58px) clamp(16px,2.4vw,36px) clamp(74px,9vh,94px);overflow:hidden;box-sizing:border-box;width:100%;height:100%}
@@ -44,7 +43,7 @@
 #tour[data-layout=chapter] .editorial-stage{background:#ffffff;color:#161615}
 #tour[data-layout=chapter] .chapter-stage{border-color:#a3a69a;margin-bottom:1.6vh}
 #tour[data-layout=chapter] .chapter-strap{color:#a6412d}
-#tour[data-layout=chapter] .chapter-word .initial,#tour[data-layout=chapter] .letter-cell:first-child .letter{color:#c2422e}
+#tour[data-layout=chapter] .chapter-word .initial{color:#c2422e}
 .chapter-drawing{position:absolute;right:0;width:55%;height:94%;object-fit:contain;mix-blend-mode:multiply;opacity:0}
 @media(max-width:640px) and (orientation:portrait){.chapter-drawing{height:69%;top:1%;width:70%}}
 

@@ -117,7 +117,44 @@ export function createEditorialStage(tour) {
   const colTags=colSvg.querySelector("#col-tags");
   colStage.append(colPhoto,colDiag,colSvg);
 
-  imageWindow.append(priorDrawing,detail,briefStage,colStage);figure.append(imageWindow,caption);
+  // C02-01 Urban context: Piccadilly Station dashed box + link -> MSA (our school) dashed box + link to Staff House
+  const urbStage=element("div","urban-stage");
+  urbStage.hidden=true;
+  const urbImg=element("img","");urbImg.src="tour-v3/research/figure-02-print.webp";urbImg.alt="Urban context map of central Manchester and UMIST";
+  const urbSvg=document.createElementNS(NS,"svg");
+  urbSvg.setAttribute("viewBox","0 0 1910 1352");
+  urbSvg.setAttribute("preserveAspectRatio","xMidYMid meet");
+  urbSvg.innerHTML=`<defs>
+      <mask id="mask-pic" maskUnits="userSpaceOnUse" x="0" y="0" width="1910" height="1352"><rect id="mask-pic-r" x="-95" y="-44" width="190" height="88" rx="4" fill="none" stroke="#fff" stroke-width="24" stroke-dasharray="560" stroke-dashoffset="560" transform="translate(755,250) rotate(21)"/></mask>
+      <mask id="mask-msa" maskUnits="userSpaceOnUse" x="0" y="0" width="1910" height="1352"><rect id="mask-msa-r" x="-43" y="-37" width="86" height="74" rx="4" fill="none" stroke="#fff" stroke-width="24" stroke-dasharray="324" stroke-dashoffset="324" transform="translate(378,676) rotate(-24)"/></mask>
+    </defs>
+    <!-- Piccadilly Station dashed box + fill + connector to Staff House -->
+    <rect id="urb-pic-fill" x="-95" y="-44" width="190" height="88" rx="4" fill="#c83520" fill-opacity=".16" transform="translate(755,250) rotate(21)" opacity="0"/>
+    <g mask="url(#mask-pic)"><rect x="-95" y="-44" width="190" height="88" rx="4" fill="none" stroke="#c83520" stroke-width="7" stroke-dasharray="18 11" transform="translate(755,250) rotate(21)"/></g>
+    <path id="urb-pic-line" d="M 726 292 L 642 421" fill="none" stroke="#c83520" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="165" stroke-dashoffset="165"/>
+    <polygon id="urb-pic-head" points="0,0 -22,-10 -16,0 -22,10" fill="#c83520" transform="translate(636,430) rotate(123)" opacity="0"/>
+    <g id="urb-pic-tag" opacity="0">
+      <rect x="760" y="134" width="262" height="40" rx="5" fill="#c83520"/>
+      <text x="891" y="161" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="1.2">PICCADILLY STATION</text>
+    </g>
+    <!-- MSA (Our School) dashed box + fill + diagonal connector back to Staff House -->
+    <rect id="urb-msa-fill" x="-43" y="-37" width="86" height="74" rx="4" fill="#c83520" fill-opacity=".18" transform="translate(378,676) rotate(-24)" opacity="0"/>
+    <g mask="url(#mask-msa)"><rect x="-43" y="-37" width="86" height="74" rx="4" fill="none" stroke="#c83520" stroke-width="7" stroke-dasharray="15 10" transform="translate(378,676) rotate(-24)"/></g>
+    <path id="urb-msa-line" d="M 412 642 L 609 459" fill="none" stroke="#c83520" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="282" stroke-dashoffset="282"/>
+    <polygon id="urb-msa-head" points="0,0 -22,-10 -16,0 -22,10" fill="#c83520" transform="translate(618,450) rotate(-43)" opacity="0"/>
+    <g id="urb-msa-tag" opacity="0">
+      <rect x="70" y="654" width="248" height="40" rx="5" fill="#181816"/>
+      <text x="194" y="681" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="1.2">MSA · OUR SCHOOL</text>
+    </g>
+    <!-- Staff House site anchor pulse -->
+    <circle id="urb-site-ring" cx="628" cy="439" r="26" fill="none" stroke="#c83520" stroke-width="5" opacity="0"/>
+    <circle id="urb-site-dot" cx="628" cy="439" r="8.5" fill="#c83520" stroke="#fff" stroke-width="3" opacity="0"/>`;
+  const uMaskPic=urbSvg.querySelector("#mask-pic-r"), uPicFill=urbSvg.querySelector("#urb-pic-fill"), uPicLine=urbSvg.querySelector("#urb-pic-line"), uPicHead=urbSvg.querySelector("#urb-pic-head"), uPicTag=urbSvg.querySelector("#urb-pic-tag");
+  const uMaskMsa=urbSvg.querySelector("#mask-msa-r"), uMsaFill=urbSvg.querySelector("#urb-msa-fill"), uMsaLine=urbSvg.querySelector("#urb-msa-line"), uMsaHead=urbSvg.querySelector("#urb-msa-head"), uMsaTag=urbSvg.querySelector("#urb-msa-tag");
+  const uSiteRing=urbSvg.querySelector("#urb-site-ring"), uSiteDot=urbSvg.querySelector("#urb-site-dot");
+  urbStage.append(urbImg,urbSvg);
+
+  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
@@ -135,10 +172,12 @@ export function createEditorialStage(tour) {
       reading.textContent=study.note;
       const isBrief=Boolean(page.briefStage);
       const isCol=Boolean(page.columnStage);
+      const isUrb=Boolean(page.urbanStage);
       briefStage.hidden=!isBrief;
       colStage.hidden=!isCol;
-      detail.hidden=isBrief||isCol;
-      if(!isBrief&&!isCol){
+      urbStage.hidden=!isUrb;
+      detail.hidden=isBrief||isCol||isUrb;
+      if(!isBrief&&!isCol&&!isUrb){
         detail.src=page.image;
         const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
         priorDrawing.hidden=!sameSeries;
@@ -209,6 +248,31 @@ export function createEditorialStage(tour) {
           m.el.style.transform="scaleX("+p+")";
         });
       }
+      return;
+    }
+    if(page.urbanStage){
+      const local=Math.max(0,time-page.at);
+      // 0..5.4s: "sits just south of Piccadilly station" -> draw Piccadilly dashed box (2.1..3.5s), shoot line to site (3.5..4.8s)
+      // 5.4..7.9s: "within easy walking distance of our school" -> draw MSA box (5.1..6.2s), shoot diagonal back to site (6.2..7.4s)
+      const pBox=reduced?1:ramp(local,2.0,3.5);
+      const pLine=reduced?1:ramp(local,3.5,4.8);
+      const mBox=reduced?1:ramp(local,5.1,6.25);
+      const mLine=reduced?1:ramp(local,6.25,7.45);
+      uMaskPic.style.strokeDashoffset=String(560*(1-pBox));
+      uPicFill.style.opacity=String(pBox);
+      uPicTag.style.opacity=String(ramp(local,2.3,3.1));
+      uPicLine.style.strokeDashoffset=String(165*(1-pLine));
+      uPicLine.style.opacity=String(pLine>.02?1:0);
+      uPicHead.style.opacity=String(ramp(pLine,.82,1));
+      uMaskMsa.style.strokeDashoffset=String(324*(1-mBox));
+      uMsaFill.style.opacity=String(mBox);
+      uMsaTag.style.opacity=String(ramp(local,5.3,6.0));
+      uMsaLine.style.strokeDashoffset=String(282*(1-mLine));
+      uMsaLine.style.opacity=String(mLine>.02?1:0);
+      uMsaHead.style.opacity=String(ramp(mLine,.82,1));
+      const sPop=Math.max(ramp(local,4.5,5.1),ramp(local,7.1,7.6));
+      uSiteDot.style.opacity=String(sPop);
+      uSiteRing.style.opacity=String(sPop*.85);
       return;
     }
     if(page.columnStage){

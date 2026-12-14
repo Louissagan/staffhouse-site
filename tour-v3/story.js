@@ -231,7 +231,8 @@ export const scenes = [
         },
         "source": "tour-v3/research/sheet-02-print.webp",
         "sourceLabel": "Roger’s Group · p. 2 ↗",
-        "offset": 0
+        "offset": 0,
+        "urbanStage": true
       },
       {
         "key": "C02-02",

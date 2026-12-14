@@ -269,34 +269,36 @@ export function createEditorialStage(tour) {
   const archCount=element("span","archive-count","ARCHIVE FOLIO · 01 / 12");
   archStage.append(archCount);
 
-  // C04-02 2x2 Original (1959) vs Extension (1965) Plan & Elevation comparison board
+  // C04-01 2x2 true 1:1 scale Original (1959) vs Extension (1965) Plan & West Elevation comparison board
   const cmpStage=element("div","compare-stage");
   cmpStage.hidden=true;
   const cmpHeadL=element("div","cmp-col-head orig");
-  cmpHeadL.innerHTML="<span>1959 · ORIGINAL BUILDING</span><span>Plan &amp; North Elevation</span>";
+  cmpHeadL.innerHTML="<span>1959 · ORIGINAL BUILDING</span><span>1:1 Scale · Plan &amp; West Elevation</span>";
   const cmpHeadR=element("div","cmp-col-head ext");
-  cmpHeadR.innerHTML="<span>1965 · AFTER EXTENSION</span><span>+ Eastward Bays &amp; + 1 Storey</span>";
-  const mkCmpCard=(cls,src,badge,hls=[])=>{
+  cmpHeadR.innerHTML="<span>1965 · AFTER EXTENSION</span><span>1:1 Scale · + Eastward Bays &amp; + 1 Storey</span>";
+  const mkCmpCard=(cls,src,badge,ar,hls=[])=>{
     const c=element("div","cmp-card "+cls);
+    const inner=element("div","cmp-inner");
+    inner.style.setProperty("--ar",String(ar));
     const im=element("img","");im.src=src;im.alt=badge;
-    c.append(im,element("span","cmp-badge",badge));
+    inner.append(im);
     const hlEls=hls.map(h=>{
       const b=element("div","cmp-hl");
       Object.assign(b.style,{left:h.l,top:h.t,width:h.w,height:h.h});
       if(h.label)b.append(element("span","cmp-hl-tag",h.label));
-      c.append(b);
+      inner.append(b);
       return b;
     });
+    c.append(inner,element("span","cmp-badge",badge));
     return {el:c,hls:hlEls};
   };
-  const cmpP59=mkCmpCard("orig","tour-v3/research/archive/cmp-1959-plan.webp","PLAN · 1959 ORIGINAL (278/11)");
-  const cmpP65=mkCmpCard("ext","tour-v3/research/archive/cmp-1965-plan.webp","PLAN · 1965 EXTENSION (278/101)",[
-    {l:"58%",t:"22%",w:"31%",h:"34%",label:"+ EASTWARD EXTENSION"}
+  const cmpP59=mkCmpCard("orig","tour-v3/research/archive/cmp-1959-plan.webp","PLAN · 1959 ORIGINAL (278/11)",1500/760);
+  const cmpP65=mkCmpCard("ext","tour-v3/research/archive/cmp-1965-plan.webp","PLAN · 1965 EXTENSION (278/101)",1500/760,[
+    {l:"60.2%",t:"13.2%",w:"31.8%",h:"34.8%",label:"+ EASTWARD EXTENSION"}
   ]);
-  const cmpE59=mkCmpCard("orig","tour-v3/research/archive/cmp-1959-elev.webp","ELEVATION · 1959 ORIGINAL (3 LEVELS)");
-  const cmpE65=mkCmpCard("ext","tour-v3/research/archive/cmp-1965-elev.webp","ELEVATION · 1965 EXTENSION (4 LEVELS)",[
-    {l:"60%",t:"18%",w:"30%",h:"68%",label:"+ EASTWARD BAYS"},
-    {l:"6%",t:"28%",w:"54%",h:"18%",label:"+ 1 NEW STOREY"}
+  const cmpE59=mkCmpCard("orig","tour-v3/research/archive/cmp-1959-elev.webp","WEST ELEVATION · 1959 (3 LEVELS)",1500/720);
+  const cmpE65=mkCmpCard("ext","tour-v3/research/archive/cmp-1965-elev.webp","WEST ELEVATION · 1965 (4 LEVELS)",1500/720,[
+    {l:"21.8%",t:"8.2%",w:"56.2%",h:"26.8%",label:"+ 1 NEW STOREY (3RD FLOOR)"}
   ]);
   cmpStage.append(cmpHeadL,cmpHeadR,cmpP59.el,cmpP65.el,cmpE59.el,cmpE65.el);
 
@@ -531,14 +533,14 @@ export function createEditorialStage(tour) {
     }
     if(page.compareStage){
       const local=Math.max(0,time-page.at);
-      // 0..1.0s: 1959 Original column (Plan + Elevation) appears cleanly
-      // 1.1..2.1s: 1965 Extension column (Plan + Elevation) glides in beside it
-      // 4.1..5.3s: "stretching eastwards" -> red dashed brackets highlight extended bays on 1965 Plan & Elevation
-      // 5.5..6.7s: "and rising by another storey" -> red dashed bracket highlights new third floor on 1965 Elevation
-      const leftP=reduced?1:ramp(local,0,.85);
-      const rightP=reduced?1:ramp(local,1.0,1.95);
-      const eastP=reduced?1:ramp(local,4.1,5.15);
-      const storyP=reduced?1:ramp(local,5.55,6.55);
+      // 0..1.0s: 1959 Original column (1:1 Plan + West Elevation) appears cleanly
+      // 3.6..4.7s: "Compare the 1959 original plans and elevations with the 1965 extension" -> 1965 column glides in beside it
+      // 7.8..8.8s: "stretching eastwards" -> red dashed box highlights +5 eastward bays on 1965 Plan
+      // 9.4..10.4s: "and rising by another storey" -> red dashed box highlights +1 new third floor on 1965 West Elevation
+      const leftP=reduced?1:ramp(local,.15,1.05);
+      const rightP=reduced?1:ramp(local,6.6,7.7);
+      const eastP=reduced?1:ramp(local,12.1,13.0);
+      const storyP=reduced?1:ramp(local,13.6,14.55);
       [cmpHeadL,cmpP59.el,cmpE59.el].forEach(el=>{
         el.style.opacity=String(leftP);
         el.style.transform=`translateY(${((1-leftP)*10).toFixed(1)}px)`;
@@ -548,8 +550,7 @@ export function createEditorialStage(tour) {
         el.style.transform=`translateX(${((1-rightP)*22).toFixed(1)}px)`;
       });
       cmpP65.hls[0].style.opacity=String(eastP);
-      cmpE65.hls[0].style.opacity=String(eastP);
-      cmpE65.hls[1].style.opacity=String(storyP);
+      cmpE65.hls[0].style.opacity=String(storyP);
       return;
     }
     if(page.triptychStage){

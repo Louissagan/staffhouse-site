@@ -79,9 +79,10 @@
 .cmp-col-head.orig{background:#181816;color:#ffffff}
 .cmp-col-head.ext{background:#c83520;color:#ffffff}
 .cmp-col-head span:last-child{font-weight:500;opacity:.82;font-size:.86em;letter-spacing:.03em;text-transform:none}
-.cmp-card{position:relative;background:#ffffff;border:1px solid rgba(24,24,22,.14);border-radius:3px;overflow:hidden;display:grid;place-items:center;min-height:0;will-change:opacity,transform}
+.cmp-card{position:relative;background:#ffffff;border:1px solid rgba(24,24,22,.14);border-radius:3px;overflow:hidden;display:grid;place-items:center;min-height:0;container-type:size;will-change:opacity,transform}
 .cmp-card.ext{border-color:rgba(200,53,32,.30)}
-.cmp-card img{display:block;width:100%;height:100%;object-fit:contain;padding:8px 10px 6px;box-sizing:border-box}
+.cmp-inner{position:relative;width:min(100cqw,calc(100cqh * var(--ar, 1.9737)));height:auto;aspect-ratio:var(--ar, 1.9737)}
+.cmp-inner img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .cmp-badge{position:absolute;left:10px;top:8px;padding:3px 8px;border-radius:3px;background:rgba(255,255,255,.92);border:1px solid rgba(24,24,22,.16);color:#181816;font-family:monospace;font-size:10.5px;font-weight:700;letter-spacing:.06em;z-index:3;pointer-events:none}
 .cmp-card.ext .cmp-badge{border-color:rgba(200,53,32,.38);color:#a72c1b}
 .cmp-hl{position:absolute;border:2.2px dashed #c83520;background:rgba(200,53,32,.14);border-radius:2px;pointer-events:none;z-index:2;opacity:0;will-change:opacity}

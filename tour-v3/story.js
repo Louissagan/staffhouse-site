@@ -384,7 +384,7 @@ export const scenes = [
     "id": "C04",
     "chapter": "Collection",
     "start": 131.9491,
-    "end": 151.658,
+    "end": 156.477,
     "title": "A frame designed to grow",
     "cues": [
       {
@@ -395,25 +395,25 @@ export const scenes = [
       },
       {
         "start": 4.641,
-        "end": 9.023,
-        "text": "Overlay the 1965 extension drawings and you see the same ten-foot rhythm",
-        "zh": "把 1965 年扩建图纸叠合上去，可以看到同样的十英尺节奏"
+        "end": 11.037,
+        "text": "Compare the 1959 original plans and elevations with the 1965 extension at the same scale,",
+        "zh": "将 1959 年原始平立面与 1965 年扩建图纸同比例对照，"
       },
       {
-        "start": 9.023,
-        "end": 11.994,
-        "text": "stretching eastwards and rising by another storey.",
-        "zh": "向东延伸，并向上加建了一层。"
+        "start": 11.037,
+        "end": 16.035,
+        "text": "and you see the exact same ten-foot rhythm stretching eastwards and rising by another storey.",
+        "zh": "可以看到同样的十英尺节奏向东延伸，并向上加建了一层。"
       },
       {
-        "start": 12.274,
-        "end": 16.156,
-        "text": "That precedent of planned growth gives us our architectural starting point—",
-        "zh": "这段自带生长逻辑的历史，正是我们介入的起点——"
+        "start": 16.315,
+        "end": 20.968,
+        "text": "Translating those drawings into our structural model makes that planned growth unmistakable—",
+        "zh": "将这些图纸转译到结构轴测模型中，这段自带生长逻辑的扩建一目了然——"
       },
       {
-        "start": 16.156,
-        "end": 19.059,
+        "start": 20.968,
+        "end": 23.878,
         "text": "proving the building was conceived to adapt over time.",
         "zh": "证明这座建筑从诞生起就具备持续演变的基因。"
       }
@@ -421,23 +421,6 @@ export const scenes = [
     "pages": [
       {
         "key": "C04-01",
-        "subject": "A frame designed to grow",
-        "source": "tour-v3/research/sheet-33-print.webp",
-        "sourceLabel": "Roger’s Group · p. 33 ↗",
-        "image": "tour-v3/research/figure-33-print.webp",
-        "layout": "research",
-        "study": {
-          "number": 33,
-          "heading": "A frame designed to grow",
-          "note": "Read the two models together. The extension changes both the length and the height of the building.",
-          "sheet": "Two structural states",
-          "original": "tour-v3/research/sheet-33-print.webp"
-        },
-        "offset": 0,
-        "growStage": true
-      },
-      {
-        "key": "C04-02",
         "subject": "The 1965 extension drawing",
         "source": "tour-v3/research/sheet-58-print.webp",
         "sourceLabel": "Roger’s Group · p. 58 ↗",
@@ -450,16 +433,33 @@ export const scenes = [
           "sheet": "1965 archive study",
           "original": "tour-v3/research/sheet-58-print.webp"
         },
-        "offset": 4.641,
+        "offset": 0,
         "compareStage": true
+      },
+      {
+        "key": "C04-02",
+        "subject": "A frame designed to grow",
+        "source": "tour-v3/research/sheet-33-print.webp",
+        "sourceLabel": "Roger’s Group · p. 33 ↗",
+        "image": "tour-v3/research/figure-33-print.webp",
+        "layout": "research",
+        "study": {
+          "number": 33,
+          "heading": "A frame designed to grow",
+          "note": "Read the two models together. The extension changes both the length and the height of the building.",
+          "sheet": "Two structural states",
+          "original": "tour-v3/research/sheet-33-print.webp"
+        },
+        "offset": 16.315,
+        "growStage": true
       }
     ]
   },
   {
     "id": "C05",
     "chapter": "Collection",
-    "start": 151.658,
-    "end": 181.0454,
+    "start": 156.477,
+    "end": 185.8645,
     "title": "Existing Conditions",
     "cues": [
       {
@@ -540,8 +540,8 @@ export const scenes = [
   {
     "id": "S00",
     "chapter": "Selection",
-    "start": 181.0454,
-    "end": 185.6454,
+    "start": 185.8645,
+    "end": 190.4645,
     "title": "Selection",
     "cues": [],
     "pages": [
@@ -557,8 +557,8 @@ export const scenes = [
   {
     "id": "S01",
     "chapter": "Selection",
-    "start": 185.6454,
-    "end": 220.2504,
+    "start": 190.4645,
+    "end": 225.0695,
     "title": "Heritage Value and Demolition",
     "cues": [
       {
@@ -650,8 +650,8 @@ export const scenes = [
   {
     "id": "S02",
     "chapter": "Selection",
-    "start": 220.2504,
-    "end": 269.3238,
+    "start": 225.0695,
+    "end": 274.1429,
     "title": "Selection and Design Position",
     "cues": [
       {
@@ -765,8 +765,8 @@ export const scenes = [
   {
     "id": "O00",
     "chapter": "Organisation",
-    "start": 269.3238,
-    "end": 273.9238,
+    "start": 274.1429,
+    "end": 278.7429,
     "title": "Organisation",
     "cues": [],
     "pages": [
@@ -782,8 +782,8 @@ export const scenes = [
   {
     "id": "O01",
     "chapter": "Organisation",
-    "start": 273.9238,
-    "end": 302.5231,
+    "start": 278.7429,
+    "end": 307.3421,
     "title": "Urban Movement",
     "cues": [
       {
@@ -885,8 +885,8 @@ export const scenes = [
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 302.5231,
-    "end": 326.4324,
+    "start": 307.3421,
+    "end": 331.2514,
     "title": "Northern Plaza",
     "cues": [
       {
@@ -959,8 +959,8 @@ export const scenes = [
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 326.4324,
-    "end": 359.0226,
+    "start": 331.2514,
+    "end": 363.8416,
     "title": "Southwestern Plaza",
     "cues": [
       {
@@ -1042,8 +1042,8 @@ export const scenes = [
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 359.0226,
-    "end": 397.5686,
+    "start": 363.8416,
+    "end": 402.3877,
     "title": "Retention, Removal and Ground Level",
     "cues": [
       {
@@ -1128,8 +1128,8 @@ export const scenes = [
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 397.5686,
-    "end": 426.1074,
+    "start": 402.3877,
+    "end": 430.9264,
     "title": "Extension and Spatial Void",
     "cues": [
       {
@@ -1203,8 +1203,8 @@ export const scenes = [
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 426.1074,
-    "end": 455.1756,
+    "start": 430.9264,
+    "end": 459.9946,
     "title": "Programme Zoning",
     "cues": [
       {
@@ -1293,8 +1293,8 @@ export const scenes = [
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 455.1756,
-    "end": 482.418,
+    "start": 459.9946,
+    "end": 487.237,
     "title": "Visitor Programme",
     "cues": [
       {
@@ -1382,8 +1382,8 @@ export const scenes = [
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 482.418,
-    "end": 515.1977,
+    "start": 487.237,
+    "end": 520.0168,
     "title": "Student Programme",
     "cues": [
       {
@@ -1469,8 +1469,8 @@ export const scenes = [
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 515.1977,
-    "end": 543.7864,
+    "start": 520.0168,
+    "end": 548.6054,
     "title": "Staff Programme",
     "cues": [
       {
@@ -1553,8 +1553,8 @@ export const scenes = [
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 543.7864,
-    "end": 567.9245,
+    "start": 548.6054,
+    "end": 572.7436,
     "title": "Vertical Connections",
     "cues": [
       {
@@ -1631,8 +1631,8 @@ export const scenes = [
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 567.9245,
-    "end": 572.5245,
+    "start": 572.7436,
+    "end": 577.3436,
     "title": "Transformation",
     "cues": [],
     "pages": [
@@ -1648,8 +1648,8 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 572.5245,
-    "end": 609.7635,
+    "start": 577.3436,
+    "end": 614.5826,
     "title": "High-Tech Structure and Façade",
     "cues": [
       {
@@ -1757,8 +1757,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 609.7635,
-    "end": 635.9377,
+    "start": 614.5826,
+    "end": 640.7567,
     "title": "Environmental Void and Spatial Experience",
     "cues": [
       {
@@ -1823,8 +1823,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 635.9377,
-    "end": 664.0774,
+    "start": 640.7567,
+    "end": 668.8964,
     "title": "Summer and Winter Modes",
     "cues": [
       {
@@ -1903,8 +1903,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 664.0774,
-    "end": 690.7205,
+    "start": 668.8964,
+    "end": 695.5395,
     "title": "Photovoltaic Façade and Environmental Control",
     "cues": [
       {
@@ -1966,8 +1966,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 690.7205,
-    "end": 721.2048,
+    "start": 695.5395,
+    "end": 726.0239,
     "title": "Interior Systems and Flexible Hall",
     "cues": [
       {
@@ -2050,8 +2050,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 721.2048,
-    "end": 786.2132,
+    "start": 726.0239,
+    "end": 791.0323,
     "title": "From Existing Windows to New Furniture",
     "cues": [
       {
@@ -2239,8 +2239,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 786.2132,
-    "end": 790.8132,
+    "start": 791.0323,
+    "end": 795.6323,
     "title": "Renderings",
     "cues": [],
     "pages": [
@@ -2256,8 +2256,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 790.8132,
-    "end": 815.3133,
+    "start": 795.6323,
+    "end": 820.1323,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2334,8 +2334,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 815.3133,
-    "end": 844.3133,
+    "start": 820.1323,
+    "end": 849.1323,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -2420,8 +2420,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 844.3133,
-    "end": 860.8133,
+    "start": 849.1323,
+    "end": 865.6324,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -2477,8 +2477,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 860.8133,
-    "end": 888.5351,
+    "start": 865.6324,
+    "end": 893.3541,
     "title": "Conclusion",
     "cues": [
       {

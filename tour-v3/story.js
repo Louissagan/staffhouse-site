@@ -315,11 +315,12 @@ export const scenes = [
           "number": 57,
           "heading": "The staff dining rooms",
           "note": "The 1959 ground-floor drawing records a building organised around a social programme.",
-          "sheet": "1959 archive study",
+          "sheet": "1959 Worthington archive folio · 7 original drawings",
           "original": "tour-v3/research/sheet-57-print.webp",
           "credit": "Manchester archive drawing · 000132D0"
         },
-        "offset": 0
+        "offset": 0,
+        "archiveStage": true
       },
       {
         "key": "C03-02",

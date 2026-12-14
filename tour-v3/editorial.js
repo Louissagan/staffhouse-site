@@ -229,7 +229,31 @@ export function createEditorialStage(tour) {
   const gMover=growSvg.querySelector("#grow-mover"), gMoverSolid=growSvg.querySelector("#grow-mover-solid"), gMoverDash=growSvg.querySelector("#grow-mover-dash");
   growStage.append(growImg,growSvg);
 
-  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage);figure.append(imageWindow,caption);
+  // C03-01 Archive folio stack: 7 authentic 1959 Worthington blueprints sliding smoothly onto the desk (no breathing)
+  const archStage=element("div","archive-stage");
+  archStage.hidden=true;
+  const archSpec=[
+    {src:"tour-v3/research/c03-01.webp",tag:"000132D0 · 1959 MASTER SHEET",at:0,rx:-1.4,tx:-10,ty:-4,fx:0,fy:0},
+    {src:"tour-v3/research/archive/arch-02-000207AD.webp",tag:"278/10 · GROUND FLOOR PLAN",at:1.45,rx:1.7,tx:12,ty:6,fx:160,fy:35},
+    {src:"tour-v3/research/archive/arch-03-000207AE.webp",tag:"278/11 · FIRST FLOOR DINING",at:3.25,rx:-1.9,tx:-14,ty:8,fx:-150,fy:40},
+    {src:"tour-v3/research/archive/arch-04-000207BC.webp",tag:"278/13 · FOUR ELEVATIONS",at:5.05,rx:1.3,tx:10,ty:-8,fx:165,fy:-30},
+    {src:"tour-v3/research/archive/arch-05-000207BE.webp",tag:"278/14 · BUILDING SECTIONS",at:6.85,rx:-1.5,tx:-8,ty:4,fx:-145,fy:-35},
+    {src:"tour-v3/research/archive/arch-06-00021074.webp",tag:"00021074 · CIRCULAR STAIR",at:8.65,rx:2.0,tx:14,ty:5,fx:155,fy:45},
+    {src:"tour-v3/research/archive/arch-07-000210B4.webp",tag:"000210B4 · 1959 GENERAL LAYOUT",at:10.45,rx:-0.5,tx:0,ty:0,fx:0,fy:120},
+  ];
+  const archSheets=archSpec.map((s,i)=>{
+    const card=element("div","archive-sheet");
+    card.style.zIndex=String(i+1);
+    const im=element("img","");im.src=s.src;im.alt=s.tag;im.loading="eager";
+    const tg=element("span","archive-tag",s.tag);
+    card.append(im,tg);
+    archStage.append(card);
+    return {card,...s};
+  });
+  const archCount=element("span","archive-count","ARCHIVE FOLIO · 01 / 07");
+  archStage.append(archCount);
+
+  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage);figure.append(imageWindow,caption);
   research.append(side,figure);
   let activeKey, index, outgoing, incoming;
   let widthAtMeasurement=0, scaleAtSwap=1;
@@ -250,13 +274,15 @@ export function createEditorialStage(tour) {
       const isUrb=Boolean(page.urbanStage);
       const isCtx=Boolean(page.contextStage);
       const isGrow=Boolean(page.growStage);
+      const isArch=Boolean(page.archiveStage);
       briefStage.hidden=!isBrief;
       colStage.hidden=!isCol;
       urbStage.hidden=!isUrb;
       ctxStage.hidden=!isCtx;
       growStage.hidden=!isGrow;
-      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow;
-      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow){
+      archStage.hidden=!isArch;
+      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch;
+      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch){
         detail.src=page.image;
         const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
         priorDrawing.hidden=!sameSeries;
@@ -404,6 +430,27 @@ export function createEditorialStage(tour) {
       gMover.style.opacity=String(moveP>.01?1:0);
       gMoverSolid.style.opacity=String(1-lockP);
       gMoverDash.style.opacity=String(lockP);
+      return;
+    }
+    if(page.archiveStage){
+      const local=Math.max(0,time-page.at);
+      let topIdx=1;
+      archSheets.forEach((s,i)=>{
+        if(i===0){
+          s.card.style.opacity="1";
+          s.card.style.transform=`translate(calc(-50% + ${s.tx}px), calc(-50% + ${s.ty}px)) rotate(${s.rx}deg)`;
+          return;
+        }
+        const p=reduced?Number(local>=s.at):ramp(local,s.at,s.at+.75);
+        if(p>.25)topIdx=i+1;
+        const x=s.fx+(s.tx-s.fx)*p;
+        const y=s.fy+(s.ty-s.fy)*p;
+        const sc=1.05-.05*p;
+        const rot=s.rx+(1-p)*(i%2?3:-3);
+        s.card.style.opacity=String(Math.min(1,p*1.6));
+        s.card.style.transform=`translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${sc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+      });
+      archCount.textContent=`ARCHIVE FOLIO · 0${topIdx} / 0${archSheets.length}`;
       return;
     }
     if(page.columnStage){

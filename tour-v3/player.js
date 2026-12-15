@@ -1,6 +1,6 @@
 import {chapterPicker} from "./chapter-picker.js?v=spoken1";
-import {scenes} from "./story.js?v=hybrid56";
-import {createEditorialStage} from "./editorial.js?v=hybrid56";
+import {scenes} from "./story.js?v=v11a";
+import {createEditorialStage} from "./editorial.js?v=v11a";
 
 const pageList = scenes.flatMap((scene, sceneIndex) => scene.pages.map((page, index) => ({
   ...page, scene, sceneIndex, at: scene.start + (page.offset ?? index * (scene.end - scene.start) / scene.pages.length),
@@ -24,7 +24,7 @@ export function createGuidedTour({paint, release}) {
   splitRight.append(splitImgA, splitImgB);
   tour.append(splitRight);
   const drawEditorial = createEditorialStage(tour);
-  const audio = new Audio("tour-v3/narration.mp3?v=hybrid56");
+  const audio = new Audio("tour-v3/narration.mp3?v=v11a");
   audio.preload = "none";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const guided = [null, "", "tour"].includes(new URLSearchParams(location.search).get("view"));
@@ -115,8 +115,9 @@ export function createGuidedTour({paint, release}) {
     const progress=Math.min(1,Math.max(0,(time-page.at)/(page.end-page.at)));
     if(page.splitRenders&&page.splitRenders.length){
       const multi=page.splitRenders.length>1;
-      const raw=multi?Math.max(0,Math.min(1,(progress-.45)/.10)):0;
-      const fade=reduced.matches?(multi&&progress>=.5?1:0):raw*raw*(3-2*raw);
+      const at=page.splitAt??.5;
+      const raw=multi?Math.max(0,Math.min(1,(progress-(at-.05))/.10)):0;
+      const fade=reduced.matches?(multi&&progress>=at?1:0):raw*raw*(3-2*raw);
       splitImgA.style.opacity="1";
       splitImgB.style.opacity=String(fade.toFixed(4));
       if(reduced.matches){
@@ -126,8 +127,8 @@ export function createGuidedTour({paint, release}) {
         splitImgA.style.transform=`scale(${s.toFixed(4)})`;
         splitImgB.style.transform="none";
       } else {
-        const sA=1+Math.min(1,progress/.55)*.045;
-        const sB=1.045-Math.max(0,(progress-.45)/.55)*.045;
+        const sA=1+Math.min(1,progress/(at+.05))*.045;
+        const sB=1.045-Math.max(0,(progress-(at-.05))/(1.05-at))*.045;
         splitImgA.style.transform=`scale(${sA.toFixed(4)})`;
         splitImgB.style.transform=`scale(${sB.toFixed(4)})`;
       }

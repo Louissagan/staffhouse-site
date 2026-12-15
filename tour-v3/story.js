@@ -3,7 +3,7 @@ export const scenes = [
     "id": "C00",
     "chapter": "Collection",
     "start": 0.0,
-    "end": 39.9878,
+    "end": 37.7461,
     "title": "Staff House",
     "cues": [
       {
@@ -20,67 +20,61 @@ export const scenes = [
       },
       {
         "start": 9.121,
-        "end": 12.301,
-        "text": "Within the MA Architecture and Adaptive Reuse programme,",
-        "zh": "在建筑与适应性再利用硕士（MA Architecture and Adaptive Reuse）框架下，"
+        "end": 12.471,
+        "text": "Our proposal keeps it standing and turns it into the new",
+        "zh": "我们的方案选择留住它，并将其转化为"
       },
       {
-        "start": 12.301,
-        "end": 15.24,
-        "text": "our proposal keeps it standing and transforms it into the new",
-        "zh": "我们的方案决定留住它，并将其转化为"
-      },
-      {
-        "start": 15.24,
-        "end": 18.57,
+        "start": 12.471,
+        "end": 15.162,
         "text": "Headquarters for the Preservation of the UMIST Campus:",
         "zh": "UMIST 校园保护的新总部："
       },
       {
-        "start": 18.57,
-        "end": 22.96,
+        "start": 15.162,
+        "end": 19.318,
         "text": "a building that preserves not a frozen moment, but the capacity for change.",
-        "zh": "一座不是定格历史、而是保留“持续改变能力”的建筑。"
+        "zh": "一座保存的不是某个凝固瞬间、而是持续改变能力的建筑。"
       },
       {
-        "start": 23.239,
-        "end": 25.664,
+        "start": 19.598,
+        "end": 22.022,
         "text": "We will walk through the project in four steps:",
         "zh": "接下来，我们将按四个阶段展开汇报："
       },
       {
-        "start": 26.104,
-        "end": 27.241,
+        "start": 22.622,
+        "end": 23.76,
         "text": "Collection.",
         "zh": "一、收集（Collection）。"
       },
       {
-        "start": 27.681,
-        "end": 28.869,
+        "start": 24.46,
+        "end": 25.647,
         "text": "Selection.",
         "zh": "二、筛选（Selection）。"
       },
       {
-        "start": 29.309,
-        "end": 30.815,
+        "start": 26.347,
+        "end": 27.854,
         "text": "Organisation.",
         "zh": "三、组织（Organisation）。"
       },
       {
-        "start": 31.255,
-        "end": 32.961,
+        "start": 28.554,
+        "end": 30.26,
         "text": "And Transformation.",
         "zh": "四、转化（Transformation）。"
       },
       {
-        "start": 33.401,
-        "end": 35.226,
+        "start": 31.16,
+        "end": 32.985,
         "text": "We begin with Collection—",
         "zh": "我们首先从“收集”开始——"
       },
       {
-        "start": 35.226,
-        "end": 39.338,
+        "start": 32.985,
+        "end": 37.097,
         "text": "reading the brief, the campus, the archive, and the existing building.",
         "zh": "阅读任务书、校园肌理、历史档案与既有建筑。"
       }
@@ -105,68 +99,80 @@ export const scenes = [
         "offset": 9.121
       },
       {
-        "key": "C00-04",
-        "subject": "Bird’s-Eye Campus Threshold · L-Shaped Frame & Courtyard",
-        "image": "tour-v3/plates/drone-20-courtyard.webp",
-        "offset": 12.301
-      },
-      {
         "key": "C00-05",
         "subject": "Headquarters for Preservation · North Facade Transformation",
         "image": "tour-v3/renders/EXT-01.webp",
-        "offset": 15.24
+        "offset": 12.471
       },
       {
         "key": "C00-05B",
         "subject": "UMIST Campus & Piccadilly Approach · Preserving the Capacity for Change",
         "image": "tour-v3/renders/EXT-09.webp",
-        "offset": 18.57
+        "offset": 15.162
       },
       {
         "key": "C00-06",
         "subject": "Four Steps · Collection, Selection, Organisation, Transformation",
         "image": "renderings/C.jpg",
         "layout": "chapter",
-        "offset": 23.239
+        "offset": 19.598
       }
     ]
   },
   {
     "id": "C01",
     "chapter": "Collection",
-    "start": 39.9878,
-    "end": 66.2911,
+    "start": 37.7461,
+    "end": 63.5804,
     "title": "Project Brief",
     "cues": [
       {
         "start": 0.4,
-        "end": 2.036,
+        "end": 2.248,
         "text": "As an Adaptive Reuse project,",
         "zh": "作为一个适应性再利用项目，"
       },
       {
-        "start": 2.036,
-        "end": 7.544,
-        "text": "the brief asks how remodelling an existing building can reorder both space and everyday life.",
-        "zh": "任务书探讨的是：改造既有建筑，如何同时重构空间与日常使用方式。"
+        "start": 2.248,
+        "end": 5.494,
+        "text": "the brief asks how remodelling an existing building",
+        "zh": "任务书探讨的是：改造一座既有建筑，"
       },
       {
-        "start": 7.824,
-        "end": 14.277,
-        "text": "Rather than fixing a rigid room schedule, it invites us to define the headquarters from postgraduate experience—",
-        "zh": "任务书并未写死房间清单，而是让我们结合研究生视角自主定义这座校园保护总部——"
+        "start": 5.494,
+        "end": 7.833,
+        "text": "can reorder both its spaces and everyday life.",
+        "zh": "如何同时重构空间与日常生活。"
       },
       {
-        "start": 14.277,
-        "end": 19.609,
-        "text": "bringing together small-cohort lectures, seminar spaces, offices, a small café,",
-        "zh": "在其中统筹小规模讲座、研讨空间、办公与小型咖啡馆，"
+        "start": 8.113,
+        "end": 12.595,
+        "text": "Instead of a fixed room list, it asks us to define the headquarters ourselves,",
+        "zh": "任务书没有给出固定的房间清单，而是让我们自己定义这座总部，"
       },
       {
-        "start": 19.609,
-        "end": 25.653,
-        "text": "an exhibition space, and a campus shop, with activities intentionally sharing the same flexible rooms.",
-        "zh": "以及展览空间与校园商店，让多种活动刻意共享同一批弹性空间。"
+        "start": 12.595,
+        "end": 15.877,
+        "text": "from our experience as postgraduate students:",
+        "zh": "从我们作为研究生的切身体验出发："
+      },
+      {
+        "start": 15.877,
+        "end": 19.822,
+        "text": "small-cohort lectures, seminar spaces, offices, a small café,",
+        "zh": "包括小班讲座、研讨空间、办公室、小型咖啡馆，"
+      },
+      {
+        "start": 19.822,
+        "end": 22.212,
+        "text": "an exhibition space and a campus shop,",
+        "zh": "以及展览空间和校园商店，"
+      },
+      {
+        "start": 22.212,
+        "end": 25.184,
+        "text": "with activities sharing the same flexible rooms.",
+        "zh": "并让不同活动共享同一批弹性空间。"
       }
     ],
     "pages": [
@@ -198,64 +204,76 @@ export const scenes = [
           "original": "tour-v3/plates/brief-official-2.webp",
           "credit": "MSA · MA Architecture and Adaptive Reuse 2026-7"
         },
-        "offset": 7.824
+        "offset": 8.113
       }
     ]
   },
   {
     "id": "C02",
     "chapter": "Collection",
-    "start": 66.2911,
-    "end": 103.0611,
+    "start": 63.5804,
+    "end": 96.1201,
     "title": "Urban Context",
     "cues": [
       {
         "start": 0.4,
-        "end": 5.397,
-        "text": "Here in central Manchester, the former UMIST campus sits just south of Piccadilly station,",
-        "zh": "这里位于曼彻斯特市中心，原 UMIST 校园紧邻皮卡迪利车站南侧，"
+        "end": 1.858,
+        "text": "Here in central Manchester,",
+        "zh": "这里是曼彻斯特市中心，"
       },
       {
-        "start": 5.397,
-        "end": 7.853,
-        "text": "within easy walking distance of our school.",
-        "zh": "距建筑学院仅步行之遥。"
+        "start": 1.858,
+        "end": 5.265,
+        "text": "the former UMIST campus sits just south of Piccadilly station,",
+        "zh": "原 UMIST 校园就在皮卡迪利车站南侧，"
       },
       {
-        "start": 8.133,
-        "end": 11.887,
-        "text": "Within that campus, Staff House occupies a telling threshold:",
-        "zh": "在校园肌理中，Staff House 正处在耐人寻味的交界处："
+        "start": 5.265,
+        "end": 6.766,
+        "text": "a short walk from our school.",
+        "zh": "距我们学院仅几步之遥。"
       },
       {
-        "start": 11.887,
-        "end": 15.784,
-        "text": "to the north-west stands the listed Victorian Sackville Street Building;",
-        "zh": "西北侧是列入保护名录的维多利亚时期萨克维尔街大楼；"
+        "start": 7.046,
+        "end": 10.614,
+        "text": "Within the campus, Staff House sits at a telling threshold:",
+        "zh": "在校园内部，Staff House 正处在一个耐人寻味的交界处："
       },
       {
-        "start": 15.784,
-        "end": 20.514,
-        "text": "beside us stands the Grade II listed modernist Renold Building, now home to Sister;",
-        "zh": "紧邻西侧是二级保护的战后现代主义雷诺德楼（现为 Sister 创新中心）；"
+        "start": 10.614,
+        "end": 14.557,
+        "text": "to the north-west, the listed Victorian Sackville Street Building;",
+        "zh": "西北侧，是列入保护名录的维多利亚时期萨克维尔街大楼；"
       },
       {
-        "start": 20.514,
-        "end": 27.718,
-        "text": "and directly across the courtyard rises Jackson’s Mill, the campus’s oldest cotton mill dating back to 1827.",
-        "zh": "而隔院相望的则是始建于 1827 年、校园内最古老的工业遗产——杰克逊棉纺厂（Jackson’s Mill）。"
+        "start": 14.557,
+        "end": 19.34,
+        "text": "beside it, the Grade II listed modernist Renold Building, now home to Sister;",
+        "zh": "紧邻其旁，是二级保护的现代主义雷诺德楼，现为 Sister 所用；"
       },
       {
-        "start": 27.999,
-        "end": 33.694,
-        "text": "Sitting right between these three eras, Staff House is positioned to stitch neighbouring buildings",
-        "zh": "置身于这三个历史时代的交汇点，Staff House 恰恰具备重新缝合周边建筑"
+        "start": 19.34,
+        "end": 23.383,
+        "text": "and across the courtyard, Jackson’s Mill of 1827,",
+        "zh": "隔着庭院，则是建于 1827 年的杰克逊棉纺厂（Jackson’s Mill），"
       },
       {
-        "start": 33.694,
-        "end": 36.121,
-        "text": "and fragmented public spaces back together.",
-        "zh": "与公共空间的位置优势。"
+        "start": 23.383,
+        "end": 25.434,
+        "text": "the oldest building on the campus.",
+        "zh": "校园里最古老的建筑。"
+      },
+      {
+        "start": 25.714,
+        "end": 27.58,
+        "text": "Sitting between these three eras,",
+        "zh": "身处这三个时代之间，"
+      },
+      {
+        "start": 27.58,
+        "end": 31.89,
+        "text": "Staff House can stitch its neighbours and scattered public spaces back together.",
+        "zh": "Staff House 有条件把周边建筑与零散的公共空间重新缝合起来。"
       }
     ],
     "pages": [
@@ -290,7 +308,7 @@ export const scenes = [
           "sheet": "Surrounding buildings and visual context",
           "original": "tour-v3/research/sheet-03-print.webp"
         },
-        "offset": 8.133,
+        "offset": 7.046,
         "contextStage": true
       }
     ]
@@ -298,8 +316,8 @@ export const scenes = [
   {
     "id": "C03",
     "chapter": "Collection",
-    "start": 103.0611,
-    "end": 131.9491,
+    "start": 96.1201,
+    "end": 128.2208,
     "title": "Origins of Staff House",
     "cues": [
       {
@@ -312,7 +330,7 @@ export const scenes = [
         "start": 4.929,
         "end": 7.495,
         "text": "as a social refuge for university staff—",
-        "zh": "是大学教职工的公共聚场——"
+        "zh": "是大学教职工的社交据点——"
       },
       {
         "start": 7.495,
@@ -334,15 +352,27 @@ export const scenes = [
       },
       {
         "start": 18.5,
-        "end": 21.449,
-        "text": "Our question is who else should now be invited into that room—",
-        "zh": "我们追问的是：如果把这段公共生活延续下去，今天还应该邀请谁走进来——"
+        "end": 21.062,
+        "text": "So who else should we invite in today?",
+        "zh": "那么今天，还应该邀请谁走进来？"
       },
       {
-        "start": 21.449,
-        "end": 28.238,
-        "text": "across a fast-growing, diverse neighbourhood of over sixty-two thousand residents, nearly forty percent of them students.",
-        "zh": "在周边 1.5 公里内超过六万二千名高速增长的多元人群中，有近四成都是在校学生。"
+        "start": 21.062,
+        "end": 25.175,
+        "text": "Over sixty-two thousand people live within 1.5 kilometres—",
+        "zh": "周边 1.5 公里内居住着六万二千多人——"
+      },
+      {
+        "start": 25.175,
+        "end": 28.984,
+        "text": "up fifty-eight percent in just over a decade, and highly diverse;",
+        "zh": "十余年间增长了 58%，人群高度多元；"
+      },
+      {
+        "start": 28.984,
+        "end": 31.451,
+        "text": "nearly forty percent of them are students.",
+        "zh": "其中近四成是在校学生。"
       }
     ],
     "pages": [
@@ -382,47 +412,66 @@ export const scenes = [
         "key": "C03-03",
         "subject": "Staff House · Demography (62,009 Residents, +58% Growth, 39.8% Students)",
         "image": "tour-v3/research/c03-demography-board.webp",
-        "layout": "plate",
-        "offset": 18.5
+        "layout": "research",
+        "offset": 18.5,
+        "demoStage": true,
+        "study": {
+          "heading": "Who else should be invited in?",
+          "note": "62,009 residents within 1.5 km, +58% growth, 39.8% students.",
+          "sheet": "Staff House · Neighbourhood demography",
+          "original": "tour-v3/research/c03-demography-board.webp"
+        }
       }
     ]
   },
   {
     "id": "C04",
     "chapter": "Collection",
-    "start": 131.9491,
-    "end": 156.477,
+    "start": 128.2208,
+    "end": 149.506,
     "title": "A frame designed to grow",
     "cues": [
       {
         "start": 0.4,
-        "end": 4.361,
-        "text": "Crucially, the original architects expected the building to evolve.",
-        "zh": "更关键的是，当年的设计者早已为建筑的变化埋下伏笔。"
+        "end": 3.423,
+        "text": "The original architects expected the building to grow.",
+        "zh": "当年的设计者早已预见到这座建筑会生长。"
       },
       {
-        "start": 4.641,
-        "end": 11.037,
-        "text": "Compare the 1959 original plans and elevations with the 1965 extension at the same scale,",
-        "zh": "将 1959 年原始平立面与 1965 年扩建图纸同比例对照，"
+        "start": 3.703,
+        "end": 6.657,
+        "text": "Compare the 1959 plans and elevations",
+        "zh": "对照 1959 年的原始平立面"
       },
       {
-        "start": 11.037,
-        "end": 16.035,
-        "text": "and you see the exact same ten-foot rhythm stretching eastwards and rising by another storey.",
-        "zh": "可以看到同样的十英尺节奏向东延伸，并向上加建了一层。"
+        "start": 6.657,
+        "end": 10.485,
+        "text": "with the 1965 extension, drawn at the same scale:",
+        "zh": "与 1965 年的扩建图纸，按同一比例来看："
       },
       {
-        "start": 16.315,
-        "end": 20.968,
-        "text": "Translating those drawings into our structural model makes that planned growth unmistakable—",
-        "zh": "将这些图纸转译到结构轴测模型中，这段自带生长逻辑的扩建一目了然——"
+        "start": 10.485,
+        "end": 12.69,
+        "text": "the same ten-foot rhythm stretches east,",
+        "zh": "同样的十英尺节奏向东延伸，"
       },
       {
-        "start": 20.968,
-        "end": 23.878,
-        "text": "proving the building was conceived to adapt over time.",
-        "zh": "证明这座建筑从诞生起就具备持续演变的基因。"
+        "start": 12.69,
+        "end": 15.237,
+        "text": "and the building rises by one more storey.",
+        "zh": "建筑也向上加建了一层。"
+      },
+      {
+        "start": 15.517,
+        "end": 18.861,
+        "text": "Our structural model shows that growth in three dimensions:",
+        "zh": "我们的结构模型把这次生长立体地呈现出来："
+      },
+      {
+        "start": 18.861,
+        "end": 20.635,
+        "text": "a frame built to be extended.",
+        "zh": "这是一副为扩展而生的框架。"
       }
     ],
     "pages": [
@@ -457,7 +506,7 @@ export const scenes = [
           "sheet": "Two structural states",
           "original": "tour-v3/research/sheet-33-print.webp"
         },
-        "offset": 16.315,
+        "offset": 15.517,
         "growStage": true
       }
     ]
@@ -465,51 +514,51 @@ export const scenes = [
   {
     "id": "C05",
     "chapter": "Collection",
-    "start": 156.477,
-    "end": 185.8645,
+    "start": 149.506,
+    "end": 175.8604,
     "title": "Existing Conditions",
     "cues": [
       {
         "start": 0.4,
-        "end": 4.821,
-        "text": "Putting our site photographs beside the archive drawings and existing model",
-        "zh": "将现场照片、历史档案与现状模型对照来看，"
+        "end": 5.179,
+        "text": "Back on site, our photographs confirmed what the archive and the model suggested.",
+        "zh": "回到现场，我们的照片印证了档案图纸与模型所揭示的判断。"
       },
       {
-        "start": 4.821,
-        "end": 7.175,
-        "text": "brought one boundary into sharp focus.",
-        "zh": "一处关键接缝清晰浮现。"
+        "start": 5.459,
+        "end": 9.36,
+        "text": "Inside, the ten-foot reinforced-concrete grid is still sound:",
+        "zh": "建筑内部，十英尺的钢筋混凝土柱网依然完好："
       },
       {
-        "start": 7.455,
-        "end": 15.021,
-        "text": "Inside, the ten-foot reinforced-concrete grid—circular columns at ground level shifting to rectangular columns above—",
-        "zh": "建筑内部，十英尺钢筋混凝土柱网——首层圆柱向上转为矩形柱——"
+        "start": 9.36,
+        "end": 13.611,
+        "text": "circular columns on the ground floor, rectangular columns above.",
+        "zh": "首层为圆柱，上层转为矩形柱。"
       },
       {
-        "start": 15.021,
-        "end": 18.031,
-        "text": "still holds a clear, adaptable rhythm worth keeping.",
-        "zh": "依然保持着清晰、可适应的秩序，值得完整保留；"
+        "start": 13.611,
+        "end": 16.783,
+        "text": "It is a clear, adaptable frame worth keeping.",
+        "zh": "这是一套清晰、可适应、值得保留的框架。"
       },
       {
-        "start": 18.311,
-        "end": 22.924,
-        "text": "Along the outer edge, however, the aged curtain wall seals the building off",
-        "zh": "但在外围，老旧的幕墙却把建筑与周边校园路线"
+        "start": 17.063,
+        "end": 19.02,
+        "text": "But around the edge, the ageing curtain wall",
+        "zh": "但在外围，老化的幕墙"
       },
       {
-        "start": 22.924,
-        "end": 24.287,
-        "text": "from the campus routes around it.",
-        "zh": "隔绝开来。"
+        "start": 19.02,
+        "end": 21.922,
+        "text": "shuts the building off from the campus routes outside.",
+        "zh": "把建筑与周边的校园路线隔绝开来。"
       },
       {
-        "start": 24.567,
-        "end": 28.738,
-        "text": "That seam tells us what stays in place, and where change must begin.",
-        "zh": "正是这条边界，决定了哪些构件留在原处，哪些地方必须打开。"
+        "start": 22.202,
+        "end": 25.704,
+        "text": "So the frame stays, and change begins at the edge.",
+        "zh": "所以：框架留下，改变从边界开始。"
       }
     ],
     "pages": [
@@ -518,12 +567,6 @@ export const scenes = [
         "subject": "Existing Staff House (Manchester Meeting Place) & Renold Building at Dusk",
         "image": "tour-v3/plates/drone-03-mmp.webp",
         "offset": 0
-      },
-      {
-        "key": "C05-01B",
-        "subject": "Existing Ground-Floor Colonnade & Concrete Grid Rhythm",
-        "image": "tour-v3/plates/drone-25-colonnade.webp",
-        "offset": 4.821
       },
       {
         "key": "C05-02",
@@ -539,28 +582,28 @@ export const scenes = [
           "sheet": "Circular to rectangular columns",
           "original": "tour-v3/research/sheet-34-print.webp"
         },
-        "offset": 7.455,
+        "offset": 5.459,
         "columnStage": true
       },
       {
         "key": "C05-03",
-        "subject": "Existing Curtain Wall & Campus Boundary · High Aerial",
-        "image": "tour-v3/plates/drone-21-campus.webp",
-        "offset": 18.311
+        "subject": "Existing curtain wall · North lawn and campus routes",
+        "image": "tour-v3/plates/drone-27-wide.webp",
+        "offset": 17.063
       },
       {
-        "key": "C05-03B",
-        "subject": "North Lawn & Neighbouring Campus Threshold · Wide Drone Aerial",
-        "image": "tour-v3/plates/drone-28-north-aerial.webp",
-        "offset": 24.567
+        "key": "C05-04",
+        "subject": "Existing Staff House · Campus aerial",
+        "image": "tour-v3/plates/drone-21-campus.webp",
+        "offset": 22.202
       }
     ]
   },
   {
     "id": "S00",
     "chapter": "Selection",
-    "start": 185.8645,
-    "end": 190.4106,
+    "start": 175.8604,
+    "end": 180.8565,
     "title": "Selection",
     "cues": [
       {
@@ -583,63 +626,63 @@ export const scenes = [
   {
     "id": "S01",
     "chapter": "Selection",
-    "start": 190.4106,
-    "end": 225.0156,
+    "start": 180.8565,
+    "end": 216.1699,
     "title": "Heritage Value and Demolition",
     "cues": [
       {
         "start": 0.4,
-        "end": 4.733,
-        "text": "In the Sister Plot C Design and Access Statement from May 2025,",
+        "end": 5.479,
+        "text": "In the Sister Plot C Design and Access Statement of May 2025,",
         "zh": "在 2025 年 5 月的 Sister Plot C 规划设计说明书中，"
       },
       {
-        "start": 4.733,
-        "end": 7.943,
-        "text": "the red block marked for removal as Manchester Meeting Place",
-        "zh": "被标红列为拟议拆除的 Manchester Meeting Place，"
+        "start": 5.479,
+        "end": 8.615,
+        "text": "one red block is marked for removal: Manchester Meeting Place.",
+        "zh": "一处被标红的地块被列为拟拆除对象：Manchester Meeting Place。"
       },
       {
-        "start": 7.943,
-        "end": 10.727,
-        "text": "is this very building—the former Staff House.",
-        "zh": "正是这栋原 Staff House。"
+        "start": 8.615,
+        "end": 11.724,
+        "text": "That is this building—the former Staff House.",
+        "zh": "那正是这栋建筑——原 Staff House。"
       },
       {
-        "start": 11.007,
-        "end": 16.419,
-        "text": "Its vulnerability comes from sitting in between: neither as old as 1827 Jackson’s Mill,",
-        "zh": "它之所以面临拆除，恰恰在于“既不够老、也不够新”：既不如 1827 年的 Jackson’s Mill 历史久远，"
+        "start": 12.004,
+        "end": 17.378,
+        "text": "It is at risk because it sits in between: not as old as Jackson’s Mill of 1827,",
+        "zh": "它之所以面临拆除，是因为处境“不上不下”：不如 1827 年的 Jackson’s Mill 古老，"
       },
       {
-        "start": 16.419,
-        "end": 20.541,
-        "text": "nor as formally distinctive as the Grade II listed Renold Building",
-        "zh": "也不如二级保护建筑雷诺德楼（Renold Building）那样具有鲜明的现代主义标志性，"
+        "start": 17.378,
+        "end": 20.792,
+        "text": "nor a modernist icon like the Grade II listed Renold Building,",
+        "zh": "也不像二级保护建筑 Renold Building 那样是现代主义地标，"
       },
       {
-        "start": 20.541,
-        "end": 23.329,
-        "text": "or the sculptural Barnes Wallis complex beside it.",
-        "zh": "或是旁边造型极具雕塑感的 Barnes Wallis 建筑群。"
+        "start": 20.792,
+        "end": 24.067,
+        "text": "nor as sculptural as the Barnes Wallis Building beside it.",
+        "zh": "更不如旁边的 Barnes Wallis 大楼那样富有雕塑感。"
       },
       {
-        "start": 23.609,
-        "end": 26.081,
-        "text": "Our strategy turns that weakness into an anchor:",
-        "zh": "我们的策略，正是把这一短板转化为枢纽："
+        "start": 24.347,
+        "end": 27.394,
+        "text": "So we turn that in-between position into its strength:",
+        "zh": "因此，我们把这种夹缝中的处境转化为优势："
       },
       {
-        "start": 26.081,
-        "end": 30.734,
-        "text": "retaining its reusable concrete frame and wrapping it in an expressive high-tech façade",
-        "zh": "保留可再利用的混凝土框架，并包裹一层高技派现代外立面，"
+        "start": 27.394,
+        "end": 31.737,
+        "text": "keep the reusable concrete frame, wrap it in an expressive high-tech façade,",
+        "zh": "保留可再利用的混凝土框架，外覆一层富有表现力的高技派立面，"
       },
       {
-        "start": 30.734,
-        "end": 33.955,
-        "text": "to elevate Staff House into a vital new core for the campus.",
-        "zh": "将其焕新为更具价值与辨识度的校园新核心。"
+        "start": 31.737,
+        "end": 34.664,
+        "text": "and make Staff House a new core for the campus.",
+        "zh": "让 Staff House 成为校园的新核心。"
       }
     ],
     "pages": [
@@ -647,8 +690,15 @@ export const scenes = [
         "key": "S01-01",
         "subject": "Sister Plot C · Design & Access Statement p.28 (Existing Building Analysis, May 2025)",
         "image": "tour-v3/plates/s01-plotc-das-p28.webp",
-        "layout": "plate",
-        "offset": 0
+        "layout": "research",
+        "offset": 0,
+        "dasStage": true,
+        "study": {
+          "heading": "Marked for removal",
+          "note": "Manchester Meeting Place (the former Staff House) marked for removal.",
+          "sheet": "Sister Plot C · Design & Access Statement p.28 · May 2025",
+          "original": "tour-v3/plates/s01-plotc-das-p28.webp"
+        }
       },
       {
         "key": "S01-02",
@@ -662,89 +712,156 @@ export const scenes = [
           "sheet": "Adjacent character comparison",
           "original": "tour-v3/plates/s01-triptych-mill.webp"
         },
-        "offset": 11.007
+        "offset": 12.004
       },
       {
         "key": "S01-03",
         "subject": "Expressive High-Tech Outer Core · Nine Manchester Weathers & Seasons",
         "image": "tour-v3/renders/EXT05-9weathers.webp",
-        "layout": "plate",
-        "offset": 23.609
+        "layout": "research",
+        "offset": 24.347,
+        "weatherStage": true,
+        "study": {
+          "heading": "Nine Manchester weathers",
+          "note": "The expressive high-tech envelope across nine weathers.",
+          "sheet": "EXT-05 · Nine weathers",
+          "original": "tour-v3/renders/EXT05-9weathers.webp"
+        }
       }
     ]
   },
   {
     "id": "S02",
     "chapter": "Selection",
-    "start": 225.0156,
-    "end": 304.2012,
+    "start": 216.1699,
+    "end": 294.6583,
     "title": "Selection and Design Position",
     "cues": [
       {
         "start": 0.4,
-        "end": 8.093,
-        "text": "Six decisive readings emerge on the UMIST site plan: first, Staff House sits right at the threshold between listed Renold and The Mill.",
-        "zh": "在 UMIST 总平面上可提炼出六项核心判断：首先，Staff House 恰好位于二级保护建筑 Renold 与旧磨坊 The Mill 的交界节点。"
+        "end": 3.551,
+        "text": "On the site plan, we selected six points.",
+        "zh": "在总平面上，我们筛选出六个要点。"
       },
       {
-        "start": 8.373,
-        "end": 16.923,
-        "text": "Second, pedestrians approach from the city centre and Piccadilly along Altrincham Street, while vehicles skirt Mancunian Way and London Road.",
-        "zh": "其次，自市中心与 Piccadilly 走来的步行流线沿北侧 Altrincham Street 汇聚，车行边界则绕行南侧 Mancunian Way 与东侧 London Road。"
+        "start": 3.551,
+        "end": 8.571,
+        "text": "First, Staff House is the hinge between the listed Renold Building and Jackson’s Mill.",
+        "zh": "第一，Staff House 正是二级保护建筑 Renold 与 Jackson’s Mill 之间的连接节点。"
       },
       {
-        "start": 17.203,
-        "end": 23.888,
-        "text": "Third, cutting an open north-south ground passage stitches North Plaza to both the south-western garden and Mill Court.",
-        "zh": "第三，在首层打开南北穿楼通廊，将北广场与西南花园及东侧 Mill 庭院重新缝合。"
+        "start": 8.851,
+        "end": 13.926,
+        "text": "Second, people walk in from the city centre and Piccadilly along Altrincham Street,",
+        "zh": "第二，行人从市中心和 Piccadilly 沿 Altrincham Street 步行而来，"
       },
       {
-        "start": 24.168,
-        "end": 31.811,
-        "text": "Fourth, tracing the original 1848 Medlock shows how the open river once wound past The Mill, Renold, and Staff House.",
-        "zh": "第四，复原 1848 年原始河道可以看到，曾经的露天梅德洛克河绕过 The Mill 与 Renold，正好从 Staff House 身旁流过。"
+        "start": 13.926,
+        "end": 16.963,
+        "text": "while cars keep to Mancunian Way and London Road.",
+        "zh": "而车辆则沿 Mancunian Way 与 London Road 绕行。"
       },
       {
-        "start": 31.811,
-        "end": 36.715,
-        "text": "In the July 1963 development plan, that open surface river was erased—",
-        "zh": "而在 1963 年 7 月的规划图中，原本流经地表的河道被彻底抹去——"
+        "start": 17.243,
+        "end": 20.771,
+        "text": "Third, a north-south passage cut through the ground floor",
+        "zh": "第三，在首层打通一条南北向穿楼通道，"
       },
       {
-        "start": 36.715,
-        "end": 42.556,
-        "text": "diverted underground into the Medlock Culvert, leaving the truncated bend behind our S-curved garden.",
-        "zh": "改道转入地下的梅德洛克涵道，留下的截断弯道曲线直接启发了我们的西南 S 形花园。"
+        "start": 20.771,
+        "end": 23.539,
+        "text": "links the North Plaza to the south-west garden and Mill Court.",
+        "zh": "把北广场与西南花园和 Mill 庭院连接起来。"
       },
       {
-        "start": 42.836,
-        "end": 50.269,
-        "text": "Fifth, green links draw planting from Vimto Park, the eastern verge, and the south-western garden across the plaza and onto the roof.",
-        "zh": "第五，绿地向场地渗透：把 Vimto Park、东侧绿带与西南台地的种植引入北广场，并向上延续至屋顶花园。"
+        "start": 23.819,
+        "end": 29.905,
+        "text": "Fourth, in 1848 the open River Medlock wound right past the Mill, Renold and Staff House.",
+        "zh": "第四，1848 年，露天的梅德洛克河曾蜿蜒流过 Mill、Renold 与 Staff House 身旁。"
       },
       {
-        "start": 50.549,
-        "end": 60.264,
-        "text": "Sixth, the building’s own module sets the rule: horizontally, we extend the ten-by-ten-foot plan grid by one outer bay on the north, west, and short south edges—",
-        "zh": "第六，从建筑自身的模数确立改造法则：横向沿十乘十英尺平面柱网，向北、西及南侧短边各外扩一整跨十英尺——"
+        "start": 30.185,
+        "end": 34.68,
+        "text": "By the July 1963 plan, that surface river had been erased",
+        "zh": "到 1963 年 7 月的规划图上，这段地表河道已被抹去，"
       },
       {
-        "start": 60.264,
-        "end": 67.27,
-        "text": "and vertically, excavating two feet lifts the ten-foot ground floor to match the uniform twelve-foot rhythm above.",
-        "zh": "纵向则将十英尺首层下挖两英尺，使其与上方各层统一为十二英尺的标准层高。"
+        "start": 34.68,
+        "end": 36.724,
+        "text": "and buried in the Medlock Culvert.",
+        "zh": "转入地下的梅德洛克涵道。"
       },
       {
-        "start": 67.27,
-        "end": 71.409,
-        "text": "With only the aged curtain wall and semi-circular stair removed,",
-        "zh": "仅拆除老旧幕墙与半圆形楼梯后，"
+        "start": 36.724,
+        "end": 40.472,
+        "text": "Its cut-off bend became the S-curve of our south-west garden.",
+        "zh": "被截断的那段河湾，成为我们西南花园 S 形曲线的来源。"
       },
       {
-        "start": 71.409,
-        "end": 78.535,
-        "text": "a suspended glass-and-steel envelope turns those six moves into a luminous campus anchor, ready to explore in Organisation.",
-        "zh": "全新的悬吊玻璃钢构幕墙将这六项策略凝练为通透的校园锚点，接下来我们将在 Organisation 中进入三维模型逐步展开。"
+        "start": 40.751,
+        "end": 43.889,
+        "text": "Fifth, green links draw planting in from Vimto Park,",
+        "zh": "第五，绿色廊道把 Vimto Park、"
+      },
+      {
+        "start": 43.889,
+        "end": 46.585,
+        "text": "the eastern verge and the south-west garden,",
+        "zh": "东侧绿带和西南花园的植被引入场地，"
+      },
+      {
+        "start": 46.585,
+        "end": 48.773,
+        "text": "across the plaza and up onto the roof.",
+        "zh": "穿过北广场，一直延伸到屋顶。"
+      },
+      {
+        "start": 49.053,
+        "end": 52.213,
+        "text": "Sixth, the building’s own module sets the rule.",
+        "zh": "第六，由建筑自身的模数确立改造法则。"
+      },
+      {
+        "start": 52.213,
+        "end": 56.099,
+        "text": "Horizontally, the ten-by-ten-foot grid grows by one outer bay",
+        "zh": "横向上，十乘十英尺的柱网向外扩出一跨，"
+      },
+      {
+        "start": 56.099,
+        "end": 59.613,
+        "text": "on the north, the west and the short south edge.",
+        "zh": "位于北侧、西侧和南侧短边。"
+      },
+      {
+        "start": 59.613,
+        "end": 62.741,
+        "text": "Vertically, we dig the ground floor two feet deeper,",
+        "zh": "纵向上，首层下挖两英尺，"
+      },
+      {
+        "start": 62.741,
+        "end": 66.853,
+        "text": "lifting it from ten to twelve feet to match the floors above.",
+        "zh": "层高由十英尺增至十二英尺，与上部各层统一。"
+      },
+      {
+        "start": 67.133,
+        "end": 71.277,
+        "text": "Only the aged curtain wall and the semi-circular stair come off.",
+        "zh": "只拆除老旧幕墙和半圆形楼梯。"
+      },
+      {
+        "start": 71.277,
+        "end": 75.472,
+        "text": "A suspended glass-and-steel envelope then ties the six moves together—",
+        "zh": "再以一层悬挂式玻璃钢结构表皮，将六项策略整合为一体——"
+      },
+      {
+        "start": 75.472,
+        "end": 77.839,
+        "text": "which we now open up in Organisation.",
+        "zh": "接下来，我们将在 Organisation 中逐步展开。"
       }
     ],
     "pages": [
@@ -752,29 +869,57 @@ export const scenes = [
         "key": "S02-01",
         "subject": "01 · Heritage & Urban Threshold",
         "image": "tour-v3/analysis/sel-01-heritage.svg?v=h48",
-        "layout": "plate",
-        "offset": 0
+        "layout": "research",
+        "offset": 0,
+        "selStage": 1,
+        "study": {
+          "heading": "01 · Heritage & Urban Threshold",
+          "note": "01 · Heritage & Urban Threshold",
+          "sheet": "Selection 01",
+          "original": "tour-v3/analysis/sel-01-heritage.svg?v=h48"
+        }
       },
       {
         "key": "S02-02",
         "subject": "02 · Pedestrian & Vehicle Approaches",
         "image": "tour-v3/analysis/sel-02-access.svg?v=h48",
-        "layout": "plate",
-        "offset": 8.373
+        "layout": "research",
+        "offset": 8.851,
+        "selStage": 2,
+        "study": {
+          "heading": "02 · Pedestrian & Vehicle Approaches",
+          "note": "02 · Pedestrian & Vehicle Approaches",
+          "sheet": "Selection 02",
+          "original": "tour-v3/analysis/sel-02-access.svg?v=h48"
+        }
       },
       {
         "key": "S02-03",
         "subject": "03 · A Passage Through Staff House",
         "image": "tour-v3/analysis/sel-03-passage.svg?v=h48",
-        "layout": "plate",
-        "offset": 17.203
+        "layout": "research",
+        "offset": 17.243,
+        "selStage": 3,
+        "study": {
+          "heading": "03 · A Passage Through Staff House",
+          "note": "03 · A Passage Through Staff House",
+          "sheet": "Selection 03",
+          "original": "tour-v3/analysis/sel-03-passage.svg?v=h48"
+        }
       },
       {
         "key": "S02-04",
         "subject": "04 · The Original Medlock (1848 vs Culvert)",
         "image": "tour-v3/analysis/sel-04-medlock.svg?v=h48",
-        "layout": "plate",
-        "offset": 24.168
+        "layout": "research",
+        "offset": 23.819,
+        "selStage": 4,
+        "study": {
+          "heading": "04 · The Original Medlock (1848 vs Culvert)",
+          "note": "04 · The Original Medlock (1848 vs Culvert)",
+          "sheet": "Selection 04",
+          "original": "tour-v3/analysis/sel-04-medlock.svg?v=h48"
+        }
       },
       {
         "key": "S02-04B",
@@ -788,14 +933,21 @@ export const scenes = [
           "sheet": "M.C.O.S.T. Plan No. 3 · July 1963",
           "original": "tour-v3/plates/o03-medlock-1963-culvert.webp"
         },
-        "offset": 31.811
+        "offset": 30.185
       },
       {
         "key": "S02-05",
         "subject": "05 · Green Links Into the Site",
         "image": "tour-v3/analysis/sel-05-green.svg?v=h48",
-        "layout": "plate",
-        "offset": 42.836
+        "layout": "research",
+        "offset": 40.751,
+        "selStage": 5,
+        "study": {
+          "heading": "05 · Green Links Into the Site",
+          "note": "05 · Green Links Into the Site",
+          "sheet": "Selection 05",
+          "original": "tour-v3/analysis/sel-05-green.svg?v=h48"
+        }
       },
       {
         "key": "S02-06",
@@ -809,31 +961,29 @@ export const scenes = [
           "sheet": "Selection 06 · Plan & Elevation Module Study (I–IV)",
           "original": "tour-v3/analysis/sel-06-plan-module.svg"
         },
-        "offset": 50.549
+        "offset": 49.053
       },
       {
         "key": "S02-07",
         "subject": "Proposed Aerial Overview · Retained Frame & New Envelope",
         "image": "tour-v3/renders/EXT-14.webp",
-        "layout": "photo",
         "renderSlot": "EXT-14",
-        "offset": 67.27
+        "offset": 67.133
       },
       {
         "key": "S02-08",
         "subject": "Luminous Campus Anchor · Suspended Steel & Glass Envelope",
         "image": "tour-v3/renders/EXT-06.webp",
-        "layout": "photo",
         "renderSlot": "EXT-06",
-        "offset": 71.409
+        "offset": 71.277
       }
     ]
   },
   {
     "id": "O00",
     "chapter": "Organisation",
-    "start": 304.2012,
-    "end": 309.1564,
+    "start": 294.6583,
+    "end": 300.0635,
     "title": "Organisation",
     "cues": [
       {
@@ -856,45 +1006,69 @@ export const scenes = [
   {
     "id": "O01",
     "chapter": "Organisation",
-    "start": 309.1564,
-    "end": 345.7974,
-    "title": "Urban Movement",
+    "start": 300.0635,
+    "end": 335.0015,
+    "title": "Three Routes, Three Boxes",
     "cues": [
       {
         "start": 0.4,
-        "end": 9.02,
-        "text": "Entering the live model, three distinct routes organise the site: from the north, students arrive down the Butterfly Staircase alongside a parallel step-free ramp.",
-        "zh": "进入三维模型，三条清晰流线统领整座场地：北侧，学生沿蝴蝶楼梯步行到达，一侧并行设置无障碍坡道。"
+        "end": 2.636,
+        "text": "Three routes organise the site.",
+        "zh": "三条流线组织起整个场地。"
       },
       {
-        "start": 9.3,
-        "end": 14.618,
-        "text": "From the south-west, city visitors curve gently in through a softer garden from the main vehicular road.",
-        "zh": "西南侧，城市访客从主车行路一侧经曲线花园舒缓步入。"
+        "start": 2.636,
+        "end": 7.703,
+        "text": "From the north, students come down the Butterfly Staircase beside a step-free ramp.",
+        "zh": "北侧，学生沿蝴蝶楼梯而下，旁边是一条无障碍坡道。"
       },
       {
-        "start": 14.898,
-        "end": 19.348,
-        "text": "And from the east, staff enter directly through the retained original doorway.",
-        "zh": "东侧，教职工直接经保留的原有大门安静进楼。"
+        "start": 7.983,
+        "end": 12.453,
+        "text": "From the south-west, city visitors arrive from the main road through a gentle garden.",
+        "zh": "西南侧，城市访客从主路经一座舒缓的花园进入。"
       },
       {
-        "start": 19.628,
-        "end": 29.322,
-        "text": "Once these three routes are set, three vertical cuts slice the L-shaped volume into three functional boxes: Visitor on the south-west, Student in the centre, and Staff on the east—",
-        "zh": "当这三条流线确立之后，三刀竖向切分便将 L 形体量划分为三大功能体块：西南侧的访客盒子、中段的学生盒子，以及东侧的教职工盒子——"
+        "start": 12.733,
+        "end": 17.043,
+        "text": "From the east, staff walk straight in through the original doorway we kept.",
+        "zh": "东侧，教职工经保留的原有大门直接进楼。"
       },
       {
-        "start": 29.322,
-        "end": 35.991,
-        "text": "with the main circulation core sandwiched right between Visitor and Student, and a red service core dividing students from staff.",
-        "zh": "其中主交通核心恰好夹在访客与学生盒子之间，而红色服务核则将学生区与教职工办公区清晰隔开。"
+        "start": 18.423,
+        "end": 20.205,
+        "text": "These routes set three vertical cuts,",
+        "zh": "流线确定后，三刀竖向切分随之而来，"
+      },
+      {
+        "start": 20.205,
+        "end": 23.218,
+        "text": "splitting the L-shaped block into three boxes:",
+        "zh": "把 L 形体量分成三个盒子："
+      },
+      {
+        "start": 23.218,
+        "end": 27.532,
+        "text": "Visitor in the south-west, Student in the centre, Staff in the east.",
+        "zh": "西南是访客盒子，中部是学生盒子，东侧是教职工盒子。"
+      },
+      {
+        "start": 27.813,
+        "end": 31.383,
+        "text": "The main circulation core sits between Visitor and Student;",
+        "zh": "主交通核夹在访客与学生盒子之间；"
+      },
+      {
+        "start": 31.383,
+        "end": 34.288,
+        "text": "a red service core separates Student from Staff.",
+        "zh": "红色服务核则把学生与教职工分开。"
       }
     ],
     "pages": [
       {
         "key": "O01-01",
-        "subject": "Live 3D · Students (Butterfly Staircase & step-free)",
+        "subject": "Students (Butterfly Staircase & step-free)",
         "image": "tour-v3/plates/cam-BL06.webp",
         "motion": {
           "orbit": {
@@ -931,7 +1105,7 @@ export const scenes = [
       },
       {
         "key": "O01-02",
-        "subject": "Live 3D · Visitors (south-west garden approach)",
+        "subject": "Visitors (south-west garden approach)",
         "image": "tour-v3/plates/v10-route-secondary.webp",
         "motion": {
           "orbit": {
@@ -969,11 +1143,11 @@ export const scenes = [
             "secondary"
           ]
         },
-        "offset": 9.3
+        "offset": 7.983
       },
       {
         "key": "O01-03",
-        "subject": "Live 3D · Staff (retained eastern entrance)",
+        "subject": "Staff (retained eastern entrance)",
         "image": "tour-v3/plates/v10-route-end.webp",
         "motion": {
           "orbit": {
@@ -1003,19 +1177,19 @@ export const scenes = [
               ]
             ],
             "whip": [
-              0.34,
-              0.84
+              0.3,
+              0.86
             ]
           },
           "routes": [
             "end"
           ]
         },
-        "offset": 14.898
+        "offset": 12.733
       },
       {
         "key": "O01-04",
-        "subject": "BIG-Style Massing Diagram · Three Slices, Three Vertical Boxes & Sandwiched Cores",
+        "subject": "Massing Diagram · Three Slices, Three Vertical Boxes & Sandwiched Cores",
         "image": "tour-v3/plates/v10-route-main.webp",
         "layout": "research",
         "zoningStage": true,
@@ -1025,106 +1199,107 @@ export const scenes = [
           "sheet": "Organisation · Vertical Box Zoning Diagram",
           "original": "tour-v3/plates/v10-route-main.webp"
         },
-        "offset": 19.628
+        "offset": 18.423,
+        "beats": [
+          0.0,
+          1.782,
+          4.795,
+          9.39,
+          12.96,
+          16.515
+        ]
       }
     ]
   },
   {
     "id": "O02",
     "chapter": "Organisation",
-    "start": 345.7974,
-    "end": 364.4081,
-    "title": "Northern Plaza",
+    "start": 335.0015,
+    "end": 349.721,
+    "title": "North Entrance",
     "cues": [
       {
         "start": 0.4,
-        "end": 6.065,
-        "text": "At ground level on the north, the direct campus axis leads straight into the main doors and red stair,",
-        "zh": "在北侧首层，利落的校园轴线直指主入口与红色楼梯，"
+        "end": 4.598,
+        "text": "On the north, the campus axis leads straight to the main doors and the red stair,",
+        "zh": "北侧，校园轴线直通主入口与红色楼梯，"
       },
       {
-        "start": 6.065,
-        "end": 9.669,
-        "text": "paired with the step-free ramp and lift immediately beside it.",
-        "zh": "紧邻一侧则是连续的无障碍坡道与电梯。"
+        "start": 4.598,
+        "end": 6.666,
+        "text": "with the ramp and lift right beside them.",
+        "zh": "坡道与电梯就在一旁。"
       },
       {
-        "start": 9.949,
-        "end": 17.961,
-        "text": "Right next to that threshold, an open ground-floor passage cuts straight through the block, reconnecting the northern plaza to the garden beside Jackson’s Mill.",
-        "zh": "紧挨入口旁，一条首层开放通廊直接穿透建筑，把北广场与杰克逊磨坊旁的花园重新接通。"
+        "start": 6.946,
+        "end": 10.681,
+        "text": "Next to the entrance, an open passage cuts through the ground floor,",
+        "zh": "入口旁，一条开放通廊穿过首层，"
+      },
+      {
+        "start": 10.681,
+        "end": 14.07,
+        "text": "reconnecting the north plaza with the garden by Jackson’s Mill.",
+        "zh": "把北广场与杰克逊磨坊旁的花园重新连起来。"
       }
     ],
     "pages": [
       {
         "key": "O02-01",
-        "subject": "North doors & red stair · Blender Render",
+        "subject": "North doors & red stair",
         "image": "tour-v3/renders/EXT-04.webp",
         "offset": 0
       },
       {
-        "key": "O02-02",
-        "subject": "Live 3D · Dedicated step-free ramp & lift",
-        "image": "tour-v3/plates/cam-BL06.webp",
-        "motion": {
-          "orbit": {
-            "az": [
-              34,
-              14
-            ],
-            "el": [
-              34,
-              28
-            ],
-            "dist": [
-              225,
-              210
-            ]
-          },
-          "routes": [
-            "main"
-          ]
-        },
-        "offset": 6.065
-      },
-      {
         "key": "O02-03",
-        "subject": "Through-block passage & Jackson’s Mill courtyard · Blender Render",
+        "subject": "Through-block passage & Jackson’s Mill courtyard",
         "image": "tour-v3/renders/EXT-23A.webp",
-        "offset": 9.949
+        "offset": 6.946
       }
     ]
   },
   {
     "id": "O03",
     "chapter": "Organisation",
-    "start": 364.4081,
-    "end": 387.7487,
-    "title": "Southwestern Plaza",
+    "start": 349.721,
+    "end": 368.6517,
+    "title": "South-West Garden",
     "cues": [
       {
         "start": 0.4,
-        "end": 7.035,
-        "text": "Turning to the south-west, the culverted River Medlock curve we traced in Selection translates directly into the geometry of the garden.",
-        "zh": "转到西南侧，我们在 Selection 中追溯的梅德洛克河涵道曲线，直接化作了这片花园的平面几何。"
+        "end": 3.985,
+        "text": "To the south-west, the culverted Medlock curve we traced in Selection",
+        "zh": "转到西南侧，我们在 Selection 中追溯的梅德洛克河涵道曲线，"
       },
       {
-        "start": 7.315,
-        "end": 14.938,
-        "text": "Designed for slower city visitors arriving from the south, its S-curved seating terraces and planting gently slow the pace before the building.",
-        "zh": "它面向从南侧而来的城市访客，以 S 形台地坐阶与绿植放缓步调。"
+        "start": 3.985,
+        "end": 5.648,
+        "text": "becomes the shape of the garden.",
+        "zh": "化作了这片花园的形态。"
       },
       {
-        "start": 15.218,
-        "end": 22.691,
-        "text": "From that garden, visitors step directly into the ground-floor café and shop—anchoring the public threshold of the Visitor Box.",
-        "zh": "访客穿过花园便可直接步入首层咖啡厅与商店，自然开启访客盒子的公共界面。"
+        "start": 5.928,
+        "end": 11.066,
+        "text": "Its S-curved terraces and planting slow city visitors down before they reach the building.",
+        "zh": "S 形台地与绿植让城市访客在抵达建筑前放慢脚步。"
+      },
+      {
+        "start": 11.346,
+        "end": 16.014,
+        "text": "From the garden, visitors step straight into the ground-floor café and shop,",
+        "zh": "穿过花园，访客便可直接步入首层咖啡厅与商店，"
+      },
+      {
+        "start": 16.014,
+        "end": 18.28,
+        "text": "the public front of the Visitor Box.",
+        "zh": "这里就是访客盒子的公共门面。"
       }
     ],
     "pages": [
       {
         "key": "O03-01",
-        "subject": "Live 3D Ground Floor Plan & South-Western Garden Renders (Split View)",
+        "subject": "Live 3D Ground Floor Plan & South-Western Garden Renders",
         "image": "tour-v3/renders/EXT-19.webp",
         "motion": {
           "plan": "G",
@@ -1143,70 +1318,80 @@ export const scenes = [
           "tour-v3/renders/EXT-19.webp",
           "tour-v3/renders/EXT-18.webp"
         ],
-        "offset": 0
+        "offset": 0,
+        "splitAt": 0.5225
       },
       {
         "key": "O03-02",
-        "subject": "Live 3D · South-Western Garden & Orange Visitor Route",
+        "subject": "South-Western Garden & Orange Visitor Route",
         "image": "tour-v3/plates/cam-rear.webp",
         "motion": {
           "orbit": {
             "az": [
-              -124,
-              -154
+              -140,
+              -160
             ],
             "el": [
-              42,
-              44
+              38,
+              30
             ],
             "dist": [
-              248,
-              236
+              236,
+              150
             ],
             "target": [
               -116,
               -74,
-              96
+              92
             ]
           },
           "routes": [
             "secondary"
+          ],
+          "rooms": [
+            "G-cafe"
           ]
         },
-        "offset": 15.218
+        "offset": 11.346
       }
     ]
   },
   {
     "id": "O04",
     "chapter": "Organisation",
-    "start": 387.7487,
-    "end": 409.7417,
-    "title": "Retention, Removal and Ground Level",
+    "start": 368.6517,
+    "end": 386.2247,
+    "title": "Ground-Floor Perimeter",
     "cues": [
       {
         "start": 0.4,
-        "end": 7.354,
-        "text": "At Ground Level, a ten-foot perimeter band wraps the north, west, and short south return of the retained frame:",
-        "zh": "在首层，一圈十英尺宽的边界空间包裹着既有框架的北侧、西侧与南侧短边："
+        "end": 5.698,
+        "text": "On the ground floor, a ten-foot band wraps the north, west and short south sides.",
+        "zh": "首层，一圈十英尺的边界包裹北侧、西侧与南侧短边。"
       },
       {
-        "start": 7.634,
-        "end": 12.842,
-        "text": "in summer, it opens as a sheltered semi-outdoor grey space stepping into the sunken plaza;",
-        "zh": "夏季敞开作为连接下沉广场的半室外灰空间；"
+        "start": 5.978,
+        "end": 9.467,
+        "text": "In summer it opens as a sheltered grey space onto the sunken plaza;",
+        "zh": "夏天，它敞开为连接下沉广场的半室外灰空间；"
       },
       {
-        "start": 12.842,
-        "end": 21.343,
-        "text": "in winter, closing the outer skin turns that very same ten-foot band into warm interior space alongside the café, student commons, and offices.",
-        "zh": "冬季关闭外层表皮，这十英尺即刻转化为温暖室内空间，与咖啡厅、学生共享中心及办公区紧密相连。"
+        "start": 9.467,
+        "end": 14.019,
+        "text": "in winter the outer skin closes, and the same band becomes warm interior space,",
+        "zh": "冬天，外层表皮关闭，同一圈边界变成温暖的室内空间，"
+      },
+      {
+        "start": 14.019,
+        "end": 16.923,
+        "text": "joining the café, student lounge and offices.",
+        "zh": "与咖啡厅、学生休息区和办公区连成一体。"
       }
     ],
     "pages": [
       {
         "key": "O04-01",
-        "subject": "Live 3D · Static transverse section · Ground-level 10 ft perimeter band",
+        "subject": "Static transverse section · Ground-level 10 ft perimeter band",
         "image": "tour-v3/renders/EXT-03.webp",
         "motion": {
           "camera": "section",
@@ -1221,7 +1406,7 @@ export const scenes = [
       },
       {
         "key": "O04-02",
-        "subject": "Live 3D Exploded Axonometric · Ground Floor Spaces & Seasonal Perimeter (Split View)",
+        "subject": "Ground Floor Spaces & Seasonal Perimeter",
         "image": "tour-v3/renders/EXT-03.webp",
         "motion": {
           "axon": "G",
@@ -1234,79 +1419,74 @@ export const scenes = [
             "G-cafe",
             "G-commons",
             "G-office"
+          ],
+          "roomAt": [
+            0.0,
+            0.7757,
+            0.8721,
+            0.9458
           ]
         },
         "splitRenders": [
           "tour-v3/renders/EXT-03.webp",
           "tour-v3/renders/EXT-02.webp"
         ],
-        "offset": 7.634
+        "offset": 5.978,
+        "splitAt": 0.3009
       }
     ]
   },
   {
     "id": "O05",
     "chapter": "Organisation",
-    "start": 409.7417,
-    "end": 438.2805,
-    "title": "Extension and Spatial Void",
+    "start": 386.2247,
+    "end": 405.0356,
+    "title": "Upper Perimeter & Void",
     "cues": [
       {
         "start": 0.4,
-        "end": 4.96,
-        "text": "Cutting live through the section reveals how that perimeter steps back as the building rises.",
-        "zh": "实时剖切整栋建筑，可以看到这圈外挂边界随楼层逐级变化。"
+        "end": 4.112,
+        "text": "The section shows how that band changes as the building rises.",
+        "zh": "剖面显示了这圈边界如何随楼层升高而变化。"
       },
       {
-        "start": 5.24,
-        "end": 12.501,
-        "text": "On the First Floor, the same north, west, and short south extension gives a full ten feet of year-round interior space—",
-        "zh": "在 First Floor，北、西、南短边三面完整外扩十英尺，冬夏皆为室内空间，"
+        "start": 4.392,
+        "end": 10.148,
+        "text": "On the first floor, the same three sides gain a full ten feet of interior space, all year.",
+        "zh": "一层，同样的三面外扩整整十英尺，全年都是室内空间。"
       },
       {
-        "start": 12.501,
-        "end": 14.499,
-        "text": "usable in both summer and winter.",
-        "zh": "四季均可稳定使用。"
+        "start": 10.428,
+        "end": 13.862,
+        "text": "On the second and third floors it steps back to five feet,",
+        "zh": "到二层和三层，外扩收窄为五英尺，"
       },
       {
-        "start": 14.779,
-        "end": 19.978,
-        "text": "On the Second and Third Floors, however, the new outer bay steps back to five feet,",
-        "zh": "而到了 Second 与 Third Floor，外扩宽度收窄至五英尺，"
-      },
-      {
-        "start": 19.978,
-        "end": 23.148,
-        "text": "opening a continuous vertical void along the façade—",
-        "zh": "在幕墙内侧释放出一条连续的竖向通高空腔——"
-      },
-      {
-        "start": 23.148,
-        "end": 27.889,
-        "text": "threaded with cross-level stairs and punctuated by small cantilevered balconies.",
-        "zh": "并在其中穿插跨层台阶与观景阳台节点。"
+        "start": 13.862,
+        "end": 18.16,
+        "text": "leaving a tall void along the façade for stairs and small balconies.",
+        "zh": "沿立面留出一条通高空腔，容纳跨层楼梯和小阳台。"
       }
     ],
     "pages": [
       {
         "key": "O05-01",
-        "subject": "Live 3D · Static transverse section · 1F +10 ft to 2F–3F +5 ft step-back",
+        "subject": "Static transverse section · 1F +10 ft, 2F–3F +5 ft",
         "image": "tour-v3/renders/EXT-24.webp",
         "motion": {
           "camera": "section",
           "staticCut": true,
           "cut": "x",
           "cutRatio": [
-            0.64,
-            0.64
+            0.44,
+            0.44
           ]
         },
         "offset": 0
       },
       {
         "key": "O05-02",
-        "subject": "Live 3D Exploded Axonometric · First Floor & Stepped Upper Void (Split View)",
+        "subject": "First Floor · +10 ft year-round perimeter",
         "image": "tour-v3/renders/EXT-24.webp",
         "motion": {
           "axon": "1",
@@ -1315,166 +1495,139 @@ export const scenes = [
             1.0
           ],
           "rooms": [
-            "1-walk",
-            "1-gallery",
-            "1-commons",
-            "1-office"
+            "1-walk"
           ]
         },
         "splitRenders": [
-          "tour-v3/renders/EXT-24.webp",
+          "tour-v3/renders/EXT-24.webp"
+        ],
+        "offset": 4.392
+      },
+      {
+        "key": "O05-03",
+        "subject": "Second & Third Floors · 5 ft step-back void",
+        "image": "tour-v3/renders/INT-10B.webp",
+        "motion": {
+          "axon": "2",
+          "explode": [
+            1.0,
+            1.0
+          ],
+          "rooms": [
+            "2-walk"
+          ]
+        },
+        "splitRenders": [
           "tour-v3/renders/INT-10B.webp"
         ],
-        "offset": 5.24
+        "offset": 10.428
       }
     ]
   },
   {
     "id": "O06",
     "chapter": "Organisation",
-    "start": 438.2805,
-    "end": 469.7233,
-    "title": "Programme Zoning",
+    "start": 405.0356,
+    "end": 417.0356,
+    "title": "Floor by Floor",
     "cues": [
       {
         "start": 0.4,
-        "end": 8.152,
-        "text": "Exploding the live model floor by floor shows how those routes divide the building into three self-contained vertical boxes stacked from ground to roof:",
-        "zh": "将实时模型逐层展爆，可以清晰看到这几条流线恰好把建筑从底到顶切成三个各自独立的垂直 Box："
+        "end": 5.069,
+        "text": "Exploding the model floor by floor shows what each box holds, from ground to roof.",
+        "zh": "将模型逐层展开，可以看到每个盒子从地面到屋顶容纳了什么。"
       },
       {
-        "start": 8.432,
-        "end": 17.412,
-        "text": "a public Visitor Box to the south-west, a creative Student Box across the centre, and a calm Staff Box to the east—each holding its own vertical identity.",
-        "zh": "西南侧是面向公众的访客 Box，中部是创意汇聚的学生 Box，东侧是安静独立的教职工 Box，每个垂直体块都拥有鲜明的空间属性。"
-      },
-      {
-        "start": 17.692,
-        "end": 22.301,
-        "text": "Outer perimeter walkways link the three boxes selectively without mixing daily routines.",
-        "zh": "外围廊道在关键节点将三个 Box 选择性串联，却不干扰各自日常。"
-      },
-      {
-        "start": 22.581,
-        "end": 30.793,
-        "text": "At Third Floor, the students’ large multipurpose hall and gallery sit cleanly opposite the eastern white-box academic lecture theatre.",
-        "zh": "到了顶层三楼，学生的大型多功能厅与展区，与东侧白色学术报告厅清晰分置两端。"
+        "start": 5.349,
+        "end": 9.859,
+        "text": "Outer walkways link the boxes where needed, without mixing their daily routines.",
+        "zh": "外围廊道在需要处连接各盒子，又不打乱各自的日常。"
       }
     ],
     "pages": [
       {
         "key": "O06-01",
-        "subject": "Live 3D · Floor-by-floor exploded organisation",
+        "subject": "Exploded axonometric · floor by floor",
         "image": "tour-v3/plates/v8a-separated.webp",
         "motion": {
-          "orbit": {
-            "az": [
-              -28,
-              12
-            ],
-            "el": [
-              28,
-              30
-            ],
-            "dist": [
-              310,
-              305
-            ]
-          },
+          "axon": "G",
           "explode": [
             0.0,
-            0.92
-          ]
+            1.0
+          ],
+          "axonShiftR": 0
         },
         "offset": 0
       },
       {
         "key": "O06-02",
-        "subject": "Live 3D · Three zones connected by outer walkways",
+        "subject": "Outer walkways linking the three boxes",
         "image": "tour-v3/plates/zoning.webp",
         "motion": {
-          "orbit": {
-            "az": [
-              12,
-              42
-            ],
-            "el": [
-              30,
-              32
-            ],
-            "dist": [
-              305,
-              290
-            ]
-          },
-          "explode": [
-            0.92,
-            0.85
-          ]
-        },
-        "offset": 17.692
-      },
-      {
-        "key": "O06-03",
-        "subject": "Live 3D Exploded Axonometric · Third Floor Hall, Gallery & Seminar Box (Split View)",
-        "image": "tour-v3/renders/INT-13.webp",
-        "motion": {
-          "axon": "3",
+          "axon": "G",
           "explode": [
             1.0,
             1.0
           ],
+          "axonShiftR": 0,
           "rooms": [
-            "3-gallery",
-            "3-large",
-            "3-service",
-            "3-small"
+            "G-walk",
+            "1-walk",
+            "2-walk"
           ]
         },
-        "splitRenders": [
-          "tour-v3/renders/INT-13.webp",
-          "tour-v3/renders/INT-02.webp"
-        ],
-        "offset": 22.581
+        "offset": 5.349
       }
     ]
   },
   {
     "id": "O07",
     "chapter": "Organisation",
-    "start": 469.7233,
-    "end": 494.6702,
-    "title": "Visitor Programme",
+    "start": 417.0356,
+    "end": 439.9272,
+    "title": "Visitor Box",
     "cues": [
       {
         "start": 0.4,
-        "end": 9.06,
-        "text": "Box one—the south-western Visitor Box—stacks public cultural life from bottom to top, opening with the Ground Floor café and campus shop.",
-        "zh": "第一个垂直体块——西南侧访客 Box——自下而上叠合公共文化活动，首层向城市敞开咖啡馆与校园商店。"
+        "end": 4.592,
+        "text": "Box one, the Visitor Box, stacks public life from the bottom up,",
+        "zh": "第一个盒子是访客盒子，自下而上叠合公共生活，"
       },
       {
-        "start": 9.34,
-        "end": 13.057,
-        "text": "One level up on the First Floor sits the UMIST heritage exhibition,",
-        "zh": "上一层至 First Floor 是 UMIST 历史主题展厅，"
+        "start": 4.592,
+        "end": 7.953,
+        "text": "starting with the ground-floor café and campus shop.",
+        "zh": "首层是咖啡厅与校园商店。"
       },
       {
-        "start": 13.057,
-        "end": 18.33,
-        "text": "where framed views back toward the garden align the campus stories inside with the landscape outside.",
-        "zh": "透过玻璃回望，窗外花园与室内校园历史展陈彼此呼应。"
+        "start": 8.233,
+        "end": 12.661,
+        "text": "On the first floor, the UMIST heritage exhibition looks back over the garden,",
+        "zh": "一层是 UMIST 历史展厅，透过窗户回望花园，"
       },
       {
-        "start": 18.61,
-        "end": 24.297,
-        "text": "Above, Second and Third Floor galleries showcase student work, turning heritage into living practice.",
-        "zh": "再往上，二、三层展廊呈现学生当代作品，让校园遗产延续为鲜活的设计实践。"
+        "start": 12.661,
+        "end": 16.115,
+        "text": "linking campus stories inside with the landscape outside.",
+        "zh": "让室内的校园故事与室外景观相互呼应。"
+      },
+      {
+        "start": 16.395,
+        "end": 20.03,
+        "text": "Above, galleries on the second and third floors show student work,",
+        "zh": "再往上，二、三层展廊展示学生作品，"
+      },
+      {
+        "start": 20.03,
+        "end": 22.242,
+        "text": "turning heritage into living practice.",
+        "zh": "让遗产延续为鲜活的实践。"
       }
     ],
     "pages": [
       {
         "key": "O07-01",
-        "subject": "Live 3D Exploded Axonometric · Ground Floor Café & Campus Shop (Split View)",
+        "subject": "Ground Floor Café & Campus Shop",
         "image": "tour-v3/renders/INT-09.webp",
         "motion": {
           "axon": "G",
@@ -1496,7 +1649,7 @@ export const scenes = [
       },
       {
         "key": "O07-02",
-        "subject": "Live 3D Exploded Axonometric · First Floor UMIST Heritage Exhibition (Split View)",
+        "subject": "First Floor UMIST Heritage Exhibition",
         "image": "tour-v3/renders/INT-11.webp",
         "motion": {
           "axon": "1",
@@ -1511,12 +1664,12 @@ export const scenes = [
         "splitRenders": [
           "tour-v3/renders/INT-11.webp"
         ],
-        "offset": 9.34
+        "offset": 8.233
       },
       {
         "key": "O07-03",
-        "subject": "Live 3D Exploded Axonometric · Second & Third Floor Student Galleries (Split View)",
-        "image": "tour-v3/renders/INT-13.webp",
+        "subject": "Second & Third Floor Student Galleries",
+        "image": "tour-v3/renders/INT-12.webp",
         "motion": {
           "axon": "2",
           "explode": [
@@ -1529,48 +1682,60 @@ export const scenes = [
           ]
         },
         "splitRenders": [
-          "tour-v3/renders/INT-13.webp"
+          "tour-v3/renders/INT-12.webp"
         ],
-        "offset": 18.61
+        "offset": 16.395
       }
     ]
   },
   {
     "id": "O08",
     "chapter": "Organisation",
-    "start": 494.6702,
-    "end": 523.3792,
-    "title": "Student Programme",
+    "start": 439.9272,
+    "end": 467.3591,
+    "title": "Student Box",
     "cues": [
       {
         "start": 0.4,
-        "end": 10.387,
-        "text": "Box two—the central Student Box, anchored by the north-west red stair—stacks the full design cycle vertically, starting with the lobby and student commons at Ground Floor.",
-        "zh": "第二个垂直体块——由西北角红楼梯串联的中部学生 Box——自下而上承接完整创作周期：首层布置前厅与学生共享中心。"
+        "end": 5.515,
+        "text": "Box two, the Student Box, is anchored by the red stair in the north-west.",
+        "zh": "第二个盒子是学生盒子，由西北角的红色楼梯串起。"
       },
       {
-        "start": 10.667,
-        "end": 16.205,
-        "text": "On the First Floor sit open and enclosed seminar spaces fitted with freely movable furniture.",
-        "zh": "First Floor 布置配备可自由移动家具的开放与封闭研讨区。"
+        "start": 5.515,
+        "end": 10.268,
+        "text": "It stacks the whole design cycle, starting with the lobby and student lounge.",
+        "zh": "它自下而上承载完整的创作周期，首层是门厅与学生休息区。"
       },
       {
-        "start": 16.485,
-        "end": 22.292,
-        "text": "On the Second Floor, workshops and open lecture studios turn ideas into physical prototypes.",
-        "zh": "Second Floor 的工作坊与开放讲堂让构想落地为实体模型。"
+        "start": 10.548,
+        "end": 15.646,
+        "text": "The first floor holds open and enclosed seminar spaces with movable furniture.",
+        "zh": "一层是配有可移动家具的开放与封闭研讨空间。"
       },
       {
-        "start": 22.572,
-        "end": 28.059,
-        "text": "And at Third Floor, finished work meets its audience in the gallery beside the large multipurpose hall.",
-        "zh": "顶层 Third Floor 则在大型多功能厅旁的展区向公众呈现最终成果。"
+        "start": 15.926,
+        "end": 21.074,
+        "text": "On the second floor, workshops and open studios turn ideas into physical models.",
+        "zh": "二层的工作坊与开放工作室把构想做成实体模型。"
+      },
+      {
+        "start": 21.354,
+        "end": 23.584,
+        "text": "On the third floor, finished work meets its audience",
+        "zh": "三层，完成的作品在这里面向观众，"
+      },
+      {
+        "start": 23.584,
+        "end": 26.782,
+        "text": "in the gallery beside the large multipurpose hall.",
+        "zh": "展区就在大型多功能厅旁边。"
       }
     ],
     "pages": [
       {
         "key": "O08-01",
-        "subject": "Live 3D Exploded Axonometric · Red Stair & Ground Floor Student Commons (Split View)",
+        "subject": "Red Stair & Ground Floor Student Commons",
         "image": "tour-v3/renders/INT-01.webp",
         "motion": {
           "axon": "G",
@@ -1581,17 +1746,22 @@ export const scenes = [
           "rooms": [
             "G-red-stair",
             "G-commons"
+          ],
+          "roomAt": [
+            0.0042,
+            0.5342
           ]
         },
         "splitRenders": [
-          "tour-v3/renders/INT-01.webp",
-          "tour-v3/renders/INT-03.webp"
+          "tour-v3/renders/INT-03.webp",
+          "tour-v3/renders/INT-01.webp"
         ],
-        "offset": 0
+        "offset": 0,
+        "splitAt": 0.5228
       },
       {
         "key": "O08-02",
-        "subject": "Live 3D Exploded Axonometric · First Floor Collaboration & Seminars (Split View)",
+        "subject": "First Floor Collaboration & Seminars",
         "image": "tour-v3/renders/INT-08.webp",
         "motion": {
           "axon": "1",
@@ -1606,11 +1776,11 @@ export const scenes = [
         "splitRenders": [
           "tour-v3/renders/INT-08.webp"
         ],
-        "offset": 10.667
+        "offset": 10.548
       },
       {
         "key": "O08-03",
-        "subject": "Live 3D Exploded Axonometric · Second Floor Workshops & Studios (Split View)",
+        "subject": "Second Floor Workshops & Studios",
         "image": "tour-v3/renders/INT-14.webp",
         "motion": {
           "axon": "2",
@@ -1619,20 +1789,17 @@ export const scenes = [
             1.0
           ],
           "rooms": [
-            "2-commons",
-            "2-gallery",
-            "2-office",
-            "2-walk"
+            "2-commons"
           ]
         },
         "splitRenders": [
           "tour-v3/renders/INT-14.webp"
         ],
-        "offset": 16.485
+        "offset": 15.926
       },
       {
         "key": "O08-04",
-        "subject": "Live 3D Exploded Axonometric · Third Floor Large Multipurpose Hall (Split View)",
+        "subject": "Third Floor Large Multipurpose Hall",
         "image": "tour-v3/renders/INT-13.webp",
         "motion": {
           "axon": "3",
@@ -1641,53 +1808,63 @@ export const scenes = [
             1.0
           ],
           "rooms": [
-            "3-large",
-            "3-gallery"
+            "3-gallery",
+            "3-large"
+          ],
+          "roomAt": [
+            0.0,
+            0.3051
           ]
         },
         "splitRenders": [
           "tour-v3/renders/INT-13.webp"
         ],
-        "offset": 22.572
+        "offset": 21.354
       }
     ]
   },
   {
     "id": "O09",
     "chapter": "Organisation",
-    "start": 523.3792,
-    "end": 548.4359,
-    "title": "Staff Programme",
+    "start": 467.3591,
+    "end": 489.6322,
+    "title": "Staff Box",
     "cues": [
       {
         "start": 0.4,
-        "end": 7.115,
-        "text": "Box three—the eastern Staff Box—stacks quiet academic offices directly beside the retained eastern core.",
-        "zh": "第三个垂直体块——东侧教职工 Box——紧贴保留的东侧交通核，逐层叠置安静的办公空间。"
+        "end": 5.149,
+        "text": "Box three, the Staff Box, stacks quiet offices beside the retained east core.",
+        "zh": "第三个盒子是教职工盒子，安静的办公室紧贴保留的东侧交通核逐层叠置。"
       },
       {
-        "start": 7.395,
-        "end": 15.576,
-        "text": "Running floor to floor beside it, the red service core of washrooms and tea points acts as an acoustic buffer between offices and student studios.",
-        "zh": "贯穿各层的红色服务核（卫生间与水房）恰好在办公区与学生工坊之间形成声学缓冲。"
+        "start": 5.429,
+        "end": 9.988,
+        "text": "Next to it, the red service core of toilets and tea points runs up every floor,",
+        "zh": "旁边，红色服务核（卫生间与茶水间）贯穿各层，"
       },
       {
-        "start": 15.856,
-        "end": 20.826,
-        "text": "At Third Floor sits the white-box academic lecture theatre for talks and symposia,",
-        "zh": "三层设有专供学术交流的白色小型报告厅，"
+        "start": 9.988,
+        "end": 13.93,
+        "text": "acting as a sound buffer between offices and student studios.",
+        "zh": "在办公室与学生工作室之间形成隔声缓冲。"
       },
       {
-        "start": 20.826,
-        "end": 24.407,
-        "text": "crowned above by the shared roof garden terrace overlooking the campus.",
-        "zh": "其上则是俯瞰校园的共享屋顶花园露台。"
+        "start": 14.21,
+        "end": 18.353,
+        "text": "On the third floor is the white-box lecture theatre for talks and symposia,",
+        "zh": "三层是用于讲座与研讨会的白色报告厅，"
+      },
+      {
+        "start": 18.353,
+        "end": 21.623,
+        "text": "with the shared roof garden above, overlooking the campus.",
+        "zh": "其上是俯瞰校园的共享屋顶花园。"
       }
     ],
     "pages": [
       {
         "key": "O09-01",
-        "subject": "Live 3D Exploded Axonometric · Eastern Academic Offices (GF–2F) (Split View)",
+        "subject": "Eastern Academic Offices (GF–2F)",
         "image": "tour-v3/renders/INT-17.webp",
         "motion": {
           "axon": "G",
@@ -1708,8 +1885,8 @@ export const scenes = [
       },
       {
         "key": "O09-02",
-        "subject": "Live 3D Exploded Axonometric · Red Service Core Acoustic Buffer (Split View)",
-        "image": "tour-v3/renders/INT-10.webp",
+        "subject": "Red Service Core Acoustic Buffer",
+        "image": "tour-v3/renders/EXT-25E.webp",
         "motion": {
           "axon": "1",
           "explode": [
@@ -1723,13 +1900,13 @@ export const scenes = [
           ]
         },
         "splitRenders": [
-          "tour-v3/renders/INT-10.webp"
+          "tour-v3/renders/EXT-25E.webp"
         ],
-        "offset": 7.395
+        "offset": 5.429
       },
       {
         "key": "O09-03",
-        "subject": "Live 3D Exploded Axonometric · 3F Academic Lecture Theatre & Roof Garden (Split View)",
+        "subject": "3F Academic Lecture Theatre & Roof Garden",
         "image": "tour-v3/renders/EXT-14.webp",
         "motion": {
           "axon": "3",
@@ -1740,46 +1917,67 @@ export const scenes = [
           "rooms": [
             "3-small",
             "R-terrace"
+          ],
+          "roomAt": [
+            0.0,
+            0.5207
           ]
         },
         "splitRenders": [
-          "tour-v3/renders/EXT-14.webp",
-          "tour-v3/renders/EXT-06.webp"
+          "tour-v3/renders/EXT-14.webp"
         ],
-        "offset": 15.856
+        "offset": 14.21
       }
     ]
   },
   {
     "id": "O10",
     "chapter": "Organisation",
-    "start": 548.4359,
-    "end": 567.8049,
-    "title": "Vertical Connections",
+    "start": 489.6322,
+    "end": 509.2312,
+    "title": "Vertical Cores",
     "cues": [
       {
         "start": 0.4,
-        "end": 4.713,
-        "text": "Finally, four vertical cores stitch these three boxes into one accessible whole:",
-        "zh": "最后，四组竖向交通核把三个垂直 Box 严丝合缝地缝合为一体："
+        "end": 4.86,
+        "text": "Finally, four vertical cores tie the three boxes into one accessible whole:",
+        "zh": "最后，四组竖向交通核把三个盒子连成一个无障碍的整体："
       },
       {
-        "start": 4.713,
-        "end": 11.096,
-        "text": "the red student stair and fire escape, plus the step-free lift linking Staff House directly up into Jackson’s Mill.",
-        "zh": "西北角学生红楼梯、独立消防疏散梯，以及将 Staff House 与背后 Jackson’s Mill 贯通的无障碍电梯。"
+        "start": 5.14,
+        "end": 7.559,
+        "text": "the red student stair, the fire escape,",
+        "zh": "学生红楼梯、消防疏散梯，"
       },
       {
-        "start": 11.376,
-        "end": 18.719,
-        "text": "On the east, the retained stair core preserves the mezzanine link to the former Students’ Union, plugging all three boxes back into the wider campus.",
-        "zh": "东侧保留梯井则维系着一楼半通往原学生会大楼的连廊，将三个垂直体块重新接入校园网络。"
+        "start": 7.559,
+        "end": 11.516,
+        "text": "and the step-free lift that links Staff House straight into Jackson’s Mill.",
+        "zh": "以及把 Staff House 直接连到杰克逊磨坊的无障碍电梯。"
+      },
+      {
+        "start": 11.795,
+        "end": 13.783,
+        "text": "On the east, the retained stair core",
+        "zh": "东侧，保留的楼梯核"
+      },
+      {
+        "start": 13.783,
+        "end": 16.11,
+        "text": "keeps the mezzanine link to the former Students’ Union,",
+        "zh": "维系着通往原学生会大楼的夹层连廊，"
+      },
+      {
+        "start": 16.11,
+        "end": 18.949,
+        "text": "plugging all three boxes back into the wider campus.",
+        "zh": "把三个盒子重新接入更大的校园。"
       }
     ],
     "pages": [
       {
         "key": "O10-01",
-        "subject": "Live 3D · Vertical circulation cores network",
+        "subject": "Vertical circulation cores network",
         "image": "tour-v3/plates/cam-11.webp",
         "motion": {
           "orbit": {
@@ -1788,12 +1986,16 @@ export const scenes = [
               -78
             ],
             "el": [
-              30,
-              32
+              38,
+              40
             ],
             "dist": [
               295,
               270
+            ],
+            "whip": [
+              0.35,
+              0.72
             ]
           },
           "routes": [
@@ -1804,7 +2006,7 @@ export const scenes = [
       },
       {
         "key": "O10-02",
-        "subject": "Live 3D · Red stair atrium & step-free Mill lift",
+        "subject": "Red stair atrium & step-free Mill lift",
         "image": "tour-v3/plates/cam-11.webp",
         "motion": {
           "orbit": {
@@ -1825,11 +2027,11 @@ export const scenes = [
             "cores"
           ]
         },
-        "offset": 4.713
+        "offset": 5.14
       },
       {
         "key": "O10-03",
-        "subject": "Live 3D · Retained east core & Students’ Union link",
+        "subject": "Retained east core & Students’ Union link",
         "image": "tour-v3/plates/cam-east.webp",
         "motion": {
           "orbit": {
@@ -1868,15 +2070,15 @@ export const scenes = [
             "end"
           ]
         },
-        "offset": 11.376
+        "offset": 11.795
       }
     ]
   },
   {
     "id": "T00",
     "chapter": "Transformation",
-    "start": 567.8049,
-    "end": 572.7401,
+    "start": 509.2312,
+    "end": 514.6165,
     "title": "Transformation",
     "cues": [
       {
@@ -1899,63 +2101,75 @@ export const scenes = [
   {
     "id": "T01",
     "chapter": "Transformation",
-    "start": 572.7401,
-    "end": 609.9791,
-    "title": "High-Tech Structure and Façade",
+    "start": 514.6165,
+    "end": 549.0217,
+    "title": "Structure & Façade",
     "cues": [
       {
         "start": 0.4,
-        "end": 5.389,
-        "text": "Standing inside the new perimeter, the retained ten-foot concrete frame remains fully legible",
-        "zh": "置身新外围空间，原有十英尺混凝土框架在更轻盈的钢与拉索体系背后"
+        "end": 3.732,
+        "text": "The retained ten-foot concrete frame stays fully visible",
+        "zh": "保留的十英尺混凝土框架依然清晰可见，"
       },
       {
-        "start": 5.389,
-        "end": 7.833,
-        "text": "behind a lighter steel-and-cable skin.",
-        "zh": "依然清晰可读。"
+        "start": 3.732,
+        "end": 5.977,
+        "text": "behind a lighter skin of steel and cable.",
+        "zh": "立于更轻盈的钢与拉索表皮之后。"
       },
       {
-        "start": 8.113,
-        "end": 12.228,
-        "text": "Follow the five-step proposed load path live in the structural model:",
-        "zh": "跟随实时结构模型，看拟议的五步传力路径："
+        "start": 6.257,
+        "end": 8.198,
+        "text": "Follow the load path step by step:",
+        "zh": "跟随模型，一步步看荷载如何传递："
       },
       {
-        "start": 12.228,
-        "end": 17.586,
-        "text": "first, the outer curtain wall transfers wind and gravity loads into the vertical cables;",
-        "zh": "第一步，外侧幕墙将荷载传入竖向拉索；"
+        "start": 8.198,
+        "end": 12.373,
+        "text": "first, the outer curtain wall collects wind and gravity loads;",
+        "zh": "首先，外侧幕墙承接风荷载与自重；"
       },
       {
-        "start": 17.586,
-        "end": 21.62,
-        "text": "next, the inclined stay carries that tension up to the roof anchor;",
-        "zh": "接着，斜拉索将拉力向上提拉至屋顶锚点；"
+        "start": 13.153,
+        "end": 15.548,
+        "text": "An inclined stay lifts them up towards the roof,",
+        "zh": "斜拉索将荷载向上拉往屋顶，"
       },
       {
-        "start": 21.62,
-        "end": 27.379,
-        "text": "then the load passes across the roof beam and down the connected vertical support to the foundation.",
-        "zh": "随后经屋顶构件转入相接的竖向支承，最终传回基础。"
+        "start": 16.628,
+        "end": 18.803,
+        "text": "where a steel anchor turns them downwards.",
+        "zh": "屋顶锚点再把它们转而向下。"
       },
       {
-        "start": 27.659,
-        "end": 32.341,
-        "text": "The 1965 extension proves this frame has carried new structure before,",
-        "zh": "1965 年扩建证明原框架曾承载过加建，"
+        "start": 19.883,
+        "end": 22.268,
+        "text": "A vertical support carries them down,",
+        "zh": "随后由竖向支承向下传递，"
       },
       {
-        "start": 32.341,
-        "end": 36.589,
-        "text": "though its actual reserve capacity remains subject to structural verification.",
-        "zh": "而其真实承载余量仍须进一步结构核验。"
+        "start": 23.248,
+        "end": 25.263,
+        "text": "all the way to the foundation.",
+        "zh": "一直传到基础。"
+      },
+      {
+        "start": 25.943,
+        "end": 30.89,
+        "text": "The 1965 extension shows this frame has carried new structure before;",
+        "zh": "1965 年的扩建证明，这一框架曾承载过新增结构；"
+      },
+      {
+        "start": 30.89,
+        "end": 33.755,
+        "text": "its spare capacity still needs a structural check.",
+        "zh": "其剩余承载力仍需结构核验。"
       }
     ],
     "pages": [
       {
         "key": "T01-01",
-        "subject": "Live 3D · New steel-and-cable perimeter over retained frame",
+        "subject": "Load path · Outer curtain wall",
         "image": "tour-v3/plates/v8-load0.webp",
         "motion": {
           "study": "load",
@@ -1965,82 +2179,82 @@ export const scenes = [
       },
       {
         "key": "T01-02",
-        "subject": "Live 3D · Load path step 1 · Outer curtain wall",
+        "subject": "Load path · Inclined stay",
         "image": "tour-v3/plates/v8-load1.webp",
         "motion": {
           "study": "load",
           "loadStep": 1
         },
-        "offset": 8.113
+        "offset": 13.153
       },
       {
         "key": "T01-03",
-        "subject": "Live 3D · Load path step 2 · Vertical cables",
+        "subject": "Load path · Roof anchor",
         "image": "tour-v3/plates/v8-load2.webp",
         "motion": {
           "study": "load",
           "loadStep": 2
         },
-        "offset": 12.228
+        "offset": 16.628
       },
       {
         "key": "T01-04",
-        "subject": "Live 3D · Load path step 3 · Inclined stay to roof anchor",
+        "subject": "Load path · Vertical support",
         "image": "tour-v3/plates/v8-load3.webp",
         "motion": {
           "study": "load",
           "loadStep": 3
         },
-        "offset": 17.586
+        "offset": 19.883
       },
       {
         "key": "T01-05",
-        "subject": "Live 3D · Load path step 4 · Vertical support to foundation",
+        "subject": "Load path · Down to the foundation",
         "image": "tour-v3/plates/v8-load4.webp",
         "motion": {
           "study": "load",
           "loadStep": 4
         },
-        "offset": 21.62
+        "offset": 23.248
       }
     ]
   },
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 609.9791,
-    "end": 636.1533,
-    "title": "Environmental Void and Spatial Experience",
+    "start": 549.0217,
+    "end": 571.6539,
+    "title": "The Five-Foot Void",
     "cues": [
       {
         "start": 0.4,
-        "end": 5.588,
-        "text": "Return to the five-foot upper perimeter void, and you see why stepping the slabs back matters.",
-        "zh": "回到上部退让出的五英尺通高空腔，就能理解留空的真正价值。"
+        "end": 5.219,
+        "text": "On the second and third floors, the slabs stop five feet short of the glass.",
+        "zh": "二、三层的楼板在距玻璃五英尺处收住。"
       },
       {
-        "start": 5.868,
-        "end": 11.465,
-        "text": "Beyond giving air a continuous chimney between storeys, that edge holds two human moments.",
-        "zh": "除了为层间气流留出连续通道，这条边界还承载了两种人的停留。"
+        "start": 5.499,
+        "end": 10.378,
+        "text": "That five-foot void is more than empty space: it holds two human moments.",
+        "zh": "这道五英尺空腔不只是留白，它承载了两种人的停留。"
       },
       {
-        "start": 11.745,
-        "end": 16.592,
-        "text": "Along the north and west elevations, cross-level stairs sweep diagonally across the void,",
-        "zh": "沿北侧与西侧外廊，跨层楼梯斜向穿行于通高之中，"
+        "start": 10.658,
+        "end": 14.903,
+        "text": "Along the north and west sides, stairs cut diagonally between floors,",
+        "zh": "沿北侧与西侧，楼梯斜向跨层穿行；"
       },
       {
-        "start": 16.592,
-        "end": 21.024,
-        "text": "while small circular balconies step quietly out of the main circulation—",
-        "zh": "而小巧的圆形阳台则避开主干人流轻轻探出——"
+        "start": 14.903,
+        "end": 18.034,
+        "text": "while small round balconies step out of the main route—",
+        "zh": "小巧的圆形阳台则从主流线旁轻轻探出——"
       },
       {
-        "start": 21.024,
-        "end": 25.524,
-        "text": "offering a pause to step aside and look back across the campus towards Manchester.",
-        "zh": "让人随时可以抽身片刻，回望广场与远处的曼彻斯特城景。"
+        "start": 18.034,
+        "end": 21.982,
+        "text": "a place to pause and look back across the campus towards Manchester.",
+        "zh": "让人停下片刻，回望校园与远处的曼彻斯特。"
       }
     ],
     "pages": [
@@ -2053,72 +2267,66 @@ export const scenes = [
       },
       {
         "key": "T02-01B",
-        "subject": "Stepped Perimeter Chimney & Glazed Edge · Blender Render",
+        "subject": "Stepped Perimeter Chimney & Glazed Edge",
         "image": "tour-v3/renders/EXT-24B.webp",
-        "offset": 5.868
+        "offset": 5.499
       },
       {
         "key": "T02-02",
-        "subject": "Cross-storey stair in the perimeter void · Blender Render",
+        "subject": "Cross-storey stair in the perimeter void",
         "image": "tour-v3/renders/INT-18.webp",
-        "offset": 11.745
+        "offset": 10.658
       },
       {
         "key": "T02-03",
-        "subject": "Cantilevered viewing balconies & openable glazing · Blender Render",
+        "subject": "Cantilevered viewing balconies & openable glazing",
         "image": "tour-v3/renders/INT-10B.webp",
-        "offset": 16.592
+        "offset": 14.903
       },
       {
         "key": "T02-03B",
-        "subject": "Campus Outlook Towards Manchester · Blender Render",
+        "subject": "Campus Outlook Towards Manchester",
         "image": "tour-v3/renders/EXT-19.webp",
-        "offset": 21.024
+        "offset": 18.034
       }
     ]
   },
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 636.1533,
-    "end": 664.293,
-    "title": "Summer and Winter Modes",
+    "start": 571.6539,
+    "end": 592.6611,
+    "title": "Summer & Winter",
     "cues": [
       {
         "start": 0.4,
-        "end": 7.105,
-        "text": "Our environmental strategy is passive first: watch the same façade corner respond live across Manchester’s seasons.",
-        "zh": "我们的绿建策略以被动优先：看同一个立面转角在曼彻斯特的四季中实时切换。"
+        "end": 5.349,
+        "text": "Our climate strategy is passive first: watch one façade corner through the year.",
+        "zh": "我们的气候策略以被动优先：看同一个立面转角如何度过一年四季。"
       },
       {
-        "start": 7.385,
-        "end": 12.639,
-        "text": "In summer mode, opening the Ground Floor turns the ten-foot perimeter into a breezy grey space,",
-        "zh": "夏季模式下，首层开启，十英尺外跨化作通风遮荫的灰空间；"
+        "start": 5.629,
+        "end": 9.788,
+        "text": "In summer, the ground-floor band opens as a shaded, breezy grey space,",
+        "zh": "夏季，首层外圈敞开，成为通风遮阴的灰空间；"
       },
       {
-        "start": 12.639,
-        "end": 18.18,
-        "text": "upper vents draw warm air upward through the cavity, and west-facing louvres cut afternoon glare.",
-        "zh": "上部开启扇配合通高空腔拔风散热，西向百叶则遮挡午后强光。"
+        "start": 9.788,
+        "end": 14.309,
+        "text": "and on the west, adjustable louvres cut the low afternoon glare.",
+        "zh": "西侧可调百叶则挡住午后低角度的眩光。"
       },
       {
-        "start": 18.46,
-        "end": 23.798,
-        "text": "In winter, closing the outer skin turns the perimeter walkways into a solar-warmed thermal buffer—",
-        "zh": "进入冬季，外层表皮闭合，外廊与首层十英尺边界即刻化作蓄热避风的室内缓冲层——"
-      },
-      {
-        "start": 23.798,
-        "end": 27.489,
-        "text": "proposed as passive design intent ahead of formal energy modelling.",
-        "zh": "以上均作为被动绿建设计意图提出，待后续能耗模拟验证。"
+        "start": 14.589,
+        "end": 19.807,
+        "text": "In winter, the outer skin closes and the walkways become a sun-warmed thermal buffer.",
+        "zh": "冬季，外层表皮闭合，外廊成为被阳光加热的保温缓冲层。"
       }
     ],
     "pages": [
       {
         "key": "T03-01",
-        "subject": "Live 3D · Summer open mode (10 ft grey space + ventilation)",
+        "subject": "Summer open mode (10 ft grey space + ventilation)",
         "image": "tour-v3/plates/summer.webp",
         "motion": {
           "study": "section",
@@ -2131,7 +2339,7 @@ export const scenes = [
       },
       {
         "key": "T03-02",
-        "subject": "Live 3D · West-facing adjustable louvres & seasonal shift",
+        "subject": "West-facing adjustable louvres & seasonal shift",
         "image": "tour-v3/plates/louvres.webp",
         "motion": {
           "study": "section",
@@ -2140,11 +2348,11 @@ export const scenes = [
             105
           ]
         },
-        "offset": 12.639
+        "offset": 9.788
       },
       {
         "key": "T03-03",
-        "subject": "Live 3D · Winter closed mode (thermal buffer & interior)",
+        "subject": "Winter closed mode (thermal buffer & interior)",
         "image": "tour-v3/plates/winter.webp",
         "motion": {
           "study": "section",
@@ -2153,52 +2361,52 @@ export const scenes = [
             15
           ]
         },
-        "offset": 18.46
+        "offset": 14.589
       }
     ]
   },
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 664.293,
-    "end": 690.9361,
-    "title": "Photovoltaic Façade and Environmental Control",
+    "start": 592.6611,
+    "end": 615.1835,
+    "title": "Roof & Cavity",
     "cues": [
       {
         "start": 0.4,
-        "end": 6.327,
-        "text": "Moving up to the roof and cavity, two further green-building ideas operate independently.",
-        "zh": "向上看向屋面与空腔，另外两项被动绿建构想协同运作。"
+        "end": 4.62,
+        "text": "Up on the roof and in the cavity, two more passive ideas are at work.",
+        "zh": "再往上看屋面与空腔，另外两项被动策略同时运作。"
       },
       {
-        "start": 6.607,
-        "end": 10.595,
-        "text": "Across the sawtooth roof skylight, photovoltaic dots filter harsh daylight",
-        "zh": "锯齿形屋面天窗上的光伏圆点既过滤眩光、柔和采光，"
+        "start": 4.9,
+        "end": 8.295,
+        "text": "Photovoltaic dots across the sawtooth skylight soften the daylight",
+        "zh": "锯齿形天窗上的光伏圆点柔化了射入的日光，"
       },
       {
-        "start": 10.595,
-        "end": 15.447,
-        "text": "while generating electricity intended to assist the automated vents and louvre actuators.",
-        "zh": "也计划以所发电力辅助驱动开窗器与百叶控制。"
+        "start": 8.295,
+        "end": 11.036,
+        "text": "and help power the motors for the vents and louvres.",
+        "zh": "并为开窗器与百叶电机提供辅助电力。"
       },
       {
-        "start": 15.726,
-        "end": 22.551,
-        "text": "Separately, solar gain inside the perimeter cavity helps drive upward buoyancy ventilation across all four levels—",
-        "zh": "与此同时，太阳辐射加热外廊空腔空气，有望助推贯穿四层的热压自然通风——"
+        "start": 11.316,
+        "end": 16.984,
+        "text": "In the cavity, sun-warmed air rises and draws fresh air through all four floors.",
+        "zh": "在空腔中，被阳光加热的空气上升，带动新鲜空气贯穿四层。"
       },
       {
-        "start": 22.551,
-        "end": 25.993,
-        "text": "both framed as design intent rather than measured performance.",
-        "zh": "两项均以设计意图呈现，而非已实测数据。"
+        "start": 16.984,
+        "end": 21.872,
+        "text": "All of this is design intent, still to be tested by energy modelling.",
+        "zh": "以上均为设计意图，仍待能耗模拟验证。"
       }
     ],
     "pages": [
       {
         "key": "T04-01",
-        "subject": "Live 3D · Roof photovoltaic skylight array",
+        "subject": "Roof photovoltaic skylight array",
         "image": "tour-v3/plates/pv.webp",
         "motion": {
           "study": "pv"
@@ -2207,7 +2415,7 @@ export const scenes = [
       },
       {
         "key": "T04-02",
-        "subject": "Live 3D · Cavity buoyancy ventilation & daylight study",
+        "subject": "Cavity buoyancy ventilation & daylight study",
         "image": "tour-v3/plates/detail-floor.webp",
         "motion": {
           "study": "floor",
@@ -2216,76 +2424,76 @@ export const scenes = [
             196
           ]
         },
-        "offset": 15.726
+        "offset": 11.316
       }
     ]
   },
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 690.9361,
-    "end": 724.9361,
-    "title": "Interior Systems and Flexible Hall",
+    "start": 615.1835,
+    "end": 644.1281,
+    "title": "Interior & Hall",
     "cues": [
       {
         "start": 0.4,
-        "end": 6.117,
-        "text": "Inside, that same honest, high-tech attitude keeps the architecture legible and adaptable.",
-        "zh": "走入室内，同样坦诚的高技派逻辑让建筑保持清晰可读、易于调整。"
+        "end": 5.439,
+        "text": "Inside, the same honest approach keeps the building easy to read and to change.",
+        "zh": "走进室内，同样坦诚的做法让建筑清晰易读、易于改变。"
       },
       {
-        "start": 6.397,
-        "end": 9.711,
-        "text": "Rather than hiding ceiling runs behind a suspended soffit,",
-        "zh": "我们没有用连续吊顶封闭天花，"
+        "start": 5.719,
+        "end": 8.987,
+        "text": "Instead of hiding the services above a suspended ceiling,",
+        "zh": "我们没有用吊顶把设备藏起来，"
       },
       {
-        "start": 9.711,
-        "end": 16.225,
-        "text": "ventilation ducts, linear lighting, and acoustic baffles align neatly within each ten-by-thirty-foot concrete bay.",
-        "zh": "而是让通风管、线性灯具与吸声板沿十乘三十英尺的结构柱网整齐外露。"
+        "start": 8.987,
+        "end": 13.282,
+        "text": "we let ducts, lights and acoustic baffles run neatly within the ten-foot grid.",
+        "zh": "而是让风管、灯具与吸声板沿十英尺柱网整齐外露。"
       },
       {
-        "start": 16.505,
-        "end": 19.874,
-        "text": "And in the Third Floor hall, watch the space transform live:",
-        "zh": "再看三层大型多功能厅的实时形态切换："
+        "start": 13.561,
+        "end": 16.946,
+        "text": "And in the third-floor hall, watch the space change live:",
+        "zh": "再看三层多功能厅的实时转换："
       },
       {
-        "start": 19.874,
-        "end": 23.891,
-        "text": "extend the retractable seating tier for a full lecture;",
-        "zh": "展开伸缩看台，它是一座规整的报告厅；"
+        "start": 16.946,
+        "end": 20.045,
+        "text": "with the seating pulled out, it is a lecture theatre;",
+        "zh": "看台拉出时，这里是一间报告厅；"
       },
       {
-        "start": 23.891,
-        "end": 29.835,
-        "text": "stow it away, and moments later the very same clear floor opens for exhibitions, crits, or evening events.",
-        "zh": "看台收起，片刻之间同一块空地便敞开为展场、评图或晚间聚会空间。"
+        "start": 20.045,
+        "end": 25.344,
+        "text": "fold it away, and the same floor opens for exhibitions, crits or evening events.",
+        "zh": "看台收起，同一块地面便可用于展览、评图或晚间活动。"
       }
     ],
     "pages": [
       {
         "key": "T05-01",
-        "subject": "Honest exposed ceiling aligned to 10×30 ft bay · Blender Render",
+        "subject": "Exposed ceiling aligned to the 10 ft grid",
         "image": "tour-v3/renders/INT-14.webp",
         "offset": 0
       },
       {
         "key": "T05-01B",
-        "subject": "Exposed Concrete Frame & Daylit Studio Edge · Blender Render",
+        "subject": "Exposed Concrete Frame & Daylit Studio Edge",
         "image": "tour-v3/renders/INT-17.webp",
-        "offset": 6.397
+        "offset": 5.719
       },
       {
         "key": "T05-01C",
-        "subject": "Aligned Ventilation Ducts, Linear Lighting & Acoustic Baffles · Blender Render",
+        "subject": "Aligned Ventilation Ducts, Linear Lighting & Acoustic Baffles",
         "image": "tour-v3/renders/INT-13.webp",
-        "offset": 9.711
+        "offset": 8.987
       },
       {
         "key": "T05-02",
-        "subject": "Live 3D · Multipurpose hall · Zooming in on extended lecture seating",
+        "subject": "Multipurpose hall · Zooming in on extended lecture seating",
         "image": "tour-v3/plates/hall.webp",
         "motion": {
           "orbit": {
@@ -2320,11 +2528,11 @@ export const scenes = [
             0
           ]
         },
-        "offset": 16.505
+        "offset": 13.561
       },
       {
         "key": "T05-03",
-        "subject": "Live 3D · Multipurpose hall · Retracting to open event & reception floor",
+        "subject": "Multipurpose hall · Retracting to open event & reception floor",
         "image": "tour-v3/plates/hall-event.webp",
         "motion": {
           "orbit": {
@@ -2352,100 +2560,142 @@ export const scenes = [
             3.1
           ]
         },
-        "offset": 23.891
+        "offset": 20.045
       }
     ]
   },
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 724.9361,
-    "end": 803.0847,
-    "title": "From Existing Windows to New Furniture",
+    "start": 644.1281,
+    "end": 704.547,
+    "title": "Window Reuse",
     "cues": [
       {
         "start": 0.4,
-        "end": 7.773,
-        "text": "Finally, our window-reuse system follows the exact same logic of memory preservation as the historic river curve in our landscape:",
-        "zh": "最后，我们的旧窗再利用遵循着与景观中保留历史河道曲线完全相同的旧记忆留存逻辑："
+        "end": 3.849,
+        "text": "Lastly, window reuse keeps an old memory alive,",
+        "zh": "最后，旧窗再利用让一段旧记忆延续下去，"
       },
       {
-        "start": 8.053,
-        "end": 17.163,
-        "text": "to keep the tactile memory of the removed curtain wall alive, we salvage each original window and detach the upper fanlight, keeping the main frame intact.",
-        "zh": "为了留住被拆除旧幕墙的真实记忆，我们将原窗完整拆下并移去顶部上亮，保留主体窗框。"
+        "start": 3.849,
+        "end": 6.386,
+        "text": "just as our garden follows the old river's path.",
+        "zh": "正如我们的花园沿用了旧河道的走向。"
       },
       {
-        "start": 17.443,
-        "end": 20.858,
-        "text": "Next, mounting the salvaged frame onto a wheeled steel support stand",
-        "zh": "随后，为拆下的主窗装上带万向脚轮的移动钢支架，"
+        "start": 6.666,
+        "end": 9.468,
+        "text": "We salvage each window from the old curtain wall",
+        "zh": "我们从旧幕墙上拆下每一扇原窗，"
       },
       {
-        "start": 20.858,
-        "end": 26.512,
-        "text": "and locking it gently with non-destructive clamps transforms it into a flexible modular base unit.",
-        "zh": "并以无损夹具轻柔锁紧，使其转化为一个高度灵活的基础单元。"
+        "start": 9.468,
+        "end": 12.233,
+        "text": "and lift off its fanlight, keeping the main frame.",
+        "zh": "移去顶部上亮，保留主体窗框。"
       },
       {
-        "start": 26.792,
-        "end": 35.313,
-        "text": "Building on that single base unit, we test a full typology of modular furniture—clipping on folding desks, pin-up boards, and shelves.",
-        "zh": "基于这同一个基础单元，我们展开了丰富的家具类型学尝试——直接挂装折叠桌板、图板与搁架等不同功能构件。"
+        "start": 12.514,
+        "end": 15.517,
+        "text": "Next, we mount the frame on a wheeled steel stand,",
+        "zh": "接着，把窗框装上带脚轮的钢支架，"
       },
       {
-        "start": 35.593,
-        "end": 42.923,
-        "text": "Scanning through our Component Library reveals how one salvaged window multiplies into every academic typology:",
-        "zh": "快速浏览这套构件库，可以看到一扇旧窗如何衍生出完整的功能类型谱系："
+        "start": 15.517,
+        "end": 18.913,
+        "text": "and lock it with clamps that leave the old frame unharmed,",
+        "zh": "再用不损伤旧窗框的夹具锁紧，"
       },
       {
-        "start": 42.923,
-        "end": 47.028,
-        "text": "single-frame pinboards, whiteboards, folding conference tables, and benches;",
-        "zh": "单面窗组的毛毡图板、书写板、折叠会议桌与翻折长凳，"
+        "start": 18.913,
+        "end": 21.005,
+        "text": "turning it into a flexible base unit.",
+        "zh": "使它成为一个灵活的基础单元。"
       },
       {
-        "start": 47.028,
-        "end": 54.51,
-        "text": "double-frame lightboxes, accordion partitions, and dual workstations, plus companion screens and ready-made spatial kits.",
-        "zh": "双层窗组的发光屏、手风琴隔断与双人工作位，以及配套屏风与成套空间组合。"
+        "start": 21.284,
+        "end": 24.812,
+        "text": "On that one base unit, we test a whole family of furniture:",
+        "zh": "在这同一个基础单元上，我们测试了一整套家具类型："
       },
       {
-        "start": 54.79,
-        "end": 60.984,
-        "text": "Once these furniture typologies are built, students open this interactive design system right on the website—",
-        "zh": "当这些家具类型建立之后，学生便可以直接在网页里打开这套互动设计系统——"
+        "start": 24.812,
+        "end": 27.56,
+        "text": "clip-on desks, pin-up boards and shelves.",
+        "zh": "挂装式桌板、图钉板与搁架。"
       },
       {
-        "start": 60.984,
-        "end": 64.536,
-        "text": "clicking to add units, wheeling and rotating them into place",
-        "zh": "按需点击增选家具单元、自由推合与旋转落位，"
+        "start": 27.84,
+        "end": 31.499,
+        "text": "Our component library shows how one window becomes many pieces:",
+        "zh": "构件库展示了一扇旧窗如何衍生出众多构件："
       },
       {
-        "start": 64.536,
-        "end": 70.215,
-        "text": "to design whatever spatial form they need, from a crit room or seminar corner to a pop-up gallery wall.",
-        "zh": "亲手为自己搭建出评图室、讨论角或临时展墙等所需的空间形式。"
+        "start": 31.499,
+        "end": 36.16,
+        "text": "single-frame pinboards, whiteboards, folding tables and benches;",
+        "zh": "单窗框的图钉板、白板、折叠桌与长凳；"
       },
       {
-        "start": 70.495,
-        "end": 73.919,
+        "start": 36.16,
+        "end": 39.974,
+        "text": "double-frame lightboxes, folding partitions and twin desks;",
+        "zh": "双窗框的灯箱、折叠隔断与双人工作台；"
+      },
+      {
+        "start": 39.974,
+        "end": 42.317,
+        "text": "plus screens and ready-made room kits.",
+        "zh": "以及屏风和成套空间组合。"
+      },
+      {
+        "start": 42.597,
+        "end": 46.02,
+        "text": "Students then open this design system right on the website:",
+        "zh": "随后，学生可以直接在网站上打开这套设计系统："
+      },
+      {
+        "start": 46.02,
+        "end": 49.173,
+        "text": "they add units, wheel them and turn them into place,",
+        "zh": "添加单元，推动、旋转到位，"
+      },
+      {
+        "start": 49.173,
+        "end": 53.023,
+        "text": "to make a crit room, a seminar corner or a pop-up gallery wall.",
+        "zh": "搭出评图室、研讨角或临时展墙。"
+      },
+      {
+        "start": 53.304,
+        "end": 56.631,
         "text": "The architect no longer fixes every room in advance;",
-        "zh": "建筑师不再提前规定每一个空间未来的最终形态，"
+        "zh": "建筑师不再预先决定每一个房间；"
       },
       {
-        "start": 73.919,
-        "end": 77.499,
-        "text": "students themselves become co-authors of the building’s ongoing change.",
-        "zh": "学生本人，成为这座建筑持续改变的共同作者。"
+        "start": 56.631,
+        "end": 59.769,
+        "text": "students become co-authors of the building's ongoing change.",
+        "zh": "学生成为这座建筑持续变化的共同作者。"
       }
     ],
     "pages": [
       {
+        "key": "T06-00",
+        "subject": "Salvaged window from the old curtain wall",
+        "image": "tour-v3/plates/v8-reuse1.webp",
+        "motion": {
+          "assembly": [
+            0,
+            0
+          ]
+        },
+        "offset": 0
+      },
+      {
         "key": "T06-01",
-        "subject": "Live 3D · Step 1–2 · Salvaged window & fanlight removal",
+        "subject": "Lift off the fanlight, keep the main frame",
         "image": "tour-v3/plates/v8-reuse1.webp",
         "motion": {
           "assembly": [
@@ -2453,11 +2703,11 @@ export const scenes = [
             1
           ]
         },
-        "offset": 0
+        "offset": 6.666
       },
       {
         "key": "T06-02",
-        "subject": "Live 3D · Step 3 · Fit wheeled mobile base (4 castors)",
+        "subject": "Step 3 · Fit wheeled mobile base (4 castors)",
         "image": "tour-v3/plates/v8-reuse2.webp",
         "motion": {
           "assembly": [
@@ -2465,11 +2715,11 @@ export const scenes = [
             2
           ]
         },
-        "offset": 17.443
+        "offset": 12.514
       },
       {
         "key": "T06-03",
-        "subject": "Live 3D · Step 4 · Lock padded non-destructive clamps",
+        "subject": "Step 4 · Lock padded non-destructive clamps",
         "image": "tour-v3/plates/v8-reuse3.webp",
         "motion": {
           "assembly": [
@@ -2477,11 +2727,11 @@ export const scenes = [
             3
           ]
         },
-        "offset": 20.858
+        "offset": 15.517
       },
       {
         "key": "T06-04",
-        "subject": "Live 3D · Step 5 · Clip modular functional attachments",
+        "subject": "Step 5 · Clip modular functional attachments",
         "image": "tour-v3/plates/v8-reuse4.webp",
         "motion": {
           "assembly": [
@@ -2490,11 +2740,11 @@ export const scenes = [
           ],
           "kit": "T07"
         },
-        "offset": 26.792
+        "offset": 21.284
       },
       {
         "key": "T06-05",
-        "subject": "Live 3D · Component Library (Single, Double, Companion & Spatial Kits)",
+        "subject": "Component Library (Single, Double, Companion & Spatial Kits)",
         "image": "tour-v3/plates/v8-reuse4.webp",
         "motion": {
           "catalog": [
@@ -2510,11 +2760,11 @@ export const scenes = [
             "S03"
           ]
         },
-        "offset": 35.593
+        "offset": 27.84
       },
       {
         "key": "T06-06",
-        "subject": "Live 3D · Interactive Student Builder · Add, wheel & rotate furniture",
+        "subject": "Interactive Student Builder · Add, wheel & rotate furniture",
         "image": "tour-v3/plates/v8-reuse-layout.webp",
         "motion": {
           "layoutBuild": {
@@ -2541,22 +2791,22 @@ export const scenes = [
             ]
           }
         },
-        "offset": 54.79
+        "offset": 42.597
       }
     ]
   },
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 803.0847,
-    "end": 807.7405,
+    "start": 704.547,
+    "end": 709.6528,
     "title": "Renderings",
     "cues": [
       {
         "start": 1.28,
         "end": 3.106,
         "text": "Finally, Renderings.",
-        "zh": "最后，通过效果图回望整座建筑。"
+        "zh": "最后，进入效果图部分：Renderings。"
       }
     ],
     "pages": [
@@ -2572,77 +2822,101 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 807.7405,
-    "end": 829.7406,
+    "start": 709.6528,
+    "end": 733.5366,
     "title": "Exterior and Public Realm",
     "cues": [
       {
         "start": 0.4,
-        "end": 5.209,
-        "text": "Looking back across the public realm, both campus and city approaches find their echo here:",
-        "zh": "回望建筑外部的公共领域，校园与城市两条来路在此汇合回响："
+        "end": 4.321,
+        "text": "Back outside, one public ground joins campus and city.",
+        "zh": "回到室外，一片公共场地把校园与城市连在一起。"
       },
       {
-        "start": 5.209,
-        "end": 7.841,
-        "text": "students arriving from the Butterfly Staircase",
-        "zh": "从蝴蝶楼梯走来上课的学生，"
+        "start": 4.601,
+        "end": 7.575,
+        "text": "Students come down the Butterfly Staircase from the north,",
+        "zh": "学生从北面走下蝴蝶楼梯，"
       },
       {
-        "start": 7.841,
-        "end": 13.63,
-        "text": "and visitors wandering in from the Medlock-curved garden now share a reason to linger beside the open café.",
-        "zh": "与从梅德洛克曲线花园步入的城市访客，都在敞开的咖啡馆旁找到了停留的理由。"
+        "start": 7.575,
+        "end": 10.118,
+        "text": "into a plaza that stays lit after dark.",
+        "zh": "来到一片入夜依然明亮的广场。"
+      },
+      {
+        "start": 10.399,
+        "end": 14.01,
+        "text": "Visitors follow the old Medlock curve through the south-west garden,",
+        "zh": "访客则沿着梅德洛克河的旧曲线，穿过西南花园，"
+      },
+      {
+        "start": 14.29,
+        "end": 16.705,
+        "text": "Both routes meet at the open café.",
+        "zh": "两路人流在敞开的咖啡馆相遇。"
+      },
+      {
+        "start": 17.585,
+        "end": 20.736,
+        "text": "In summer, the ground-floor outer bay stays open;",
+        "zh": "夏天，首层外扩的那一跨保持开敞；"
+      },
+      {
+        "start": 20.736,
+        "end": 22.484,
+        "text": "in winter, it closes in.",
+        "zh": "冬天，它被围合成室内。"
       }
     ],
     "pages": [
       {
         "key": "R01-01",
-        "subject": "Aerial overview · Campus & S-curve garden",
-        "image": "tour-v3/renders/EXT-14.webp",
+        "subject": "Railway viaduct · Campus meets city",
+        "image": "tour-v3/renders/EXT-10.webp",
         "offset": 0,
         "renderSlot": "R01-01"
-      },
-      {
-        "key": "R01-02",
-        "subject": "Northern entrance · Summer plaza",
-        "image": "tour-v3/renders/EXT-01.webp",
-        "offset": 3.143,
-        "renderSlot": "R01-02"
       },
       {
         "key": "R01-03",
         "subject": "Viaduct & Butterfly Staircase approach",
         "image": "tour-v3/renders/EXT-09.webp",
-        "offset": 6.286,
+        "offset": 4.601,
         "renderSlot": "R01-03"
       },
       {
         "key": "R01-04",
         "subject": "Student plaza · Dusk arrival",
         "image": "tour-v3/renders/EXT-04.webp",
-        "offset": 9.429,
+        "offset": 7.575,
         "renderSlot": "R01-04"
       },
       {
         "key": "R01-05",
-        "subject": "South-western terraced garden",
-        "image": "tour-v3/renders/EXT-19.webp",
-        "offset": 12.571,
+        "subject": "South-western S-curve garden · Aerial",
+        "image": "tour-v3/renders/EXT-11.webp",
+        "offset": 10.399,
         "renderSlot": "R01-05"
       },
       {
         "key": "R01-06",
         "subject": "Café terrace & Mill courtyard",
         "image": "tour-v3/renders/EXT-20.webp",
-        "offset": 15.714,
+        "offset": 14.29,
         "renderSlot": "R01-06"
+      },
+      {
+        "key": "R01-02",
+        "subject": "Northern entrance · Summer plaza",
+        "image": "tour-v3/renders/EXT-01.webp",
+        "offset": 17.585,
+        "renderSlot": "R01-02"
       },
       {
         "key": "R01-07",
         "subject": "Winter seasonal enclosure · Northern plaza",
         "image": "tour-v3/renders/EXT-02.webp",
-        "offset": 18.857,
+        "offset": 20.736,
         "renderSlot": "R01-07"
       }
     ]
@@ -2650,142 +2924,190 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 829.7406,
-    "end": 854.7406,
+    "start": 733.5366,
+    "end": 762.5984,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
         "start": 0.4,
-        "end": 8.32,
-        "text": "Step onto the shared perimeter walkways inside, and workshops, galleries, and offices remain distinct yet visible to one another—",
-        "zh": "步入室内的共享外廊，工作坊、展廊与办公室各守所需，却在视线中彼此看见——"
+        "end": 3.296,
+        "text": "Inside, visitors cross the ground-floor lobby",
+        "zh": "走进室内，访客穿过首层门厅，"
       },
       {
-        "start": 8.32,
-        "end": 14.957,
-        "text": "reviving, for a much wider community, Staff House’s original gift for unexpected cross-departmental encounter.",
-        "zh": "当年 Staff House 促成跨院系不期而遇的精神，如今向更广阔的人群重新敞开。"
+        "start": 3.296,
+        "end": 5.558,
+        "text": "straight into the UMIST heritage archive.",
+        "zh": "径直走进 UMIST 校史档案展。"
+      },
+      {
+        "start": 5.838,
+        "end": 9.071,
+        "text": "Upstairs, workshops fill the old concrete grid,",
+        "zh": "楼上，工作坊铺满原有的混凝土柱网，"
+      },
+      {
+        "start": 9.071,
+        "end": 12.094,
+        "text": "and galleries and lectures stay open to view.",
+        "zh": "展廊与讲堂向外敞开。"
+      },
+      {
+        "start": 12.374,
+        "end": 14.649,
+        "text": "Students spread across the commons.",
+        "zh": "学生散布在公共休息区里。"
+      },
+      {
+        "start": 15.629,
+        "end": 17.684,
+        "text": "Staff offices line the east side.",
+        "zh": "教职员办公室则沿东侧排开。"
+      },
+      {
+        "start": 18.564,
+        "end": 21.448,
+        "text": "The red stair and shared walkways tie it all together:",
+        "zh": "红色楼梯与共享外廊把这一切串联起来："
+      },
+      {
+        "start": 21.448,
+        "end": 24.328,
+        "text": "each space distinct, yet in sight of the rest,",
+        "zh": "每个空间各自独立，却彼此看得见，"
+      },
+      {
+        "start": 24.328,
+        "end": 28.412,
+        "text": "reviving its old gift for chance meetings, now for a wider community.",
+        "zh": "让这座楼当年促成跨院系不期而遇的精神，向更广阔的人群重新敞开。"
       }
     ],
     "pages": [
       {
-        "key": "R02-06",
-        "subject": "Workshop & studio · Exposed 10 ft concrete grid",
-        "image": "tour-v3/renders/INT-14.webp",
-        "offset": 0,
-        "renderSlot": "R02-06"
-      },
-      {
-        "key": "R02-04",
-        "subject": "Open lecture & student gallery",
-        "image": "tour-v3/renders/INT-13.webp",
-        "offset": 2.778,
-        "renderSlot": "R02-04"
-      },
-      {
-        "key": "R02-07",
-        "subject": "Eastern staff offices · Autumn view",
-        "image": "tour-v3/renders/INT-17.webp",
-        "offset": 5.556,
-        "renderSlot": "R02-07"
-      },
-      {
-        "key": "R02-02",
-        "subject": "Red sculptural student staircase",
-        "image": "tour-v3/renders/INT-03.webp",
-        "offset": 8.333,
-        "renderSlot": "R02-02"
-      },
-      {
-        "key": "R03-02",
-        "subject": "Cross-storey perimeter cavity stair",
-        "image": "tour-v3/renders/INT-18.webp",
-        "offset": 11.111,
-        "renderSlot": "R03-02"
-      },
-      {
-        "key": "R03-01",
-        "subject": "Red stairwell atrium & skylight",
-        "image": "tour-v3/renders/INT-02.webp",
-        "offset": 13.889,
-        "renderSlot": "R03-01"
-      },
-      {
         "key": "R02-01",
         "subject": "Ground-floor lobby & salvaged-window screen",
         "image": "tour-v3/renders/INT-01.webp",
-        "offset": 16.667,
+        "offset": 0,
         "renderSlot": "R02-01"
       },
       {
         "key": "R02-03",
         "subject": "UMIST heritage archive exhibition",
         "image": "tour-v3/renders/INT-11.webp",
-        "offset": 19.444,
+        "offset": 3.296,
         "renderSlot": "R02-03"
+      },
+      {
+        "key": "R02-06",
+        "subject": "Workshop & studio · Exposed 10 ft concrete grid",
+        "image": "tour-v3/renders/INT-14.webp",
+        "offset": 5.838,
+        "renderSlot": "R02-06"
+      },
+      {
+        "key": "R02-04",
+        "subject": "Open lecture & student gallery",
+        "image": "tour-v3/renders/INT-13.webp",
+        "offset": 9.071,
+        "renderSlot": "R02-04"
       },
       {
         "key": "R02-05",
         "subject": "Student commons & flexible tables",
         "image": "tour-v3/renders/INT-08.webp",
-        "offset": 22.222,
+        "offset": 12.374,
         "renderSlot": "R02-05"
+      },
+      {
+        "key": "R02-07",
+        "subject": "Eastern staff offices · Autumn view",
+        "image": "tour-v3/renders/INT-17.webp",
+        "offset": 15.629,
+        "renderSlot": "R02-07"
+      },
+      {
+        "key": "R02-02",
+        "subject": "Red sculptural student staircase",
+        "image": "tour-v3/renders/INT-03.webp",
+        "offset": 18.564,
+        "renderSlot": "R02-02"
+      },
+      {
+        "key": "R03-02",
+        "subject": "Red stair core · Looking down",
+        "image": "tour-v3/renders/INT-04.webp",
+        "offset": 21.448,
+        "renderSlot": "R03-02"
+      },
+      {
+        "key": "R03-01",
+        "subject": "Red stairwell atrium & skylight",
+        "image": "tour-v3/renders/INT-02.webp",
+        "offset": 24.328,
+        "renderSlot": "R03-01"
       }
     ]
   },
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 854.7406,
-    "end": 869.2406,
+    "start": 762.5984,
+    "end": 777.0984,
     "title": "Spatial Experience and Details",
     "cues": [
       {
         "start": 0.4,
-        "end": 4.556,
-        "text": "Across every scale, the building balances community with solitude:",
-        "zh": "在从宏观到微小的不同尺度间，建筑兼顾着群聚与独处："
+        "end": 4.521,
+        "text": "At every scale, the building holds both crowds and quiet.",
+        "zh": "在每一个尺度上，这座建筑都同时容纳着人群与安静。"
       },
       {
-        "start": 4.556,
-        "end": 7.426,
-        "text": "from collective gatherings in the two halls and roof garden,",
-        "zh": "大到两座厅堂与屋顶花园的集体活动，"
+        "start": 4.801,
+        "end": 7.605,
+        "text": "The atrium stair gathers people as they climb,",
+        "zh": "人们沿中庭楼梯拾级而上，在此相聚；"
       },
       {
-        "start": 7.426,
-        "end": 12.822,
-        "text": "right down to a single bay where one person can step off the route onto a quiet balcony.",
-        "zh": "小到单个柱跨外，容得下一个人暂时离开人流、静静眺望的小阳台。"
+        "start": 7.605,
+        "end": 10.363,
+        "text": "the café and shop open to the whole campus,",
+        "zh": "咖啡馆与小店向整个校园开放；"
+      },
+      {
+        "start": 10.363,
+        "end": 13.741,
+        "text": "yet a single ten-foot bay is enough for one person alone.",
+        "zh": "而一个十英尺的柱跨，就足以留给独处的一个人。"
       }
     ],
     "pages": [
       {
+        "key": "R03-06",
+        "subject": "Architectural physical model · Campus context",
+        "image": "tour-v3/renders/MOD-01.webp",
+        "offset": 0,
+        "renderSlot": "R03-06"
+      },
+      {
         "key": "R03-04",
         "subject": "Atrium heart & archive exhibition stair",
         "image": "tour-v3/renders/INT-10.webp",
-        "offset": 0,
+        "offset": 4.801,
         "renderSlot": "R03-04"
       },
       {
         "key": "R03-05",
         "subject": "Ground-floor café & campus shop",
         "image": "tour-v3/renders/INT-09.webp",
-        "offset": 3.625,
+        "offset": 7.605,
         "renderSlot": "R03-05"
-      },
-      {
-        "key": "R03-06",
-        "subject": "Architectural physical model · Campus context",
-        "image": "tour-v3/renders/MOD-01.webp",
-        "offset": 7.25,
-        "renderSlot": "R03-06"
       },
       {
         "key": "R03-03",
         "subject": "Quiet cantilevered perimeter viewing balcony",
         "image": "tour-v3/renders/INT-10B.webp",
-        "offset": 10.875,
+        "offset": 10.363,
         "renderSlot": "R03-03"
       }
     ]
@@ -2793,71 +3115,72 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 869.2406,
-    "end": 896.9624,
+    "start": 777.0984,
+    "end": 804.6731,
     "title": "Conclusion",
     "cues": [
       {
         "start": 0.4,
-        "end": 3.942,
-        "text": "So we return to the building hatched for demolition on Plot C.",
-        "zh": "由此，我们回到 C 地块拟拆图上的那同一栋楼。"
+        "end": 3.892,
+        "text": "So we return to the building marked for demolition on Plot C.",
+        "zh": "于是，我们回到 C 地块图纸上那栋被标注拆除的建筑。"
       },
       {
-        "start": 4.222,
-        "end": 8.035,
+        "start": 4.172,
+        "end": 8.004,
         "text": "As the Headquarters for the Preservation of the UMIST Campus,",
         "zh": "作为 UMIST 校园保护总部，"
       },
       {
-        "start": 8.035,
-        "end": 10.925,
-        "text": "Staff House does not merely exhibit the campus’s past—",
-        "zh": "Staff House 不只是陈列校园过去记忆的展盒，"
+        "start": 8.004,
+        "end": 10.751,
+        "text": "Staff House does not just display the campus’s past;",
+        "zh": "Staff House 不只是陈列校园的过去，"
       },
       {
-        "start": 10.925,
-        "end": 13.551,
-        "text": "it practises adaptive reuse every single day.",
-        "zh": "它本身就在日复一日地实践适应性再利用。"
+        "start": 10.751,
+        "end": 13.122,
+        "text": "it practises adaptive reuse every day.",
+        "zh": "它本身每天都在实践适应性再利用。"
       },
       {
-        "start": 13.831,
-        "end": 16.868,
-        "text": "From the culverted river’s garden curve and ten-foot concrete frame",
-        "zh": "从取意涵道截断曲线的花园、十英尺混凝土框架，"
+        "start": 13.402,
+        "end": 16.583,
+        "text": "From the retained ten-foot frame and its new outer bay",
+        "zh": "从保留下来的十英尺框架与新增的外扩跨，"
       },
       {
-        "start": 16.868,
-        "end": 20.419,
-        "text": "to a single salvaged window rearranged by students tomorrow,",
-        "zh": "到明天就能被学生亲手改换格局的一扇旧窗，"
+        "start": 16.583,
+        "end": 19.171,
+        "text": "to a salvaged window that students can move tomorrow,",
+        "zh": "到明天就能被学生亲手挪动的一扇旧窗，"
       },
       {
-        "start": 20.419,
-        "end": 24.128,
+        "start": 19.171,
+        "end": 22.831,
         "text": "preserving this building means preserving its capacity for change.",
-        "zh": "保护这栋建筑，正是为了留住它继续改变的能力。"
+        "zh": "保护这栋建筑，就是保护它继续改变的能力。"
       },
       {
-        "start": 24.407,
-        "end": 26.872,
+        "start": 23.11,
+        "end": 25.575,
         "text": "And that is where its next chapter begins.",
-        "zh": "它的下一段历史，便从这里开始。"
+        "zh": "它的下一章，就从这里开始。"
       }
     ],
     "pages": [
       {
         "key": "R04-01",
-        "subject": "Autumn dusk approach · High-tech outer bay",
-        "image": "tour-v3/renders/EXT-18.webp",
-        "offset": 0
+        "subject": "Sister Plot C · Illustrative Masterplan",
+        "image": "tour-v3/plates/c00-masterplan-plotc.webp",
+        "offset": 0,
+        "layout": "plate"
       },
       {
         "key": "R04-02",
         "subject": "Orthographic North Elevation · Retained frame & new outer bay",
         "image": "tour-v3/renders/EXT-25N.webp",
-        "offset": 4.222,
+        "offset": 4.172,
         "layout": "plate"
       },
       {
@@ -2865,27 +3188,27 @@ export const scenes = [
         "subject": "Orthographic South Elevation · Adaptive Reuse Everyday Practice",
         "image": "tour-v3/renders/EXT-25S.webp",
         "layout": "plate",
-        "offset": 8.035
+        "offset": 8.004
       },
       {
         "key": "R03-07",
         "subject": "High-tech steel-and-glass façade detail",
         "image": "tour-v3/renders/EXT-03.webp",
-        "offset": 13.831,
+        "offset": 13.402,
         "renderSlot": "R03-07"
       },
       {
         "key": "R03-08",
         "subject": "Movable salvaged-window modular partitions",
         "image": "tour-v3/renders/INT-12.webp",
-        "offset": 16.868,
+        "offset": 16.583,
         "renderSlot": "R03-08"
       },
       {
         "key": "R04-03",
         "subject": "Adaptive reuse proposal",
         "image": "tour-v3/plates/cam-BL04.webp",
-        "offset": 20.419,
+        "offset": 19.171,
         "motion": {
           "orbit": {
             "az": [

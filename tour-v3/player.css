@@ -209,3 +209,8 @@
   #drawings-detail figcaption{padding:8px;gap:6px}
   #drawings-detail strong{font-size:13px}
 }
+
+/* v11: the picture fills the frame — subtitles + voice carry the words (no title / meta panel, no dark scrim) */
+#tour .tour-meta,#tour #tour-title{display:none!important}
+#tour:has(#tour-plate:not([hidden])):before{display:none!important}
+#tour .tour-description:not(:has(#tour-game:not([hidden]))){visibility:hidden}

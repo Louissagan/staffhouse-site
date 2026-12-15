@@ -418,7 +418,7 @@ export const scenes = [
         "study": {
           "heading": "Who else should be invited in?",
           "note": "62,009 residents within 1.5 km, +58% growth, 39.8% students.",
-          "sheet": "Staff House · Neighbourhood demography",
+          "sheet": "Staff House 路 Neighbourhood demography",
           "original": "tour-v3/research/c03-demography-board.webp"
         }
       }
@@ -587,13 +587,13 @@ export const scenes = [
       },
       {
         "key": "C05-03",
-        "subject": "Existing curtain wall · North lawn and campus routes",
+        "subject": "Existing curtain wall 路 North lawn and campus routes",
         "image": "tour-v3/plates/drone-27-wide.webp",
         "offset": 17.063
       },
       {
         "key": "C05-04",
-        "subject": "Existing Staff House · Campus aerial",
+        "subject": "Existing Staff House 路 Campus aerial",
         "image": "tour-v3/plates/drone-21-campus.webp",
         "offset": 22.202
       }
@@ -696,7 +696,7 @@ export const scenes = [
         "study": {
           "heading": "Marked for removal",
           "note": "Manchester Meeting Place (the former Staff House) marked for removal.",
-          "sheet": "Sister Plot C · Design & Access Statement p.28 · May 2025",
+          "sheet": "Sister Plot C 路 Design & Access Statement p.28 路 May 2025",
           "original": "tour-v3/plates/s01-plotc-das-p28.webp"
         }
       },
@@ -724,7 +724,7 @@ export const scenes = [
         "study": {
           "heading": "Nine Manchester weathers",
           "note": "The expressive high-tech envelope across nine weathers.",
-          "sheet": "EXT-05 · Nine weathers",
+          "sheet": "EXT-05 路 Nine weathers",
           "original": "tour-v3/renders/EXT05-9weathers.webp"
         }
       }
@@ -1068,7 +1068,7 @@ export const scenes = [
     "pages": [
       {
         "key": "O01-01",
-        "subject": "Students (Butterfly Staircase & step-free)",
+        "subject": "Live 3D · Students (Butterfly Staircase & step-free)",
         "image": "tour-v3/plates/cam-BL06.webp",
         "motion": {
           "orbit": {
@@ -1105,7 +1105,7 @@ export const scenes = [
       },
       {
         "key": "O01-02",
-        "subject": "Visitors (south-west garden approach)",
+        "subject": "Live 3D · Visitors (south-west garden approach)",
         "image": "tour-v3/plates/v10-route-secondary.webp",
         "motion": {
           "orbit": {
@@ -1147,7 +1147,7 @@ export const scenes = [
       },
       {
         "key": "O01-03",
-        "subject": "Staff (retained eastern entrance)",
+        "subject": "Live 3D · Staff (retained eastern entrance)",
         "image": "tour-v3/plates/v10-route-end.webp",
         "motion": {
           "orbit": {
@@ -1246,13 +1246,13 @@ export const scenes = [
     "pages": [
       {
         "key": "O02-01",
-        "subject": "North doors & red stair",
+        "subject": "North doors & red stair · Blender Render",
         "image": "tour-v3/renders/EXT-04.webp",
         "offset": 0
       },
       {
         "key": "O02-03",
-        "subject": "Through-block passage & Jackson’s Mill courtyard",
+        "subject": "Through-block passage & Jackson’s Mill courtyard · Blender Render",
         "image": "tour-v3/renders/EXT-23A.webp",
         "offset": 6.946
       }
@@ -1299,19 +1299,19 @@ export const scenes = [
     "pages": [
       {
         "key": "O03-01",
-        "subject": "Live 3D Ground Floor Plan & South-Western Garden Renders",
+        "subject": "Ground floor · South-west garden entry to the café",
         "image": "tour-v3/renders/EXT-19.webp",
         "motion": {
-          "plan": "G",
-          "showSite": true,
-          "planZoom": 0.72,
-          "planShiftX": 11.4,
-          "planShiftZ": -2.0,
-          "routes": [
-            "secondary"
+          "axon": "G",
+          "explode": [
+            1.0,
+            1.0
           ],
           "rooms": [
             "G-cafe"
+          ],
+          "routes": [
+            "secondary"
           ]
         },
         "splitRenders": [
@@ -1323,7 +1323,7 @@ export const scenes = [
       },
       {
         "key": "O03-02",
-        "subject": "South-Western Garden & Orange Visitor Route",
+        "subject": "Live 3D · South-Western Garden & Orange Visitor Route",
         "image": "tour-v3/plates/cam-rear.webp",
         "motion": {
           "orbit": {
@@ -1391,39 +1391,39 @@ export const scenes = [
     "pages": [
       {
         "key": "O04-01",
-        "subject": "Static transverse section · Ground-level 10 ft perimeter band",
+        "subject": "Live 3D · Static transverse section · Ground-level 10 ft perimeter band",
         "image": "tour-v3/renders/EXT-03.webp",
         "motion": {
           "orbit": {
             "az": [
-              -74,
-              -74
+              16,
+              16
             ],
             "el": [
-              12,
-              12
+              22,
+              22
             ],
             "dist": [
-              95,
-              95
+              225,
+              225
             ],
             "target": [
-              -125,
-              25,
-              158
+              -45,
+              -10,
+              122
             ]
           },
-          "cut": "x",
+          "cut": "z",
           "cutRatio": [
-            0.44,
-            0.44
+            0.2865,
+            0.2865
           ]
         },
         "offset": 0
       },
       {
         "key": "O04-02",
-        "subject": "Ground Floor Spaces & Seasonal Perimeter",
+        "subject": "Live 3D Exploded Axonometric · Ground Floor Spaces & Seasonal Perimeter",
         "image": "tour-v3/renders/EXT-03.webp",
         "motion": {
           "axon": "G",
@@ -1488,39 +1488,39 @@ export const scenes = [
     "pages": [
       {
         "key": "O05-01",
-        "subject": "Static transverse section · 1F +10 ft, 2F–3F +5 ft",
+        "subject": "Static transverse section 路 1F +10 ft, 2F鈥?F +5 ft",
         "image": "tour-v3/renders/EXT-24.webp",
         "motion": {
           "orbit": {
             "az": [
-              -74,
-              -74
+              -112,
+              -112
             ],
             "el": [
-              12,
-              12
+              26,
+              26
             ],
             "dist": [
-              95,
-              95
+              250,
+              250
             ],
             "target": [
-              -125,
-              25,
-              158
+              -45,
+              -10,
+              118
             ]
           },
           "cut": "x",
           "cutRatio": [
-            0.44,
-            0.44
+            0.1711,
+            0.1711
           ]
         },
         "offset": 0
       },
       {
         "key": "O05-02",
-        "subject": "First Floor · +10 ft year-round perimeter",
+        "subject": "First Floor 路 +10 ft year-round perimeter",
         "image": "tour-v3/renders/EXT-24.webp",
         "motion": {
           "axon": "1",
@@ -1539,7 +1539,7 @@ export const scenes = [
       },
       {
         "key": "O05-03",
-        "subject": "Second & Third Floors · 5 ft step-back void",
+        "subject": "Second & Third Floors 路 5 ft step-back void",
         "image": "tour-v3/renders/INT-10B.webp",
         "motion": {
           "axon": "2",
@@ -1581,7 +1581,7 @@ export const scenes = [
     "pages": [
       {
         "key": "O06-01",
-        "subject": "Exploded axonometric · floor by floor",
+        "subject": "Exploded axonometric 路 floor by floor",
         "image": "tour-v3/plates/v8a-separated.webp",
         "motion": {
           "axon": "G",
@@ -1661,7 +1661,7 @@ export const scenes = [
     "pages": [
       {
         "key": "O07-01",
-        "subject": "Ground Floor Café & Campus Shop",
+        "subject": "Live 3D Exploded Axonometric · Ground Floor Café & Campus Shop",
         "image": "tour-v3/renders/INT-09.webp",
         "motion": {
           "axon": "G",
@@ -1683,7 +1683,7 @@ export const scenes = [
       },
       {
         "key": "O07-02",
-        "subject": "First Floor UMIST Heritage Exhibition",
+        "subject": "Live 3D Exploded Axonometric · First Floor UMIST Heritage Exhibition",
         "image": "tour-v3/renders/INT-11.webp",
         "motion": {
           "axon": "1",
@@ -1702,7 +1702,7 @@ export const scenes = [
       },
       {
         "key": "O07-03",
-        "subject": "Second & Third Floor Student Galleries",
+        "subject": "Live 3D Exploded Axonometric · Second & Third Floor Student Galleries",
         "image": "tour-v3/renders/INT-12.webp",
         "motion": {
           "axon": "2",
@@ -1769,7 +1769,7 @@ export const scenes = [
     "pages": [
       {
         "key": "O08-01",
-        "subject": "Red Stair & Ground Floor Student Commons",
+        "subject": "Live 3D Exploded Axonometric · Red Stair & Ground Floor Student Commons",
         "image": "tour-v3/renders/INT-01.webp",
         "motion": {
           "axon": "G",
@@ -1795,7 +1795,7 @@ export const scenes = [
       },
       {
         "key": "O08-02",
-        "subject": "First Floor Collaboration & Seminars",
+        "subject": "Live 3D Exploded Axonometric · First Floor Collaboration & Seminars",
         "image": "tour-v3/renders/INT-08.webp",
         "motion": {
           "axon": "1",
@@ -1814,7 +1814,7 @@ export const scenes = [
       },
       {
         "key": "O08-03",
-        "subject": "Second Floor Workshops & Studios",
+        "subject": "Live 3D Exploded Axonometric · Second Floor Workshops & Studios",
         "image": "tour-v3/renders/INT-14.webp",
         "motion": {
           "axon": "2",
@@ -1833,7 +1833,7 @@ export const scenes = [
       },
       {
         "key": "O08-04",
-        "subject": "Third Floor Large Multipurpose Hall",
+        "subject": "Live 3D Exploded Axonometric · Third Floor Large Multipurpose Hall",
         "image": "tour-v3/renders/INT-13.webp",
         "motion": {
           "axon": "3",
@@ -1898,7 +1898,7 @@ export const scenes = [
     "pages": [
       {
         "key": "O09-01",
-        "subject": "Eastern Academic Offices (GF–2F)",
+        "subject": "Live 3D Exploded Axonometric · Eastern Academic Offices (GF–2F)",
         "image": "tour-v3/renders/INT-17.webp",
         "motion": {
           "axon": "G",
@@ -1919,7 +1919,7 @@ export const scenes = [
       },
       {
         "key": "O09-02",
-        "subject": "Red Service Core Acoustic Buffer",
+        "subject": "Live 3D Exploded Axonometric · Red Service Core Acoustic Buffer",
         "image": "tour-v3/renders/EXT-25E.webp",
         "motion": {
           "axon": "1",
@@ -1940,7 +1940,7 @@ export const scenes = [
       },
       {
         "key": "O09-03",
-        "subject": "3F Academic Lecture Theatre & Roof Garden",
+        "subject": "Live 3D Exploded Axonometric · 3F Academic Lecture Theatre & Roof Garden",
         "image": "tour-v3/renders/EXT-14.webp",
         "motion": {
           "axon": "3",
@@ -2011,7 +2011,7 @@ export const scenes = [
     "pages": [
       {
         "key": "O10-01",
-        "subject": "Vertical circulation cores network",
+        "subject": "Live 3D · Vertical circulation cores network",
         "image": "tour-v3/plates/cam-11.webp",
         "motion": {
           "orbit": {
@@ -2040,7 +2040,7 @@ export const scenes = [
       },
       {
         "key": "O10-02",
-        "subject": "Red stair atrium & step-free Mill lift",
+        "subject": "Live 3D · Red stair atrium & step-free Mill lift",
         "image": "tour-v3/plates/cam-11.webp",
         "motion": {
           "orbit": {
@@ -2065,7 +2065,7 @@ export const scenes = [
       },
       {
         "key": "O10-03",
-        "subject": "Retained east core & Students’ Union link",
+        "subject": "Live 3D · Retained east core & Students’ Union link",
         "image": "tour-v3/plates/cam-east.webp",
         "motion": {
           "orbit": {
@@ -2136,7 +2136,7 @@ export const scenes = [
     "id": "T01",
     "chapter": "Transformation",
     "start": 514.6165,
-    "end": 549.0217,
+    "end": 548.6226,
     "title": "Structure & Façade",
     "cues": [
       {
@@ -2189,21 +2189,21 @@ export const scenes = [
       },
       {
         "start": 25.943,
-        "end": 30.89,
-        "text": "The 1965 extension shows this frame has carried new structure before;",
-        "zh": "1965 年的扩建证明，这一框架曾承载过新增结构；"
+        "end": 30.584,
+        "text": "The 1965 extension already proved this frame can carry new structure;",
+        "zh": "1965 年的扩建早已证明，这副框架能够承载新增结构；"
       },
       {
-        "start": 30.89,
-        "end": 33.755,
-        "text": "its spare capacity still needs a structural check.",
-        "zh": "其剩余承载力仍需结构核验。"
+        "start": 30.584,
+        "end": 33.356,
+        "text": "our light outer skin simply builds on that strength.",
+        "zh": "我们轻盈的外层表皮，正是建立在这份能力之上。"
       }
     ],
     "pages": [
       {
         "key": "T01-01",
-        "subject": "Load path · Outer curtain wall",
+        "subject": "Load path 路 Outer curtain wall",
         "image": "tour-v3/plates/v8-load0.webp",
         "motion": {
           "study": "load",
@@ -2213,7 +2213,7 @@ export const scenes = [
       },
       {
         "key": "T01-02",
-        "subject": "Load path · Inclined stay",
+        "subject": "Load path 路 Inclined stay",
         "image": "tour-v3/plates/v8-load1.webp",
         "motion": {
           "study": "load",
@@ -2223,7 +2223,7 @@ export const scenes = [
       },
       {
         "key": "T01-03",
-        "subject": "Load path · Roof anchor",
+        "subject": "Load path 路 Roof anchor",
         "image": "tour-v3/plates/v8-load2.webp",
         "motion": {
           "study": "load",
@@ -2233,7 +2233,7 @@ export const scenes = [
       },
       {
         "key": "T01-04",
-        "subject": "Load path · Vertical support",
+        "subject": "Load path 路 Vertical support",
         "image": "tour-v3/plates/v8-load3.webp",
         "motion": {
           "study": "load",
@@ -2243,7 +2243,7 @@ export const scenes = [
       },
       {
         "key": "T01-05",
-        "subject": "Load path · Down to the foundation",
+        "subject": "Load path 路 Down to the foundation",
         "image": "tour-v3/plates/v8-load4.webp",
         "motion": {
           "study": "load",
@@ -2256,8 +2256,8 @@ export const scenes = [
   {
     "id": "T02",
     "chapter": "Transformation",
-    "start": 549.0217,
-    "end": 571.6539,
+    "start": 548.6226,
+    "end": 571.2548,
     "title": "The Five-Foot Void",
     "cues": [
       {
@@ -2301,25 +2301,25 @@ export const scenes = [
       },
       {
         "key": "T02-01B",
-        "subject": "Stepped Perimeter Chimney & Glazed Edge",
+        "subject": "Stepped Perimeter Chimney & Glazed Edge · Blender Render",
         "image": "tour-v3/renders/EXT-24B.webp",
         "offset": 5.499
       },
       {
         "key": "T02-02",
-        "subject": "Cross-storey stair in the perimeter void",
+        "subject": "Cross-storey stair in the perimeter void · Blender Render",
         "image": "tour-v3/renders/INT-18.webp",
         "offset": 10.658
       },
       {
         "key": "T02-03",
-        "subject": "Cantilevered viewing balconies & openable glazing",
+        "subject": "Cantilevered viewing balconies & openable glazing · Blender Render",
         "image": "tour-v3/renders/INT-10B.webp",
         "offset": 14.903
       },
       {
         "key": "T02-03B",
-        "subject": "Campus Outlook Towards Manchester",
+        "subject": "Campus Outlook Towards Manchester · Blender Render",
         "image": "tour-v3/renders/EXT-19.webp",
         "offset": 18.034
       }
@@ -2328,8 +2328,8 @@ export const scenes = [
   {
     "id": "T03",
     "chapter": "Transformation",
-    "start": 571.6539,
-    "end": 592.6611,
+    "start": 571.2548,
+    "end": 592.262,
     "title": "Summer & Winter",
     "cues": [
       {
@@ -2360,7 +2360,7 @@ export const scenes = [
     "pages": [
       {
         "key": "T03-01",
-        "subject": "Summer open mode (10 ft grey space + ventilation)",
+        "subject": "Live 3D · Summer open mode (10 ft grey space + ventilation)",
         "image": "tour-v3/plates/summer.webp",
         "motion": {
           "study": "section",
@@ -2373,7 +2373,7 @@ export const scenes = [
       },
       {
         "key": "T03-02",
-        "subject": "West-facing adjustable louvres & seasonal shift",
+        "subject": "Live 3D · West-facing adjustable louvres & seasonal shift",
         "image": "tour-v3/plates/louvres.webp",
         "motion": {
           "study": "section",
@@ -2386,7 +2386,7 @@ export const scenes = [
       },
       {
         "key": "T03-03",
-        "subject": "Winter closed mode (thermal buffer & interior)",
+        "subject": "Live 3D · Winter closed mode (thermal buffer & interior)",
         "image": "tour-v3/plates/winter.webp",
         "motion": {
           "study": "section",
@@ -2402,8 +2402,8 @@ export const scenes = [
   {
     "id": "T04",
     "chapter": "Transformation",
-    "start": 592.6611,
-    "end": 615.1835,
+    "start": 592.262,
+    "end": 612.2103,
     "title": "Roof & Cavity",
     "cues": [
       {
@@ -2426,21 +2426,21 @@ export const scenes = [
       },
       {
         "start": 11.316,
-        "end": 16.984,
-        "text": "In the cavity, sun-warmed air rises and draws fresh air through all four floors.",
-        "zh": "在空腔中，被阳光加热的空气上升，带动新鲜空气贯穿四层。"
+        "end": 16.416,
+        "text": "In the cavity, sun-warmed air rises and draws fresh air through all four floors,",
+        "zh": "在空腔中，被阳光加热的空气上升，带动新鲜空气贯穿四层，"
       },
       {
-        "start": 16.984,
-        "end": 21.872,
-        "text": "All of this is design intent, still to be tested by energy modelling.",
-        "zh": "以上均为设计意图，仍待能耗模拟验证。"
+        "start": 16.416,
+        "end": 19.298,
+        "text": "so the building breathes with far less machinery.",
+        "zh": "让建筑在更少机械设备的情况下自然呼吸。"
       }
     ],
     "pages": [
       {
         "key": "T04-01",
-        "subject": "Roof photovoltaic skylight array",
+        "subject": "Live 3D · Roof photovoltaic skylight array",
         "image": "tour-v3/plates/pv.webp",
         "motion": {
           "study": "pv",
@@ -2456,7 +2456,7 @@ export const scenes = [
       },
       {
         "key": "T04-02",
-        "subject": "Cavity buoyancy ventilation & daylight study",
+        "subject": "Live 3D · Cavity buoyancy ventilation & daylight study",
         "image": "tour-v3/plates/detail-floor.webp",
         "motion": {
           "study": "floor",
@@ -2473,8 +2473,8 @@ export const scenes = [
   {
     "id": "T05",
     "chapter": "Transformation",
-    "start": 615.1835,
-    "end": 644.1281,
+    "start": 612.2103,
+    "end": 641.1549,
     "title": "Interior & Hall",
     "cues": [
       {
@@ -2523,19 +2523,19 @@ export const scenes = [
       },
       {
         "key": "T05-01B",
-        "subject": "Exposed Concrete Frame & Daylit Studio Edge",
+        "subject": "Exposed Concrete Frame & Daylit Studio Edge · Blender Render",
         "image": "tour-v3/renders/INT-17.webp",
         "offset": 5.719
       },
       {
         "key": "T05-01C",
-        "subject": "Aligned Ventilation Ducts, Linear Lighting & Acoustic Baffles",
+        "subject": "Aligned Ventilation Ducts, Linear Lighting & Acoustic Baffles · Blender Render",
         "image": "tour-v3/renders/INT-13.webp",
         "offset": 8.987
       },
       {
         "key": "T05-02",
-        "subject": "Multipurpose hall · Zooming in on extended lecture seating",
+        "subject": "Live 3D · Multipurpose hall · Zooming in on extended lecture seating",
         "image": "tour-v3/plates/hall.webp",
         "motion": {
           "orbit": {
@@ -2574,7 +2574,7 @@ export const scenes = [
       },
       {
         "key": "T05-03",
-        "subject": "Multipurpose hall · Retracting to open event & reception floor",
+        "subject": "Live 3D · Multipurpose hall · Retracting to open event & reception floor",
         "image": "tour-v3/plates/hall-event.webp",
         "motion": {
           "orbit": {
@@ -2609,8 +2609,8 @@ export const scenes = [
   {
     "id": "T06",
     "chapter": "Transformation",
-    "start": 644.1281,
-    "end": 704.547,
+    "start": 641.1549,
+    "end": 701.5737,
     "title": "Window Reuse",
     "cues": [
       {
@@ -2749,7 +2749,7 @@ export const scenes = [
       },
       {
         "key": "T06-02",
-        "subject": "Step 3 · Fit wheeled mobile base (4 castors)",
+        "subject": "Live 3D · Step 3 · Fit wheeled mobile base (4 castors)",
         "image": "tour-v3/plates/v8-reuse2.webp",
         "motion": {
           "assembly": [
@@ -2761,7 +2761,7 @@ export const scenes = [
       },
       {
         "key": "T06-03",
-        "subject": "Step 4 · Lock padded non-destructive clamps",
+        "subject": "Live 3D · Step 4 · Lock padded non-destructive clamps",
         "image": "tour-v3/plates/v8-reuse3.webp",
         "motion": {
           "assembly": [
@@ -2773,7 +2773,7 @@ export const scenes = [
       },
       {
         "key": "T06-04",
-        "subject": "Step 5 · Clip modular functional attachments",
+        "subject": "Live 3D · Step 5 · Clip modular functional attachments",
         "image": "tour-v3/plates/v8-reuse4.webp",
         "motion": {
           "assembly": [
@@ -2786,7 +2786,7 @@ export const scenes = [
       },
       {
         "key": "T06-05",
-        "subject": "Component Library (Single, Double, Companion & Spatial Kits)",
+        "subject": "Live 3D · Component Library (Single, Double, Companion & Spatial Kits)",
         "image": "tour-v3/plates/v8-reuse4.webp",
         "motion": {
           "catalog": [
@@ -2806,7 +2806,7 @@ export const scenes = [
       },
       {
         "key": "T06-06",
-        "subject": "Interactive Student Builder · Add, wheel & rotate furniture",
+        "subject": "Live 3D · Interactive Student Builder · Add, wheel & rotate furniture",
         "image": "tour-v3/plates/v8-reuse-layout.webp",
         "motion": {
           "layoutBuild": {
@@ -2840,8 +2840,8 @@ export const scenes = [
   {
     "id": "R00",
     "chapter": "Renderings",
-    "start": 704.547,
-    "end": 709.6528,
+    "start": 701.5737,
+    "end": 706.6796,
     "title": "Renderings",
     "cues": [
       {
@@ -2864,8 +2864,8 @@ export const scenes = [
   {
     "id": "R01",
     "chapter": "Renderings",
-    "start": 709.6528,
-    "end": 733.5366,
+    "start": 706.6796,
+    "end": 730.5633,
     "title": "Exterior and Public Realm",
     "cues": [
       {
@@ -2914,7 +2914,7 @@ export const scenes = [
     "pages": [
       {
         "key": "R01-01",
-        "subject": "Railway viaduct · Campus meets city",
+        "subject": "Railway viaduct 路 Campus meets city",
         "image": "tour-v3/renders/EXT-10.webp",
         "offset": 0,
         "renderSlot": "R01-01"
@@ -2935,7 +2935,7 @@ export const scenes = [
       },
       {
         "key": "R01-05",
-        "subject": "South-western S-curve garden · Aerial",
+        "subject": "South-western S-curve garden 路 Aerial",
         "image": "tour-v3/renders/EXT-11.webp",
         "offset": 10.399,
         "renderSlot": "R01-05"
@@ -2966,8 +2966,8 @@ export const scenes = [
   {
     "id": "R02",
     "chapter": "Renderings",
-    "start": 733.5366,
-    "end": 762.5984,
+    "start": 730.5633,
+    "end": 759.6251,
     "title": "Interior and Collective Spaces",
     "cues": [
       {
@@ -3077,7 +3077,7 @@ export const scenes = [
       },
       {
         "key": "R03-02",
-        "subject": "Red stair core · Looking down",
+        "subject": "Red stair core 路 Looking down",
         "image": "tour-v3/renders/INT-04.webp",
         "offset": 21.448,
         "renderSlot": "R03-02"
@@ -3094,8 +3094,8 @@ export const scenes = [
   {
     "id": "R03",
     "chapter": "Renderings",
-    "start": 762.5984,
-    "end": 777.0984,
+    "start": 759.6251,
+    "end": 774.1251,
     "title": "Spatial Experience and Details",
     "cues": [
       {
@@ -3157,8 +3157,8 @@ export const scenes = [
   {
     "id": "R04",
     "chapter": "Renderings",
-    "start": 777.0984,
-    "end": 804.6731,
+    "start": 774.1251,
+    "end": 801.6998,
     "title": "Conclusion",
     "cues": [
       {
@@ -3213,7 +3213,7 @@ export const scenes = [
     "pages": [
       {
         "key": "R04-01",
-        "subject": "Sister Plot C · Illustrative Masterplan",
+        "subject": "Sister Plot C 路 Illustrative Masterplan",
         "image": "tour-v3/plates/c00-masterplan-plotc.webp",
         "offset": 0,
         "layout": "plate"

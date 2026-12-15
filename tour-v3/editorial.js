@@ -1,5 +1,5 @@
 const steps = [
-  ["Collection", "Read the campus, the archive and the existing building."],
+  ["Collection", "Read the brief, the campus, the archive and the existing building."],
   ["Selection", "Decide what to retain and where change can begin."],
   ["Organisation", "Arrange the routes, rooms and spaces between them."],
   ["Transformation", "Develop the frame, envelope and recovered components."],
@@ -15,6 +15,25 @@ function element(tag, className, text) {
 function ramp(t,a,b) {
   const p = Math.max(0,Math.min(1,(t-a)/(b-a)));
   return p*p*(3-2*p);
+}
+// Cue anchors. `key` is a cue index or a RegExp matched against the cue's English text.
+// cueT returns the ABSOLUTE tour time of that cue at fraction f of its duration, so every
+// annotation stays locked to the voice whenever the narration is rebuilt.
+function cueIndex(page,key){
+  const cues=page.scene.cues||[];
+  if(typeof key==="number")return key>=0&&key<cues.length?key:-1;
+  return cues.findIndex(c=>key.test(c.text));
+}
+function cueT(page,key,f=0,fallback){
+  const i=cueIndex(page,key);
+  if(i<0)return fallback??page.at;
+  const c=page.scene.cues[i];
+  return page.scene.start+c.start+f*(c.end-c.start);
+}
+// ramp between two cue anchors given as [key,f] pairs (reduced motion -> step at the start anchor)
+function cueRamp(page,time,reduced,a,b){
+  const ta=cueT(page,a[0],a[1]), tb=cueT(page,b[0],b[1]);
+  return reduced?Number(time>=ta):ramp(time,ta,Math.max(ta+.05,tb));
 }
 function heading(word) {
   const line = element("div","chapter-word");
@@ -71,19 +90,22 @@ export function createEditorialStage(tour) {
     {left:"89.40%",top:"15%",width:"13%",height:"16.3%"},
   ].map(st=>{const m=element("div","brief-mask");Object.assign(m.style,st);return m;});
   const briefBox=element("div","brief-focus-box");
-  // Strictly left-to-right red underlines anchored directly in Page 2 % coordinates,
-  // timed relative to C01-02 start (page.at) so C01-01 edits never shift marks!
+  // Strictly left-to-right red underlines anchored directly in Page 2 % coordinates
+  // (word extents measured from the ink of brief-official-2.webp so every mark covers whole words),
+  // timed by CUE anchors [cue text RegExp, fraction] so script rewrites never shift them.
+  const Q_HQ=/define the headquarters/, Q_EXP=/experience as post-?graduate/, Q_LIST=/seminar spaces/, Q_EXH=/exhibition space/, Q_SHARE=/sharing the same/;
   const briefMarks=[
-    {x:54.27,y:17.87,w:32.55,h:1.94,a:2.0,b:3.3},
-    {x:13.18,y:19.81,w:12.11,h:1.94,a:3.3,b:4.0},
-    {x:69.97,y:21.75,w:16.85,h:1.94,a:6.8,b:7.7},
-    {x:13.18,y:23.72,w:20.20,h:1.94,a:7.7,b:8.5},
-    {x:34.45,y:23.72,w:12.29,h:1.94,a:8.6,b:9.5},
-    {x:47.81,y:23.72,w:5.25,h:1.94,a:9.6,b:10.3},
-    {x:54.12,y:23.72,w:9.60,h:1.94,a:10.4,b:11.6},
-    {x:64.79,y:23.72,w:20.02,h:1.94,a:11.8,b:13.0},
-    {x:13.18,y:25.66,w:8.51,h:1.94,a:13.1,b:14.0},
-    {x:31.67,y:29.53,w:42.11,h:1.94,a:14.5,b:17.3},
+    {x:54.27,y:17.87,w:32.55,h:1.94,a:[Q_HQ,.62],b:[Q_HQ,.88]},     // Headquarters for the Preservation of the
+    {x:13.18,y:19.81,w:12.52,h:1.94,a:[Q_HQ,.88],b:[Q_HQ,1]},       // UMIST Campus.
+    {x:13.18,y:21.75,w:33.90,h:1.94,a:[Q_EXP,.08],b:[Q_EXP,.95]},   // your experience as post-graduate students
+    {x:80.45,y:21.75,w:6.40,h:1.94,a:[Q_LIST,0],b:[Q_LIST,.17]},    // lectures
+    {x:13.18,y:23.72,w:20.67,h:1.94,a:[Q_LIST,.12],b:[Q_LIST,.36]}, // to relatively small cohort,
+    {x:34.45,y:23.72,w:12.75,h:1.94,a:[Q_LIST,.37],b:[Q_LIST,.60]}, // seminar spaces,
+    {x:47.80,y:23.72,w:5.70,h:1.94,a:[Q_LIST,.62],b:[Q_LIST,.75]},  // offices,
+    {x:54.10,y:23.72,w:10.05,h:1.94,a:[Q_LIST,.77],b:[Q_LIST,1]},   // a small café,
+    {x:64.80,y:23.72,w:20.45,h:1.94,a:[Q_EXH,0],b:[Q_EXH,.48]},     // a space for an exhibition,
+    {x:13.18,y:25.66,w:8.92,h:1.94,a:[Q_EXH,.55],b:[Q_EXH,1]},      // small shop,
+    {x:31.67,y:29.53,w:42.11,h:1.94,a:[Q_SHARE,.12],b:[Q_SHARE,1]}, // some of these activities can occupy the same spaces.
   ].map(m=>{
     const el=element("div","brief-hl");
     el.style.left=m.x+"%";
@@ -102,21 +124,36 @@ export function createEditorialStage(tour) {
   const colPhoto=element("img","");colPhoto.src="tour-v3/plates/drone-24-columns.webp";colPhoto.alt="Ground-floor circular colonnade shifting into upper rectangular pier";
   const colDiag=element("img","");colDiag.src="tour-v3/research/figure-34-print.webp";colDiag.alt="Circular to rectangular column transition diagram";
   const NS="http://www.w3.org/2000/svg";
+  // ---- shared helper: a dashed outline that DRAWS on (mask stroke animated via pathLength=100) ----
+  let maskSeq=0;
+  const drawnDash=(tag,attrs,{stroke="#c83520",sw=6,dash="16 10",fill=null}={})=>{
+    const id="edm"+(++maskSeq);
+    const a=Object.entries(attrs).map(([k,v])=>`${k}="${v}"`).join(" ");
+    const fillEl=fill?`<${tag} ${a} class="edm-fill" fill="${stroke}" fill-opacity="${fill}" stroke="none" opacity="0"/>`:"";
+    return `${fillEl}<mask id="${id}" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="10000" height="10000"><${tag} ${a} class="edm-m" fill="none" stroke="#fff" stroke-width="${sw+16}" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/></mask><${tag} ${a} fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-dasharray="${dash}" stroke-linecap="round" mask="url(#${id})"/>`;
+  };
+  // set the draw progress of the n-th drawnDash inside a <g>
+  const setDash=(g,p)=>{
+    const m=g.querySelector(".edm-m"); if(m)m.style.strokeDashoffset=String(100*(1-p));
+    const f=g.querySelector(".edm-fill"); if(f)f.style.opacity=String(p);
+    g.style.opacity=p>.005?"1":"0";
+  };
+
   const colSvg=document.createElementNS(NS,"svg");
   colSvg.setAttribute("viewBox","0 0 1501 1019");
   colSvg.setAttribute("preserveAspectRatio","xMidYMid meet");
   colSvg.innerHTML=`<defs><marker id="col-arr" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1.5 L10.5,6 L1,10.5 L3.4,6 Z" fill="#c83520"/></marker></defs>
     <path id="col-line-l" fill="none" stroke="#c83520" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#col-arr)"/>
     <path id="col-line-r" fill="none" stroke="#c83520" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#col-arr)"/>
-    <g id="col-tags" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" letter-spacing="2.2">
-      <rect x="514" y="64" width="316" height="44" rx="5" fill="#181816" fill-opacity=".86"/>
-      <text x="672" y="94" text-anchor="middle" fill="#ffffff">RECTANGULAR ABOVE</text>
-      <rect x="514" y="654" width="268" height="44" rx="5" fill="#c83520" fill-opacity=".92"/>
-      <text x="648" y="684" text-anchor="middle" fill="#ffffff">CIRCULAR BELOW</text>
+    <g font-family="Inter,Arial,sans-serif" font-weight="700" font-size="24" letter-spacing="2.2">
+      <g id="col-tag-rect" opacity="0"><rect x="514" y="64" width="316" height="44" rx="5" fill="#181816" fill-opacity=".86"/>
+      <text x="672" y="94" text-anchor="middle" fill="#ffffff">RECTANGULAR ABOVE</text></g>
+      <g id="col-tag-circ" opacity="0"><rect x="514" y="654" width="268" height="44" rx="5" fill="#c83520" fill-opacity=".92"/>
+      <text x="648" y="684" text-anchor="middle" fill="#ffffff">CIRCULAR BELOW</text></g>
     </g>`;
   const colLineL=colSvg.querySelector("#col-line-l");
   const colLineR=colSvg.querySelector("#col-line-r");
-  const colTags=colSvg.querySelector("#col-tags");
+  const colTagRect=colSvg.querySelector("#col-tag-rect"), colTagCirc=colSvg.querySelector("#col-tag-circ");
   colStage.append(colPhoto,colDiag,colSvg);
 
   // C02-01 Urban context: Piccadilly Station dashed box + link -> MSA (our school) dashed box + link to Staff House
@@ -145,8 +182,8 @@ export function createEditorialStage(tour) {
     <path id="urb-msa-line" d="M 412 642 L 609 459" fill="none" stroke="#c83520" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="282" stroke-dashoffset="282"/>
     <polygon id="urb-msa-head" points="0,0 -22,-10 -16,0 -22,10" fill="#c83520" transform="translate(618,450) rotate(-43)" opacity="0"/>
     <g id="urb-msa-tag" opacity="0">
-      <rect x="70" y="654" width="248" height="40" rx="5" fill="#181816"/>
-      <text x="194" y="681" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="1.2">MSA · OUR SCHOOL</text>
+      <rect x="124" y="654" width="160" height="40" rx="5" fill="#181816"/>
+      <text x="204" y="681" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="1.2">OUR SCHOOL</text>
     </g>
     <!-- Staff House site anchor pulse -->
     <circle id="urb-site-ring" cx="628" cy="439" r="26" fill="none" stroke="#c83520" stroke-width="5" opacity="0"/>
@@ -342,6 +379,11 @@ export function createEditorialStage(tour) {
     <path id="med-blue" d="${blueD}" fill="none" stroke="#1d82eb" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
     <path id="med-mag-glow" d="${magD}" fill="none" stroke="#e11d74" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
     <path id="med-mag" d="${magD}" fill="none" stroke="#d81b76" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="med-bend" opacity="0">
+      ${drawnDash("circle",{cx:0,cy:0,r:46},{sw:5,dash:"12 8"})}
+      <g id="med-bend-tag" opacity="0"><rect x="-78" y="-86" width="156" height="26" rx="4" fill="#c83520"/>
+      <text x="0" y="-68" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="13" letter-spacing=".8" fill="#ffffff">CUT-OFF BEND</text></g>
+    </g>
     <g id="med-site" opacity="0">
       <circle cx="305" cy="395" r="8.5" fill="#c83520" stroke="#ffffff" stroke-width="2.5"/>
       <rect x="136" y="381" width="154" height="28" rx="4" fill="#181816" fill-opacity=".90"/>
@@ -366,6 +408,8 @@ export function createEditorialStage(tour) {
   const medLegBlue=medSvg.querySelector("#med-leg-blue");
   const medLegStrike=medSvg.querySelector("#med-leg-strike");
   const medLegMag=medSvg.querySelector("#med-leg-mag");
+  const medBend=medSvg.querySelector("#med-bend"), medBendTag=medSvg.querySelector("#med-bend-tag");
+  let medBendPlaced=false;
   medStage.append(medImg,medSvg);
 
   // O01-01 BIG-style animated isometric diagram: Single L-shaped massing -> 3 vertical slices -> 3 vertical boxes + sandwiched Circulation & Service Cores
@@ -416,7 +460,7 @@ export function createEditorialStage(tour) {
     {id:"z-core-serv", x0:12.0,x1:13.4,y0:0,y1:3.6,z0:0,z1:4.0, top:"#df4b36",l:"#c83520",r:"#9f2716", dx:-20,dy:-10},
     {id:"z-student",   x0:4.2,x1:12.0,y0:0,y1:3.6,z0:0,z1:4.0, top:"#3b7ac4",l:"#1e5aa8",r:"#14417d", dx:0,dy:0},
     {id:"z-visitor",   x0:0,x1:4.2,y0:3.6,y1:9.0,z0:0,z1:4.0, top:"#ea8644",l:"#d96b27",r:"#b35217", dx:74,dy:-14},
-    {id:"z-core-main", x0:0,x1:4.2,y0:0,y1:3.6,z0:0,z1:4.0, top:"#df4b36",l:"#c83520",r:"#9f2716", dx:26,dy:13},
+    {id:"z-core-main", x0:0,x1:4.2,y0:0,y1:3.6,z0:0,z1:4.0, top:"#55554f",l:"#3a3a38",r:"#2a2a28", dx:26,dy:13},
   ];
   const zBlocksHtml=zSpecs.map(b=>`
     <g id="${b.id}">
@@ -452,50 +496,60 @@ export function createEditorialStage(tour) {
     <g id="z-cut-1" opacity="0">${c1Html}</g>
     <g id="z-cut-2" opacity="0">${c2Html}</g>
     <g id="z-cut-3" opacity="0">${c3Html}</g>
-    <g id="z-callouts" opacity="0" font-family="Inter,Arial,sans-serif">
+    <g id="z-callouts" font-family="Inter,Arial,sans-serif">
       <!-- 03 Staff Box (East Wing, Purple, Top-Left) -->
+      <g id="zc-staff" opacity="0">
       <polyline points="424,192 346,192 346,174" fill="none" stroke="#6b3fa0" stroke-width="2"/>
       <circle cx="424" cy="192" r="5" fill="#6b3fa0" stroke="#ffffff" stroke-width="1.8"/>
       <rect x="44" y="136" width="302" height="78" rx="6" fill="#ffffff" stroke="#6b3fa0" stroke-width="1.8"/>
       <rect x="44" y="136" width="302" height="24" rx="5" fill="#6b3fa0"/>
-      <text x="56" y="152" font-weight="700" font-size="11.5" letter-spacing="1" fill="#ffffff">03 · STAFF BOX (EAST WING)</text>
-      <text x="56" y="178" font-weight="600" font-size="11.5" fill="#181816">GF–2F Preservation Offices · 3F Seminar Box</text>
-      <text x="56" y="196" font-size="10.5" fill="#5c5a54">Retained Eastern Core · Direct Student Union Link</text>
+      <text x="56" y="152" font-weight="700" font-size="11.5" letter-spacing="1" fill="#ffffff">03 · STAFF BOX (EAST)</text>
+      <text x="56" y="178" font-weight="600" font-size="11.5" fill="#181816">GF–2F Offices · 3F Lecture Theatre</text>
+      <text x="56" y="196" font-size="10.5" fill="#5c5a54">Retained East Core · Students’ Union Link</text>
+      </g>
 
-      <!-- Service Core Divider (Crimson, Top-Center) -->
+      <!-- Service Core (Crimson, Top-Center) -->
+      <g id="zc-serv" opacity="0">
       <polyline points="524,228 524,174 560,152" fill="none" stroke="#c83520" stroke-width="2"/>
       <circle cx="524" cy="228" r="5" fill="#c83520" stroke="#ffffff" stroke-width="1.8"/>
       <rect x="520" y="94" width="292" height="58" rx="6" fill="#ffffff" stroke="#c83520" stroke-width="1.6"/>
       <rect x="520" y="94" width="292" height="22" rx="5" fill="#c83520"/>
-      <text x="532" y="109" font-weight="700" font-size="11" letter-spacing=".9" fill="#ffffff">SERVICE CORE DIVIDER</text>
-      <text x="532" y="136" font-weight="600" font-size="11.5" fill="#181816">WCs &amp; Utility Stack · Buffers Student &amp; Staff</text>
+      <text x="532" y="109" font-weight="700" font-size="11" letter-spacing=".9" fill="#ffffff">RED SERVICE CORE</text>
+      <text x="532" y="136" font-weight="600" font-size="11.5" fill="#181816">WCs &amp; Tea Points · Buffers Student &amp; Staff</text>
+      </g>
 
       <!-- 01 Visitor Box (SW Wing, Orange, Top-Right) -->
-      <polyline points="962,292 962,162 996,162" fill="none" stroke="#d96b27" stroke-width="2"/>
+      <g id="zc-visitor" opacity="0">
+      <polyline points="962,292 962,162 980,162" fill="none" stroke="#d96b27" stroke-width="2"/>
       <circle cx="962" cy="292" r="5" fill="#d96b27" stroke="#ffffff" stroke-width="1.8"/>
-      <rect x="996" y="122" width="310" height="78" rx="6" fill="#ffffff" stroke="#d96b27" stroke-width="1.8"/>
-      <rect x="996" y="122" width="310" height="24" rx="5" fill="#d96b27"/>
-      <text x="1008" y="138" font-weight="700" font-size="11.5" letter-spacing="1" fill="#ffffff">01 · VISITOR BOX (SW WING)</text>
-      <text x="1008" y="164" font-weight="600" font-size="11.5" fill="#181816">GF Café &amp; Shop · 1F UMIST Archive</text>
-      <text x="1008" y="182" font-size="10.5" fill="#5c5a54">2F–3F Student Galleries · SW Garden Entry</text>
+      <rect x="980" y="122" width="336" height="78" rx="6" fill="#ffffff" stroke="#d96b27" stroke-width="1.8"/>
+      <rect x="980" y="122" width="336" height="24" rx="5" fill="#d96b27"/>
+      <text x="992" y="138" font-weight="700" font-size="11.5" letter-spacing="1" fill="#ffffff">01 · VISITOR BOX (SOUTH-WEST)</text>
+      <text x="992" y="164" font-weight="600" font-size="11.5" fill="#181816">GF Café &amp; Shop · 1F UMIST Heritage Exhibition</text>
+      <text x="992" y="182" font-size="10.5" fill="#5c5a54">2F–3F Student Galleries · SW Garden Entry</text>
+      </g>
 
       <!-- 02 Student Box (Centre, Blue, Bottom-Left) -->
-      <polyline points="622,334 398,334 348,412" fill="none" stroke="#1e5aa8" stroke-width="2"/>
+      <g id="zc-student" opacity="0">
+      <polyline points="622,334 398,334 372,412" fill="none" stroke="#1e5aa8" stroke-width="2"/>
       <circle cx="622" cy="334" r="5" fill="#1e5aa8" stroke="#ffffff" stroke-width="1.8"/>
-      <rect x="44" y="388" width="304" height="78" rx="6" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/>
-      <rect x="44" y="388" width="304" height="24" rx="5" fill="#1e5aa8"/>
+      <rect x="44" y="388" width="328" height="78" rx="6" fill="#ffffff" stroke="#1e5aa8" stroke-width="1.8"/>
+      <rect x="44" y="388" width="328" height="24" rx="5" fill="#1e5aa8"/>
       <text x="56" y="404" font-weight="700" font-size="11.5" letter-spacing="1" fill="#ffffff">02 · STUDENT BOX (CENTRE)</text>
-      <text x="56" y="430" font-weight="600" font-size="11.5" fill="#181816">GF Student Hub · 1F Meeting · 2F Workshops</text>
-      <text x="56" y="448" font-size="10.5" fill="#5c5a54">3F Retractable Lecture Hall · North Plaza Entry</text>
+      <text x="56" y="430" font-weight="600" font-size="11.5" fill="#181816">GF Lobby &amp; Lounge · 1F Seminars · 2F Workshops</text>
+      <text x="56" y="448" font-size="10.5" fill="#5c5a54">3F Gallery &amp; Multipurpose Hall · North Entry</text>
+      </g>
 
-      <!-- Main Circulation Core (Sandwiched between Visitor & Student, Crimson, Bottom-Right) -->
-      <polyline points="824,412 940,478 978,478" fill="none" stroke="#c83520" stroke-width="2"/>
-      <circle cx="824" cy="412" r="5" fill="#c83520" stroke="#ffffff" stroke-width="1.8"/>
-      <rect x="978" y="442" width="328" height="78" rx="6" fill="#ffffff" stroke="#c83520" stroke-width="1.8"/>
-      <rect x="978" y="442" width="328" height="24" rx="5" fill="#c83520"/>
-      <text x="990" y="458" font-weight="700" font-size="11" letter-spacing=".9" fill="#ffffff">SANDWICHED CIRCULATION CORE</text>
-      <text x="990" y="484" font-weight="600" font-size="11.5" fill="#181816">Red Feature Stair · Lift · Mill Accessible Link</text>
-      <text x="990" y="502" font-size="10.5" fill="#5c5a54">Positioned directly between Visitor &amp; Student Boxes</text>
+      <!-- Main Circulation Core (between Visitor & Student, Charcoal, Bottom-Right) -->
+      <g id="zc-circ" opacity="0">
+      <polyline points="824,412 940,478 978,478" fill="none" stroke="#3a3a38" stroke-width="2"/>
+      <circle cx="824" cy="412" r="5" fill="#3a3a38" stroke="#ffffff" stroke-width="1.8"/>
+      <rect x="978" y="442" width="328" height="78" rx="6" fill="#ffffff" stroke="#3a3a38" stroke-width="1.8"/>
+      <rect x="978" y="442" width="328" height="24" rx="5" fill="#3a3a38"/>
+      <text x="990" y="458" font-weight="700" font-size="11" letter-spacing=".9" fill="#ffffff">MAIN CIRCULATION CORE</text>
+      <text x="990" y="484" font-weight="600" font-size="11.5" fill="#181816">Feature Stair · Lift · Step-free Mill Link</text>
+      <text x="990" y="502" font-size="10.5" fill="#5c5a54">Between the Visitor &amp; Student Boxes</text>
+      </g>
     </g>`;
   const zBlockEls=zSpecs.map(b=>{
     const g=zonSvg.querySelector("#"+b.id);
@@ -504,7 +558,10 @@ export function createEditorialStage(tour) {
   const zCut1=zonSvg.querySelector("#z-cut-1");
   const zCut2=zonSvg.querySelector("#z-cut-2");
   const zCut3=zonSvg.querySelector("#z-cut-3");
-  const zCalls=zonSvg.querySelector("#z-callouts");
+  const zCalls={visitor:zonSvg.querySelector("#zc-visitor"),student:zonSvg.querySelector("#zc-student"),staff:zonSvg.querySelector("#zc-staff"),circ:zonSvg.querySelector("#zc-circ"),serv:zonSvg.querySelector("#zc-serv")};
+  // which card reveals which block (blocks stay dimmed until their card appears)
+  const zBlockCard={"z-staff":"staff","z-core-serv":"serv","z-student":"student","z-visitor":"visitor","z-core-main":"circ"};
+  zSpecs.forEach((b,i)=>{zBlockEls[i].card=zBlockCard[b.id];});
   const zStepTxt=zonSvg.querySelector("#z-step-txt");
   zoningStage.append(zonSvg);
 
@@ -715,9 +772,111 @@ export function createEditorialStage(tour) {
     return {col,im,scrim,stamp};
   });
 
-  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,socialStage,medStage,zoningStage,moduleStage,cmpStage,tripStage);figure.append(imageWindow,caption);
+  // S01-01 Sister Plot C DAS p.28: one continuous zoom toward the red Manchester Meeting Place block,
+  // red dashed ellipse around it, then a red underline under the removal sentence (2200x1564 source px)
+  const dasStage=element("div","das-stage");
+  dasStage.hidden=true;
+  const dasCam=element("div","das-camera");
+  const dasImg=element("img","");dasImg.src="tour-v3/plates/s01-plotc-das-p28.webp";dasImg.alt="Sister Plot C Design and Access Statement, p.28: Manchester Meeting Place marked for removal";
+  const dasSvg=document.createElementNS(NS,"svg");
+  dasSvg.setAttribute("viewBox","0 0 2200 1564");
+  dasSvg.setAttribute("preserveAspectRatio","xMidYMid meet");
+  dasSvg.innerHTML=`
+    <g id="das-ell" opacity="0">${drawnDash("ellipse",{cx:1008,cy:617,rx:148,ry:76},{sw:7,dash:"18 11",fill:.10})}</g>
+    <g id="das-tag" opacity="0"><rect x="1062" y="694" width="300" height="40" rx="5" fill="#c83520"/>
+      <text x="1212" y="721" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="1.2">THE FORMER STAFF HOUSE</text></g>
+    <line id="das-ul1" x1="853" y1="1140" x2="1368" y2="1140" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>
+    <line id="das-ul2" x1="761" y1="1161" x2="850" y2="1161" stroke="#c83520" stroke-width="4.5" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/>`;
+  const dasEll=dasSvg.querySelector("#das-ell"), dasTag=dasSvg.querySelector("#das-tag"), dasUl1=dasSvg.querySelector("#das-ul1"), dasUl2=dasSvg.querySelector("#das-ul2");
+  dasCam.append(dasImg,dasSvg);
+  dasStage.append(dasCam);
+
+  // S01-03 Nine weathers poster: tiles of the 3x3 grid uncover one by one, then hold still
+  const wxStage=element("div","weather-stage");
+  wxStage.hidden=true;
+  const wxImg=element("img","");wxImg.src="tour-v3/renders/EXT05-9weathers.webp";wxImg.alt="The expressive high-tech envelope in nine Manchester weathers";
+  const wxCovers=Array.from({length:9},(_,i)=>{
+    const c=element("div","weather-cover");
+    const col=i%3,row=Math.floor(i/3);
+    Object.assign(c.style,{left:(col*100/3-.3).toFixed(3)+"%",top:(row*100/3-.3).toFixed(3)+"%",width:(100/3+.6).toFixed(3)+"%",height:(100/3+.6).toFixed(3)+"%"});
+    return c;
+  });
+  wxStage.append(wxImg,...wxCovers);
+
+  // S02-01..05 Selection maps loaded INLINE: base map stays, the topic layer draws in when its point is spoken
+  const selStage=element("div","sel-stage");
+  selStage.hidden=true;
+  const selCam=element("div","sel-camera");
+  selStage.append(selCam);
+  const selCache=new Map();
+  let selState={src:null,ready:false,strokes:[],fades:[]};
+  const selLoad=src=>{
+    if(!selCache.has(src))selCache.set(src,fetch(src).then(r=>r.text()).catch(()=>""));
+    return selCache.get(src);
+  };
+  const selPrepare=(src,text)=>{
+    selCam.innerHTML=text.replace(/<\?xml[^>]*\?>/,"");
+    const svg=selCam.querySelector("svg");
+    const st={src,ready:true,strokes:[],fades:[]};
+    if(!svg){selState=st;return;}
+    svg.removeAttribute("width");svg.removeAttribute("height");
+    svg.setAttribute("preserveAspectRatio","xMidYMid meet");
+    const clip=svg.querySelector("g[clip-path]");
+    const topic=clip&&clip.children.length>1?clip.children[clip.children.length-1]:null;
+    if(topic){
+      let seq=0;
+      Array.from(topic.children).forEach(el=>{
+        const tag=el.tagName.toLowerCase();
+        const isShape=["path","line","polyline","circle","ellipse","rect"].includes(tag);
+        const fillNone=(el.getAttribute("fill")||"").toLowerCase()==="none";
+        if(isShape&&fillNone&&el.getAttribute("stroke")&&typeof el.getTotalLength==="function"){
+          let len=0;try{len=el.getTotalLength();}catch(e){len=0;}
+          if(!(len>0)){st.fades.push(el);el.style.opacity="0";return;}
+          const dashed=el.getAttribute("stroke-dasharray");
+          if(dashed&&dashed!=="none"){
+            // keep the dash pattern: reveal through a solid mask stroke that draws on
+            const id="selm"+(++maskSeq);
+            const mask=document.createElementNS(NS,"mask");
+            mask.setAttribute("id",id);mask.setAttribute("maskUnits","userSpaceOnUse");
+            [["x",-5000],["y",-5000],["width",10000],["height",10000]].forEach(([k,v])=>mask.setAttribute(k,v));
+            const m=el.cloneNode(false);
+            m.removeAttribute("transform");m.removeAttribute("stroke-dasharray");m.removeAttribute("data-osm-way");
+            m.setAttribute("stroke","#fff");
+            m.setAttribute("stroke-width",String((parseFloat(el.getAttribute("stroke-width"))||2)+6));
+            m.style.strokeDasharray=`${len} ${len}`;m.style.strokeDashoffset=String(len);
+            mask.append(m);topic.insertBefore(mask,el);
+            el.setAttribute("mask",`url(#${id})`);
+            st.strokes.push({el:m,len,i:seq++});
+          } else {
+            el.style.strokeDasharray=`${len} ${len}`;el.style.strokeDashoffset=String(len);
+            st.strokes.push({el,len,i:seq++});
+          }
+        } else {
+          el.style.opacity="0";st.fades.push(el);
+        }
+      });
+    }
+    selState=st;
+  };
+
+  // C03-03 Neighbourhood demography board: red dashed highlights on the numbers as they are spoken (2100x1220 source px)
+  const demoStage=element("div","demo-stage");
+  demoStage.hidden=true;
+  const demoImg=element("img","");demoImg.src="tour-v3/research/c03-demography-board.webp";demoImg.alt="Staff House neighbourhood demography board";
+  const demoSvg=document.createElementNS(NS,"svg");
+  demoSvg.setAttribute("viewBox","0 0 2100 1220");
+  demoSvg.setAttribute("preserveAspectRatio","xMidYMid meet");
+  demoSvg.innerHTML=`
+    <g id="demo-pop" opacity="0">${drawnDash("rect",{x:70,y:356,width:164,height:66,rx:6},{fill:.08})}</g>
+    <g id="demo-ring" opacity="0">${drawnDash("circle",{cx:1100,cy:312,r:98},{fill:.06})}</g>
+    <g id="demo-grow" opacity="0">${drawnDash("rect",{x:368,y:740,width:98,height:52,rx:6},{fill:.08})}</g>
+    <g id="demo-stu" opacity="0">${drawnDash("rect",{x:1334,y:262,width:162,height:50,rx:6},{fill:.08})}</g>`;
+  const demoPop=demoSvg.querySelector("#demo-pop"), demoRing=demoSvg.querySelector("#demo-ring"), demoGrow=demoSvg.querySelector("#demo-grow"), demoStu=demoSvg.querySelector("#demo-stu");
+  demoStage.append(demoImg,demoSvg);
+
+  imageWindow.append(priorDrawing,detail,briefStage,colStage,urbStage,ctxStage,growStage,archStage,socialStage,medStage,zoningStage,moduleStage,cmpStage,tripStage,dasStage,wxStage,selStage,demoStage);figure.append(imageWindow,caption);
   research.append(side,figure);
-  let activeKey, index, outgoing, incoming;
+  let activeKey, index, outgoing, incoming, lastDraw=null;
   let widthAtMeasurement=0, scaleAtSwap=1;
 
   function setPage(page,previous) {
@@ -743,6 +902,10 @@ export function createEditorialStage(tour) {
       const isMod=Boolean(page.moduleStage);
       const isCmp=Boolean(page.compareStage);
       const isTrip=Boolean(page.triptychStage);
+      const isDas=Boolean(page.dasStage);
+      const isWx=Boolean(page.weatherStage);
+      const isSel=Boolean(page.selStage);
+      const isDemo=Boolean(page.demoStage);
       briefStage.hidden=!isBrief;
       colStage.hidden=!isCol;
       urbStage.hidden=!isUrb;
@@ -755,8 +918,22 @@ export function createEditorialStage(tour) {
       moduleStage.hidden=!isMod;
       cmpStage.hidden=!isCmp;
       tripStage.hidden=!isTrip;
-      detail.hidden=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isSoc||isMed||isZon||isMod||isCmp||isTrip;
-      if(!isBrief&&!isCol&&!isUrb&&!isCtx&&!isGrow&&!isArch&&!isSoc&&!isMed&&!isZon&&!isMod&&!isCmp&&!isTrip){
+      dasStage.hidden=!isDas;
+      wxStage.hidden=!isWx;
+      selStage.hidden=!isSel;
+      demoStage.hidden=!isDemo;
+      if(isSel){
+        const src=page.image;
+        if(selState.src!==src){
+          selState={src,ready:false,strokes:[],fades:[]};
+          selCam.replaceChildren();
+          selCam.style.transform="";
+          selLoad(src).then(text=>{if(selState.src===src&&!selState.ready){selPrepare(src,text);if(lastDraw&&activeKey===lastDraw[0].key)draw(...lastDraw);}});
+        }
+      }
+      const anyStage=isBrief||isCol||isUrb||isCtx||isGrow||isArch||isSoc||isMed||isZon||isMod||isCmp||isTrip||isDas||isWx||isSel||isDemo;
+      detail.hidden=anyStage;
+      if(!anyStage){
         detail.src=page.image;
         const sameSeries=page.analysis&&previous?.analysis?.series===page.analysis.series;
         priorDrawing.hidden=!sameSeries;
@@ -790,6 +967,7 @@ export function createEditorialStage(tour) {
     } else stage.replaceChildren();
   }
   function draw(page,time,reduced,previous) {
+    lastDraw=[page,time,reduced,previous];
     setPage(page,previous);
     if(page.analysis&&!priorDrawing.hidden){
       const opacity=reduced?1:.72+.28*ramp(time-page.at,0,.42);
@@ -826,7 +1004,7 @@ export function createEditorialStage(tour) {
         briefBox.style.opacity=String(1-.55*maskP);
         briefBox.style.background="rgba(200,53,32,"+(0.06*(1-maskP)).toFixed(3)+")";
         briefMarks.forEach(m=>{
-          const p=reduced?Number(zLocal>=m.a):ramp(zLocal,m.a,m.b);
+          const p=cueRamp(page,time,reduced,m.a,m.b);
           m.el.style.opacity=String(p>0.01?1:0);
           m.el.style.transform="scaleX("+p+")";
         });
@@ -834,50 +1012,50 @@ export function createEditorialStage(tour) {
       return;
     }
     if(page.urbanStage){
-      const local=Math.max(0,time-page.at);
-      // 0..5.4s: "sits just south of Piccadilly station" -> draw Piccadilly dashed box (2.1..3.5s), shoot line to site (3.5..4.8s)
-      // 5.4..7.9s: "within easy walking distance of our school" -> draw MSA box (5.1..6.2s), shoot diagonal back to site (6.2..7.4s)
-      const pBox=reduced?1:ramp(local,2.0,3.5);
-      const pLine=reduced?1:ramp(local,3.5,4.8);
-      const mBox=reduced?1:ramp(local,5.1,6.25);
-      const mLine=reduced?1:ramp(local,6.25,7.45);
+      // cue-locked: "...just south of Piccadilly station," -> Piccadilly box, then line to the site;
+      // "a short walk from our school." -> school box, then line back to the site (ends before C02-02)
+      const Q_PIC=/Piccadilly/, Q_SCH=/our school/;
+      const pBox=cueRamp(page,time,reduced,[Q_PIC,.58],[Q_PIC,.86]);
+      const tPicEnd=cueT(page,Q_PIC,1);
+      const pLine=reduced?1:ramp(time,cueT(page,Q_PIC,.86),tPicEnd+.35);
+      const mBox=cueRamp(page,time,reduced,[Q_SCH,.28],[Q_SCH,.72]);
+      const tSchEnd=Math.min(cueT(page,Q_SCH,1)+.22,page.end-.05);
+      const mLine=reduced?1:ramp(time,cueT(page,Q_SCH,.72),tSchEnd);
       uMaskPic.style.strokeDashoffset=String(560*(1-pBox));
       uPicFill.style.opacity=String(pBox);
-      uPicTag.style.opacity=String(ramp(local,2.3,3.1));
+      uPicTag.style.opacity=String(cueRamp(page,time,reduced,[Q_PIC,.64],[Q_PIC,.84]));
       uPicLine.style.strokeDashoffset=String(165*(1-pLine));
       uPicLine.style.opacity=String(pLine>.02?1:0);
       uPicHead.style.opacity=String(ramp(pLine,.82,1));
       uMaskMsa.style.strokeDashoffset=String(324*(1-mBox));
       uMsaFill.style.opacity=String(mBox);
-      uMsaTag.style.opacity=String(ramp(local,5.3,6.0));
+      uMsaTag.style.opacity=String(cueRamp(page,time,reduced,[Q_SCH,.34],[Q_SCH,.66]));
       uMsaLine.style.strokeDashoffset=String(282*(1-mLine));
       uMsaLine.style.opacity=String(mLine>.02?1:0);
       uMsaHead.style.opacity=String(ramp(mLine,.82,1));
-      const sPop=Math.max(ramp(local,4.5,5.1),ramp(local,7.1,7.6));
+      const sPop=Math.max(ramp(pLine,.85,1),ramp(mLine,.85,1));
       uSiteDot.style.opacity=String(sPop);
       uSiteRing.style.opacity=String(sPop*.85);
       return;
     }
     if(page.contextStage){
-      const local=Math.max(0,time-page.at);
-      // C02-02 cues (local = time - page.at):
-      // 3.80..8.35: Sackville Street Building -> trace dashed box (4.10..5.65s)
-      // 8.35..13.77: Renold Building / Sister -> trace dashed box (8.85..10.35s)
-      // 13.77..20.42: Jackson's Mill (1827) -> trace dashed box (14.35..15.85s)
-      // 19.90..28.50: 3 neighbour boxes stay in place while morphing copies glide slowly (2.8s) into solid red L-shaped Staff House!
-      const sP=reduced?1:ramp(local,4.1,5.65);
-      const rP=reduced?1:ramp(local,8.85,10.35);
-      const jP=reduced?1:ramp(local,14.35,15.85);
-      const mP=reduced?1:ramp(local,19.9,22.7);
+      // cue-locked: each neighbour box traces while its name is spoken; the morph copies glide
+      // into the solid red L on "Sitting between these three eras" (+2.8 s)
+      const Q_SACK=/Sackville/, Q_REN=/Renold/, Q_JACK=/Jackson/, Q_ERAS=/between these three eras/;
+      const sP=cueRamp(page,time,reduced,[Q_SACK,.48],[Q_SACK,.85]);
+      const rP=cueRamp(page,time,reduced,[Q_REN,.45],[Q_REN,.72]);
+      const jP=cueRamp(page,time,reduced,[Q_JACK,.48],[Q_JACK,.85]);
+      const tMorph=cueT(page,Q_ERAS,0,page.end-3.2);
+      const mP=reduced?1:ramp(time,tMorph,tMorph+2.8);
       cMaskSack.style.strokeDashoffset=String(680*(1-sP));
       cSackFill.style.opacity=String(sP);
-      cSackTag.style.opacity=String(ramp(local,4.45,5.2));
+      cSackTag.style.opacity=String(cueRamp(page,time,reduced,[Q_SACK,.55],[Q_SACK,.78]));
       cMaskRen.style.strokeDashoffset=String(356*(1-rP));
       cRenFill.style.opacity=String(rP);
-      cRenTag.style.opacity=String(ramp(local,9.15,9.9));
+      cRenTag.style.opacity=String(cueRamp(page,time,reduced,[Q_REN,.5],[Q_REN,.68]));
       cMaskJack.style.strokeDashoffset=String(292*(1-jP));
       cJackFill.style.opacity=String(jP);
-      cJackTag.style.opacity=String(ramp(local,14.7,15.45));
+      cJackTag.style.opacity=String(cueRamp(page,time,reduced,[Q_JACK,.55],[Q_JACK,.8]));
       const solidP=reduced?1:ramp(mP,.80,1.0);
       const ghostFade=1-solidP;
       cMorphs.forEach((poly,idx)=>{
@@ -913,6 +1091,8 @@ export function createEditorialStage(tour) {
     }
     if(page.archiveStage){
       const local=Math.max(0,time-page.at);
+      // scale the drop schedule to the page length (last sheet lands ~0.5 s before the page ends)
+      const archK=Math.max(.6,Math.min(1.15,(page.end-page.at-.9)/11.7));
       let topIdx=1;
       archSheets.forEach((s,i)=>{
         if(i===0){
@@ -920,7 +1100,8 @@ export function createEditorialStage(tour) {
           s.card.style.transform=`translate(calc(-50% + ${s.tx}px), calc(-50% + ${s.ty}px)) rotate(${s.rx}deg)`;
           return;
         }
-        const p=reduced?Number(local>=s.at):ramp(local,s.at,s.at+.42);
+        const at=s.at*archK;
+        const p=reduced?Number(local>=at):ramp(local,at,at+.42);
         if(p>.25)topIdx=i+1;
         const x=s.fx+(s.tx-s.fx)*p;
         const y=s.fy+(s.ty-s.fy)*p;
@@ -959,12 +1140,15 @@ export function createEditorialStage(tour) {
       const local=Math.max(0,time-page.at);
       const blueLen=medBlue.getTotalLength?medBlue.getTotalLength():620;
       const magLen=medMag.getTotalLength?medMag.getTotalLength():480;
-      // 0.15..2.3s: Blue historic open river traces across campus past Staff House
-      // 2.9..5.1s: Blue surface river erases cleanly from upstream to downstream (leaving faint dashed ghost)
-      // 4.3..7.0s: Magenta 1963 Medlock Culvert draws sharply along the underground tunnel path
+      // cue-locked: blue 1848 river traces at page start; "that surface river had been erased" -> erase ENDS on that cue's end;
+      // "buried in the Medlock Culvert" -> magenta culvert; "Its cut-off bend..." -> red dashed circle on the bend by Staff House
+      const Q_ERASE=/had been erased/, Q_CULV=/Medlock Culvert/, Q_BEND=/cut-off bend|truncated bend/;
+      const tBendG=cueT(page,Q_BEND,0,page.end-3.5);
       const drawB=reduced?0:ramp(local,.15,2.25);
-      const eraseB=reduced?1:ramp(local,2.95,5.15);
-      const drawM=reduced?1:ramp(local,4.35,7.05);
+      const tEraseEnd=cueT(page,Q_ERASE,1,page.at+5.15);
+      const eraseB=reduced?1:ramp(time,Math.max(page.at+2.4,tEraseEnd-2.0),tEraseEnd);
+      const tCulv=cueT(page,Q_CULV,0,page.at+4.35), tCulvEnd=cueT(page,Q_CULV,1,tCulv+2.0);
+      const drawM=reduced?1:ramp(time,tCulv,Math.max(tCulv+1.4,tCulvEnd+.2));
       medSite.style.opacity=String(reduced?1:ramp(local,.15,.65));
       medBlue.style.strokeDasharray=`${blueLen.toFixed(1)} ${blueLen.toFixed(1)}`;
       if(eraseB<=0){
@@ -974,30 +1158,56 @@ export function createEditorialStage(tour) {
         medBlue.style.strokeDashoffset=String((-blueLen*eraseB).toFixed(1));
         medBlue.style.opacity=String((.88*(1-eraseB*.92)).toFixed(3));
       }
-      medGhost.style.opacity=String((.20*eraseB).toFixed(3));
+      medGhost.style.opacity=String((.20*eraseB+.30*(reduced?1:ramp(time,tBendG,tBendG+.6))).toFixed(3));
       medLegBlue.style.opacity=String(reduced?.45:(ramp(local,.15,.55)*(1-eraseB*.52)).toFixed(3));
-      medLegStrike.style.opacity=String(reduced?1:ramp(local,3.4,4.2));
+      medLegStrike.style.opacity=String(reduced?1:ramp(eraseB,.3,.75));
       medMag.style.strokeDasharray=`${magLen.toFixed(1)} ${magLen.toFixed(1)}`;
       medMag.style.strokeDashoffset=String((magLen*(1-drawM)).toFixed(1));
       medMag.style.opacity=String((drawM>0?.95:0));
       medMagGlow.style.strokeDasharray=`${magLen.toFixed(1)} ${magLen.toFixed(1)}`;
       medMagGlow.style.strokeDashoffset=String((magLen*(1-drawM)).toFixed(1));
       medMagGlow.style.opacity=String((.22*drawM).toFixed(3));
-      medLegMag.style.opacity=String(reduced?1:ramp(local,4.4,5.0));
+      medLegMag.style.opacity=String(reduced?1:ramp(time,tCulv,tCulv+.6));
+      // red dashed circle on the cut-off bend: the point of the old river course closest to Staff House
+      if(!medBendPlaced&&medGhost.getTotalLength){
+        const L=medGhost.getTotalLength(), sx=305, sy=395;
+        let best=null;
+        for(let k=0;k<=240;k++){const pt=medGhost.getPointAtLength(L*k/240);const d=(pt.x-sx)**2+(pt.y-sy)**2;if(!best||d<best.d)best={x:pt.x,y:pt.y,d};}
+        if(best){
+          const dx=best.x-sx, dy=best.y-sy, n=Math.hypot(dx,dy)||1;
+          const cx=best.x+dx/n*26, cy=best.y+dy/n*26;
+          medBend.setAttribute("transform",`translate(${cx.toFixed(1)} ${cy.toFixed(1)})`);
+          medBendPlaced=true;
+        }
+      }
+      const tBend=cueT(page,Q_BEND,0,page.end-3.5);
+      const bendP=reduced?1:ramp(time,tBend,tBend+.9);
+      setDash(medBend,bendP);
+      medBendTag.style.opacity=String(reduced?1:ramp(time,tBend+.5,tBend+1.0));
       return;
     }
     if(page.zoningStage){
       const local=Math.max(0,time-page.at);
-      // 0..1.6s: Unified neutral L-shaped Staff House volume
-      // 1.6..4.4s: Three vertical crimson slicing planes drop in cleanly one-two-three
-      // 4.6..7.4s: Slicing planes fade while the 5 volumes separate along iso axes & light up in Visitor/Core/Student/Service/Staff colours
-      // 6.8..8.8s: BIG-style programme callout cards & leader lines lock cleanly into place
-      const c1=reduced?0:ramp(local,1.5,2.45);
-      const c2=reduced?0:ramp(local,2.25,3.20);
-      const c3=reduced?0:ramp(local,3.00,3.95);
-      const cutFade=reduced?1:ramp(local,4.7,5.7);
-      const sep=reduced?1:ramp(local,4.6,7.1);
-      const callP=reduced?1:ramp(local,6.8,8.1);
+      // Beat-locked (page.beats = page-local starts of: "three vertical cuts", "splitting...", "Visitor...Student...Staff",
+      // "main circulation core", "a red service core", page end):
+      // B0 cut planes drop one-two-three; B1 planes fade while the 5 volumes separate;
+      // B2->B3 Visitor / Student / Staff cards staggered; B3 circulation-core card; B4 service-core card.
+      // Each separated block stays dimmed until its own card appears.
+      const span=Math.max(1,page.end-page.at);
+      const bt=Array.isArray(page.beats)&&page.beats.length>=5?page.beats:[0,span*.11,span*.29,span*.57,span*.78,span];
+      const [B0,B1,B2,B3,B4]=bt;
+      const c1=reduced?0:ramp(local,B0+.20,B0+.80);
+      const c2=reduced?0:ramp(local,B0+.50,B0+1.10);
+      const c3=reduced?0:ramp(local,B0+.80,B0+1.40);
+      const cutFade=reduced?1:ramp(local,B1+.35,B1+1.15);
+      const sep=reduced?1:ramp(local,B1+.20,B1+1.80);
+      const cardAt={visitor:B2,student:B2+.36*(B3-B2),staff:B2+.70*(B3-B2),circ:B3,serv:B4};
+      const cardP={};
+      Object.entries(cardAt).forEach(([k,a])=>{
+        cardP[k]=reduced?1:ramp(local,a,a+.55);
+        zCalls[k].style.opacity=String(cardP[k].toFixed(3));
+        zCalls[k].setAttribute("transform",`translate(0 ${((1-cardP[k])*6).toFixed(1)})`);
+      });
       [[zCut1,c1],[zCut2,c2],[zCut3,c3]].forEach(([el,p])=>{
         const op=p*(1-cutFade);
         el.style.opacity=String(op.toFixed(3));
@@ -1005,54 +1215,59 @@ export function createEditorialStage(tour) {
       });
       zBlockEls.forEach(b=>{
         b.g.setAttribute("transform",`translate(${(b.dx*sep).toFixed(1)} ${(b.dy*sep).toFixed(1)})`);
-        b.col.style.opacity=String(sep.toFixed(3));
+        const lit=cardP[b.card]??1;
+        b.col.style.opacity=String((sep*lit).toFixed(3));
+        b.g.style.opacity=String((1-.65*sep*(1-lit)).toFixed(3));
       });
-      zCalls.style.opacity=String(callP.toFixed(3));
-      if(local<1.5) zStepTxt.textContent="01 · UNIFIED L-SHAPED VOLUME";
-      else if(local<4.6) zStepTxt.textContent="02 · THREE VERTICAL SLICES";
-      else if(local<6.8) zStepTxt.textContent="03 · THREE BOXES + SANDWICHED CORES";
+      if(local<B0+.2) zStepTxt.textContent="01 · UNIFIED L-SHAPED VOLUME";
+      else if(local<B1+.2) zStepTxt.textContent="02 · THREE VERTICAL CUTS";
+      else if(local<B2) zStepTxt.textContent="03 · THREE BOXES + TWO CORES";
       else zStepTxt.textContent="04 · VERTICAL PROGRAMME LOGIC";
       return;
     }
     if(page.moduleStage){
       const local=Math.max(0,time-page.at);
-      // Left Plan evolves in-place I -> II -> III -> IV across 0..8.8s (Cue 7: horizontal module)
-      // Right Elevation evolves in-place I -> II -> III -> IV across 8.8..15.8s (Cue 8: vertical module)
-      const p2=reduced?0:ramp(local,1.4,2.3)*(1-ramp(local,3.4,4.2));
-      const p3=reduced?1:ramp(local,3.4,4.5);
-      const p4=reduced?1:ramp(local,5.4,6.9);
+      // Cue-locked, same structure for both figures (rule 14):
+      // Plan:      II on "Horizontally...", III +1.6 s, IV on "on the north, the west and the short south edge"
+      // Elevation: II on "Vertically...",   III +1.4 s, IV on "lifting it from ten to twelve feet" (red 12′ as "twelve" is spoken)
+      const Q_H=/^Horizontally/, Q_N=/^on the north/, Q_V=/^Vertically/, Q_L=/^lifting/;
+      const L=t=>t-page.at;
+      const a2=L(cueT(page,Q_H,0,page.at+1.4)), a3=a2+1.6, a4=Math.max(a3+.9,L(cueT(page,Q_N,0,page.at+5.4)));
+      const e2=L(cueT(page,Q_V,0,page.at+9.0)), e3=e2+1.4, e4=Math.max(e3+.9,L(cueT(page,Q_L,0,page.at+12.5))), e12=L(cueT(page,Q_L,.42,page.at+13.0));
+      const p2=reduced?0:ramp(local,a2,a2+.9)*(1-ramp(local,a3,a3+.8));
+      const p3=reduced?1:ramp(local,a3,a3+1.1);
+      const p4=reduced?1:ramp(local,a4,a4+1.5);
       mpS2.style.opacity=String(p2.toFixed(3));
       mpS3.style.opacity=String(p3.toFixed(3));
       mpS4.style.opacity=String(p4.toFixed(3));
       mpS4.setAttribute("transform",`translate(${((1-p4)*8).toFixed(1)} ${((1-p4)*5).toFixed(1)})`);
-      mpCap.textContent=local<1.4?"I. L-shaped footprint":local<3.5?"II. Three bays deep":local<5.4?"III. 10′ × 10′ grid":"IV. Add one bay along the outer edges";
+      mpCap.textContent=local<a2?"I. L-shaped footprint":local<a3+.1?"II. Three bays deep":local<a4?"III. 10′ × 10′ grid":"IV. Add one bay along the outer edges";
 
-      const e2=reduced?0:ramp(local,9.0,9.9)*(1-ramp(local,10.8,11.5));
-      const e3=reduced?1:ramp(local,10.8,11.8);
-      const e4=reduced?1:ramp(local,12.5,14.0);
-      meS2.style.opacity=String(e2.toFixed(3));
-      meS3.style.opacity=String(e3.toFixed(3));
-      meS4.style.opacity=String(e4.toFixed(3));
-      meS4.setAttribute("transform",`translate(0 ${((1-e4)*-8).toFixed(1)})`);
-      const is12=reduced||local>=13.0;
+      const q2=reduced?0:ramp(local,e2,e2+.9)*(1-ramp(local,e3,e3+.7));
+      const q3=reduced?1:ramp(local,e3,e3+1.0);
+      const q4=reduced?1:ramp(local,e4,e4+1.5);
+      meS2.style.opacity=String(q2.toFixed(3));
+      meS3.style.opacity=String(q3.toFixed(3));
+      meS4.style.opacity=String(q4.toFixed(3));
+      meS4.setAttribute("transform",`translate(0 ${((1-q4)*-8).toFixed(1)})`);
+      const is12=reduced||local>=e12;
       meGfDim.textContent=is12?"12′":"10′";
       meGfDim.setAttribute("font-weight",is12?"700":"500");
       meGfDim.setAttribute("fill",is12?"#c83520":"#2c2b28");
       meBotTick.setAttribute("y1",is12?"340.2":"331.2");
       meBotTick.setAttribute("y2",is12?"340.2":"331.2");
-      meCap.textContent=local<9.0?"I. Original elevation":local<10.8?"II. Four storeys":local<12.5?"III. 10′ bays with a 10′ ground floor":"IV. Increase ground-floor height to 12′";
+      meCap.textContent=local<e2?"I. Original elevation":local<e3+.1?"II. Four storeys":local<e4?"III. 10′ bays with a 10′ ground floor":"IV. Increase ground-floor height to 12′";
       return;
     }
     if(page.compareStage){
       const local=Math.max(0,time-page.at);
-      // 0..1.0s: 1959 Original column (1:1 Plan + West Elevation) appears cleanly
-      // 3.6..4.7s: "Compare the 1959 original plans and elevations with the 1965 extension" -> 1965 column glides in beside it
-      // 7.8..8.8s: "stretching eastwards" -> red dashed box highlights +5 eastward bays on 1965 Plan
-      // 9.4..10.4s: "and rising by another storey" -> red dashed box highlights +1 new third floor on 1965 West Elevation
+      // 1959 column at page start; 1965 column on "with the 1965 extension"; red boxes on "stretches east" / "rises by one more storey"
+      const Q_65=/1965 extension/, Q_EAST=/stretches east/, Q_STOREY=/one more storey/;
       const leftP=reduced?1:ramp(local,.15,1.05);
-      const rightP=reduced?1:ramp(local,6.6,7.7);
-      const eastP=reduced?1:ramp(local,12.1,13.0);
-      const storyP=reduced?1:ramp(local,13.6,14.55);
+      const t65=cueT(page,Q_65,.08,page.at+6.6);
+      const rightP=reduced?1:ramp(time,t65,t65+1.1);
+      const eastP=cueRamp(page,time,reduced,[Q_EAST,.5],[Q_EAST,.9]);
+      const storyP=cueRamp(page,time,reduced,[Q_STOREY,.45],[Q_STOREY,.85]);
       [cmpHeadL,cmpP59.el,cmpE59.el].forEach(el=>{
         el.style.opacity=String(leftP);
         el.style.transform=`translateY(${((1-leftP)*10).toFixed(1)}px)`;
@@ -1066,19 +1281,20 @@ export function createEditorialStage(tour) {
       return;
     }
     if(page.triptychStage){
-      const localScene=Math.max(0,time-page.scene.start);
-      const cues=page.scene.cues||[];
-      const baseAt=page.at-page.scene.start;
-      const starts=[
-        cues[3]?.start ?? baseAt,
-        cues[4]?.start ?? (baseAt+4.6),
-        cues[5]?.start ?? (baseAt+7.5),
+      // Mill column is on screen from the page start; each column turns B&W + gets its trait stamp as its building is NAMED:
+      // "not as old as Jackson's Mill" / "nor a modernist icon like ... Renold" / "nor as sculptural as ... Barnes Wallis"
+      const Q1=/Jackson/, Q2=/Renold/, Q3=/Barnes Wallis/;
+      const i1=cueIndex(page,Q1)>=0?Q1:3, i2=cueIndex(page,Q2)>=0?Q2:4, i3=cueIndex(page,Q3)>=0?Q3:5;
+      const timing=[
+        {tIn:page.at, tMark:Math.max(page.at+.6,cueT(page,i1,.56,page.at+2.5))},
+        {tIn:cueT(page,i2,0,page.at+4.6)}, {tIn:cueT(page,i3,0,page.at+7.5)},
       ];
+      timing[1].tMark=timing[1].tIn+.5; timing[2].tMark=timing[2].tIn+.5;
       tripCols.forEach((c,i)=>{
-        const t0=starts[i];
-        const showP=reduced?Number(localScene>=t0-0.05):ramp(localScene,t0-0.08,t0+0.42);
-        const bwP=reduced?Number(localScene>=t0+0.35):ramp(localScene,t0+0.50,t0+1.18);
-        const stampP=reduced?Number(localScene>=t0+0.45):ramp(localScene,t0+0.82,t0+1.34);
+        const {tIn,tMark}=timing[i];
+        const showP=reduced?Number(time>=tIn-0.05):ramp(time,tIn-0.08,tIn+0.42);
+        const bwP=reduced?Number(time>=tMark):ramp(time,tMark,tMark+.68);
+        const stampP=reduced?Number(time>=tMark):ramp(time,tMark+.32,tMark+.84);
         c.col.style.opacity=String(showP);
         c.col.style.transform=`translateY(${((1-showP)*18).toFixed(1)}px)`;
         c.im.style.filter=`grayscale(${bwP.toFixed(3)}) contrast(${(1+0.15*bwP).toFixed(3)}) brightness(${(1-0.16*bwP).toFixed(3)})`;
@@ -1089,12 +1305,16 @@ export function createEditorialStage(tour) {
       return;
     }
     if(page.columnStage){
-      const local=Math.max(0,time-page.at);
-      // 0..3.0s: red guide lines trace upward along the real circular column -> slab -> rectangular pier in drone-24-columns.webp
-      // 3.3..5.9s: lines smoothly follow/morph into figure-34 column edges as photo dissolves to diagram
-      // 6.0..10.5s: figure-34 holds crisp with subtle red trace accent
-      const drawP=reduced?1:ramp(local,.35,2.95);
-      const morph=reduced?Number(local>=3.6):ramp(local,3.3,5.85);
+      // Cue-locked: lines trace up the column on "the ten-foot reinforced-concrete grid is still sound";
+      // CIRCULAR tag on "circular columns", RECTANGULAR tag on "rectangular columns above";
+      // photo -> diagram morph from the end of that cue into "It is a clear, adaptable frame" (tags fade during the morph).
+      const Q_GRID=/concrete grid/, Q_COL=/circular columns/, Q_FRAME=/adaptable frame/;
+      const drawP=cueRamp(page,time,reduced,[Q_GRID,.1],[Q_GRID,.9]);
+      const tM0=cueT(page,Q_COL,.9,page.at+3.3), tM1=Math.max(tM0+1.2,cueT(page,Q_FRAME,.6,page.at+5.85));
+      const morph=reduced?Number(time>=tM0):ramp(time,tM0,tM1);
+      const circP=cueRamp(page,time,reduced,[Q_COL,0],[Q_COL,.15]);
+      const rectP=cueRamp(page,time,reduced,[Q_COL,.55],[Q_COL,.7]);
+      const tagFade=1-ramp(morph,.05,.45);
       const lerp=(a,b,k)=>a+(b-a)*k;
       const pL0x=lerp(371,680,morph), pL0y=lerp(995,849,morph);
       const pL1x=lerp(371,680,morph), pL1y=lerp(492,487,morph);
@@ -1113,12 +1333,108 @@ export function createEditorialStage(tour) {
       colLineR.style.strokeDasharray=String(len);
       colLineL.style.strokeDashoffset=String(len*(1-drawP));
       colLineR.style.strokeDashoffset=String(len*(1-drawP));
+      colLineL.setAttribute("marker-end",drawP>.97?"url(#col-arr)":"none");
+      colLineR.setAttribute("marker-end",drawP>.97?"url(#col-arr)":"none");
       colPhoto.style.opacity=String(1-morph);
       colDiag.style.opacity=String(morph);
-      colTags.style.opacity=String(ramp(local,1.4,2.5)*(1-ramp(local,3.4,4.5)));
-      const traceFade=1-.62*ramp(local,6.4,8.2);
+      colTagCirc.style.opacity=String((circP*tagFade).toFixed(3));
+      colTagRect.style.opacity=String((rectP*tagFade).toFixed(3));
+      const traceFade=reduced?.38:1-.62*ramp(time,tM1+.3,tM1+2.1);
       colLineL.style.opacity=String(drawP>.02?traceFade:0);
       colLineR.style.opacity=String(drawP>.02?traceFade:0);
+      return;
+    }
+    if(page.dasStage){
+      // "one red block is marked for removal: Manchester Meeting Place." -> ONE continuous zoom straight toward the block
+      // (fixed-point zoom: the target glides to centre while scaling, no pan reversal) + red dashed ellipse;
+      // "That is this building—the former Staff House." -> tag + red underline under the removal sentence.
+      const Q_MARK=/marked for removal/, Q_THIS=/former Staff House/;
+      const t0=cueT(page,Q_MARK,0,page.at+5.4);
+      const z=reduced?1:ramp(time,t0,t0+1.5);
+      const sw=dasStage.clientWidth||800, sh=dasStage.clientHeight||570;
+      const fx=sw*(1010/2200), fy=sh*(860/1564), S=1.65;
+      const sc=Math.pow(S,z);
+      const tx=fx+(sw/2-fx)*z-fx*sc, ty=fy+(sh/2-fy)*z-fy*sc;
+      dasCam.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
+      setDash(dasEll,cueRamp(page,time,reduced,[Q_MARK,.55],[Q_MARK,.92]));
+      dasTag.style.opacity=String(cueRamp(page,time,reduced,[Q_THIS,.05],[Q_THIS,.3]));
+      const u=cueRamp(page,time,reduced,[Q_THIS,.25],[Q_THIS,.95]);
+      const u1=Math.min(1,u/.82), u2=Math.max(0,(u-.82)/.18);
+      dasUl1.style.strokeDashoffset=String(100*(1-u1)); dasUl1.style.opacity=u1>.005?"1":"0";
+      dasUl2.style.strokeDashoffset=String(100*(1-u2)); dasUl2.style.opacity=u2>.005?"1":"0";
+      return;
+    }
+    if(page.weatherStage){
+      // first tile on screen with the page; the other eight uncover 0.45 s apart from
+      // "keep the reusable concrete frame, wrap it in an expressive high-tech façade", then hold still
+      const tW=cueT(page,/reusable concrete frame/,0,page.at+3.0);
+      wxCovers.forEach((c,i)=>{
+        const a=i===0?page.at+.15:tW+(i-1)*.45;
+        const p=reduced?1:ramp(time,a,a+.4);
+        c.style.opacity=String((1-p).toFixed(3));
+      });
+      return;
+    }
+    if(page.selStage){
+      // same structure on all five maps (rule 14): base map stays; topic strokes draw on (staggered),
+      // then fills / arrowheads / labels fade in. Map 01 starts on "First, ..."; the others 0.3 s into the page.
+      const kAt=page.selStage===1?cueT(page,/^First\b/,0,page.at+.3):page.at+.3;
+      if(page.selStage===3){
+        // one continuous zoom straight toward the passage through Staff House (SVG ~428,324 of 860x760; scale 1.25 keeps the "Cut through" and "Mill court" labels in frame)
+        const z=reduced?1:ramp(time,page.at+.2,page.at+1.6);
+        const sw=selStage.clientWidth||800, sh=selStage.clientHeight||707;
+        const vb=selState.vb||[0,0,860,760];
+        const fx=sw*((428-vb[0])/vb[2]), fy=sh*((324-vb[1])/vb[3]), S=1.25;
+        const sc=Math.pow(S,z);
+        const tx=fx+(sw/2-fx)*z-fx*sc, ty=fy+(sh/2-fy)*z-fy*sc;
+        selCam.style.transform=`translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${sc.toFixed(4)})`;
+        // the scale bar / north arrow would be cropped by the zoom: let it fade out as the camera moves in
+        const bar=selCam.querySelector("svg > g");
+        if(bar&&!bar.querySelector("g[clip-path]"))bar.style.opacity=String((1-z).toFixed(3));
+      } else selCam.style.transform="";
+      if(!selState.ready)return;
+      if(!selState.fit&&selStage.clientWidth>0){
+        // tighten the viewBox to the map frame + scale bar so the map fills the frame (rule 22)
+        const svg=selCam.querySelector("svg");
+        if(svg){
+          const prevT=selCam.style.transform;selCam.style.transform="";
+          const R=svg.getBoundingClientRect(), k=860/R.width;
+          const parts=Array.from(svg.children).filter(ch=>ch.tagName.toLowerCase()==="g");
+          const boxes=[];
+          parts.forEach(g=>{const fr=g.lastElementChild&&g.lastElementChild.tagName.toLowerCase()==="rect"&&g.querySelector("g[clip-path]")?g.lastElementChild:g;boxes.push(fr.getBoundingClientRect());});
+          if(boxes.length&&R.width>0){
+            const x0=Math.min(...boxes.map(b=>b.left)), y0=Math.min(...boxes.map(b=>b.top)), x1=Math.max(...boxes.map(b=>b.right)), y1=Math.max(...boxes.map(b=>b.bottom));
+            const pad=8, vx=Math.max(0,(x0-R.left)*k-pad), vy=Math.max(0,(y0-R.top)*k-pad);
+            const vw=Math.min(860-vx,(x1-x0)*k+2*pad), vh=Math.min(760-vy,(y1-y0)*k+2*pad);
+            if(vw>100&&vh>100){
+              svg.setAttribute("viewBox",`${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+              selStage.style.aspectRatio=`${vw.toFixed(1)}/${vh.toFixed(1)}`;
+              selStage.style.width=`min(100cqw, calc(100cqh * ${(vw/vh).toFixed(4)}))`;
+              selState.vb=[vx,vy,vw,vh];
+            }
+          }
+          selCam.style.transform=prevT;selState.fit=true;
+        }
+      }
+      const n=selState.strokes.length;
+      const step=n>1?Math.min(.12,1.2/(n-1)):0;
+      selState.strokes.forEach(s=>{
+        const a=kAt+.1+s.i*step;
+        const p=reduced?1:ramp(time,a,a+1.5);
+        s.el.style.strokeDashoffset=String((s.len*(1-p)).toFixed(2));
+      });
+      const fp=reduced?1:ramp(time,kAt+1.2,kAt+1.8);
+      selState.fades.forEach(el=>{el.style.opacity=String(fp.toFixed(3));});
+      return;
+    }
+    if(page.demoStage){
+      // "Over sixty-two thousand people live within 1.5 kilometres" -> 62,009 then the 1.5 km circle;
+      // "up fifty-eight percent" -> ↑58%; "nearly forty percent of them are students" -> Student 39.8%
+      const Q_POP=/sixty-two thousand|62,0/, Q_UP=/fifty-eight|58/, Q_STU=/students\.?$|forty percent/;
+      setDash(demoPop,cueRamp(page,time,reduced,[Q_POP,0],[Q_POP,.4]));
+      setDash(demoRing,cueRamp(page,time,reduced,[Q_POP,.5],[Q_POP,.9]));
+      setDash(demoGrow,cueRamp(page,time,reduced,[Q_UP,0],[Q_UP,.4]));
+      setDash(demoStu,cueRamp(page,time,reduced,[Q_STU,.2],[Q_STU,.8]));
       return;
     }
     if(page.layout!=="chapter")return;
@@ -1127,15 +1443,18 @@ export function createEditorialStage(tour) {
     const t=index===0?12*elapsed/span:elapsed;
     if(index===0) {
       // Cue-locked CSOT typography (4 fixed equal columns so C S O T never shift or clip T):
-      // cues[6]: "We will walk through the project in four steps:" -> 4 equal neutral charcoal C S O T
-      // cues[7..10]: each word pops its small baseline suffix (OLLECTION / ELECTION / RGANISATION / RANSFORMATION) right at the bottom-right foot of its initial
-      // cues[11]: "We begin with Collection—" -> ONLY NOW C turns red (#c2422e), S/O/T fade away, and small OLLECTION blooms smoothly up (scale 0.24 -> 1.0) to full height!
-      // cues[12]: "reading the brief..." -> COLLECTION glides cleanly up-left as site plan enters on right
+      // "We will walk through the project in four steps:" -> 4 equal neutral charcoal C S O T
+      // "Collection." / "Selection." / "Organisation." / "And Transformation." -> each word pops its small baseline suffix
+      // "We begin with Collection—" -> ONLY NOW C turns red (#c2422e), S/O/T fade away, and OLLECTION blooms up to full height
+      // "reading the brief..." -> COLLECTION glides up-left as the site plan enters on the right
       const localScene = Math.max(0, time - page.scene.start);
       const cues = page.scene.cues || [];
-      const cWord = [cues[7], cues[8], cues[9], cues[10]];
-      const cBegin = cues[11]?.start ?? (page.at - page.scene.start + 9.0);
-      const cRead  = cues[12]?.start ?? (cBegin + 1.85);
+      // word cues found BY TEXT (never by index) so script edits cannot desync the card
+      const byText = (re) => cues.find((c) => re.test(c.text));
+      const wordAt = (re, f = 0) => { const c = byText(re); return c ? c.start + f * (c.end - c.start) : null; };
+      const cWord = [wordAt(/^Collection\./), wordAt(/^Selection\./), wordAt(/^Organisation\./), wordAt(/Transformation\.$/, .2)];
+      const cBegin = wordAt(/We begin with Collection/) ?? (page.at - page.scene.start + 11.5);
+      const cRead  = wordAt(/^reading the brief/) ?? (cBegin + 1.85);
       const select = reduced ? Number(localScene >= cBegin) : ramp(localScene, cBegin, cBegin + 0.42);
       const redP   = reduced ? Number(localScene >= cBegin) : ramp(localScene, cBegin - 0.04, cBegin + 0.42);
       const growP  = reduced ? Number(localScene >= cBegin) : ramp(localScene, cBegin + 0.34, cBegin + 1.15);
@@ -1144,12 +1463,12 @@ export function createEditorialStage(tour) {
       incoming.style.opacity = "0";
 
       // Small suffix pops out right as each word is spoken and stays cleanly visible in its own 25% column!
-      const pops = cWord.map((cw) => {
-        if (!cw) return 0;
-        return reduced ? Number(localScene >= cw.start) : ramp(localScene, cw.start - 0.05, cw.start + 0.36);
+      const pops = cWord.map((w) => {
+        if (w == null) return 0;
+        return reduced ? Number(localScene >= w) : ramp(localScene, w - 0.05, w + 0.36);
       });
       // Active word spotlight while enumerating the 4 steps
-      const activeIdx = cWord.findLastIndex((cw) => cw && localScene >= cw.start - 0.05);
+      const activeIdx = cWord.findLastIndex((w) => w != null && localScene >= w - 0.05);
 
       letters.forEach(({cell, init, rest}, i) => {
         const pop = pops[i];
@@ -1184,19 +1503,22 @@ export function createEditorialStage(tour) {
       note.style.opacity = String(ramp(localScene, cRead - 0.1, cRead + 0.85));
       strap.textContent = settle > 0.65 ? "01  /  Collection" : "Staff House   /   A proposal in four steps";
     } else if (index >= 1 && index <= 3) {
-      // Continuous C -> S -> O -> T typographic baton-pass on the exact same 4-column grid:
-      // 1) 0.08..0.85s: Previous word shrinks suffix (1.0 -> 0.24) & glides from left margin back to its home column
-      // 2) 0.72..1.42s: All other 3 letters (C S O T + small baseline suffixes) reappear in parallel
-      // 3) 1.38..2.12s: Red baton passes (prev red -> charcoal, next charcoal -> red) synced to "Next is Selection/Organisation/Transformation."
-      // 4) 2.15..2.85s: Other 3 letters fade out while next initial glides smoothly to the left margin
-      // 5) 2.55..3.55s: Next small baseline suffix blooms smoothly up (0.24 -> 1.0) + subtitle fades in
+      // C -> S -> O -> T baton on the same 4-column grid, CUE-LOCKED to "Next is <Word>.":
+      // 1) previous word shrinks back to its home column while the other letters reappear (before the voice);
+      // 2) the new initial turns red only while its word is spoken;
+      // 3) THEN every other letter fades out completely; 4) only then the new initial glides to the left margin
+      //    (nothing left to collide with); 5) its suffix blooms. All finished ~0.9 s before the scene ends.
       const prev = index - 1;
       const curr = index;
+      const c0 = page.scene.cues?.[0];
+      const kw = c0 ? c0.start + 0.38 * (c0.end - c0.start) : 1.9;   // "Next is " ~38% of the cue
+      const fadeA = kw + 0.48, fadeB = kw + 0.82;
       const shrinkP   = reduced ? 1 : ramp(t, 0.08, 0.85);
-      const reappearP = reduced ? 1 : ramp(t, 0.72, 1.42);
-      const batonP    = reduced ? 1 : ramp(t, 1.38, 2.12);
-      const isolateP  = reduced ? 1 : ramp(t, 2.15, 2.85);
-      const bloomP    = reduced ? 1 : ramp(t, 2.55, 3.55);
+      const reappearP = reduced ? 1 : ramp(t, 0.55, 1.25);
+      const batonP    = reduced ? 1 : ramp(t, kw - 0.06, kw + 0.40);
+      const isolateP  = reduced ? 1 : ramp(t, fadeA, fadeB);
+      const glideP    = reduced ? 1 : ramp(t, fadeB, fadeB + 0.70);
+      const bloomP    = reduced ? 1 : ramp(t, fadeB + 0.45, fadeB + 1.25);
       grid.style.opacity = "1";
 
       const mixCol = (p) => {
@@ -1221,7 +1543,7 @@ export function createEditorialStage(tour) {
         } else if (i === curr) {
           cell.style.opacity = String(reappearP);
           init.style.color = mixCol(batonP);
-          const xPct = -curr * 100 * isolateP;
+          const xPct = -curr * 100 * glideP;
           cell.style.transform = `translateX(${xPct.toFixed(2)}%)`;
           const sc = 0.24 + 0.76 * bloomP;
           rest.style.transform = `translateX(${((1 - bloomP) * 4).toFixed(1)}px) scale(${sc.toFixed(4)})`;
@@ -1234,11 +1556,15 @@ export function createEditorialStage(tour) {
       });
       note.style.opacity = String(bloomP);
     } else {
-      // R00 Epilogue: Renderings
-      const collapse = reduced ? 1 : ramp(t, .15, 1.15);
-      const swap     = reduced ? 1 : ramp(t, 1.05, 1.75);
-      const popIn    = reduced ? 1 : ramp(t, 1.55, 2.25);
-      const bloom    = reduced ? 1 : ramp(t, 1.95, 3.25);
+      // R00 Epilogue: Renderings — cue-locked to "Finally, Renderings." (R turns red only as the word is spoken)
+      const c0 = page.scene.cues?.[0];
+      const w = c0 ? c0.start + 0.42 * (c0.end - c0.start) : 1.95;
+      const collapse = reduced ? 1 : ramp(t, w - 1.6, w - .6);
+      const swap     = reduced ? 1 : ramp(t, w - .5, w + .05);
+      const popIn    = reduced ? 1 : ramp(t, w - .05, w + .6);
+      const bloom    = reduced ? 1 : ramp(t, w + .35, w + 1.6);
+      const redP     = reduced ? 1 : ramp(t, w - .05, w + .35);
+      incoming.firstChild.style.color = `rgb(${Math.round(22 + 172 * redP)},${Math.round(22 + 44 * redP)},${Math.round(21 + 25 * redP)})`;
 
       outgoing.style.opacity = String(1 - swap);
       const outSc = 1 - 0.76 * collapse;

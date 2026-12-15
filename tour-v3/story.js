@@ -1177,8 +1177,8 @@ export const scenes = [
               ]
             ],
             "whip": [
-              0.3,
-              0.86
+              0.26,
+              0.9
             ]
           },
           "routes": [
@@ -1329,15 +1329,15 @@ export const scenes = [
           "orbit": {
             "az": [
               -140,
-              -160
+              -152
             ],
             "el": [
               38,
-              30
+              32
             ],
             "dist": [
               236,
-              150
+              165
             ],
             "target": [
               -116,
@@ -1394,8 +1394,25 @@ export const scenes = [
         "subject": "Static transverse section · Ground-level 10 ft perimeter band",
         "image": "tour-v3/renders/EXT-03.webp",
         "motion": {
-          "camera": "section",
-          "staticCut": true,
+          "orbit": {
+            "az": [
+              -74,
+              -74
+            ],
+            "el": [
+              12,
+              12
+            ],
+            "dist": [
+              95,
+              95
+            ],
+            "target": [
+              -125,
+              25,
+              158
+            ]
+          },
           "cut": "x",
           "cutRatio": [
             0.44,
@@ -1474,8 +1491,25 @@ export const scenes = [
         "subject": "Static transverse section · 1F +10 ft, 2F–3F +5 ft",
         "image": "tour-v3/renders/EXT-24.webp",
         "motion": {
-          "camera": "section",
-          "staticCut": true,
+          "orbit": {
+            "az": [
+              -74,
+              -74
+            ],
+            "el": [
+              12,
+              12
+            ],
+            "dist": [
+              95,
+              95
+            ],
+            "target": [
+              -125,
+              25,
+              158
+            ]
+          },
           "cut": "x",
           "cutRatio": [
             0.44,
@@ -1994,8 +2028,8 @@ export const scenes = [
               270
             ],
             "whip": [
-              0.35,
-              0.72
+              0.24,
+              0.9
             ]
           },
           "routes": [
@@ -2015,12 +2049,12 @@ export const scenes = [
               -142
             ],
             "el": [
-              32,
-              34
+              40,
+              42
             ],
             "dist": [
               270,
-              260
+              265
             ]
           },
           "routes": [
@@ -2052,7 +2086,7 @@ export const scenes = [
               [
                 -58,
                 -10,
-                122
+                128
               ],
               [
                 32,
@@ -2409,7 +2443,14 @@ export const scenes = [
         "subject": "Roof photovoltaic skylight array",
         "image": "tour-v3/plates/pv.webp",
         "motion": {
-          "study": "pv"
+          "study": "pv",
+          "studyDir": [
+            -1,
+            0.6,
+            0.55
+          ],
+          "studyDist": 1.3,
+          "studyLift": -7
         },
         "offset": 0
       },
@@ -2422,7 +2463,8 @@ export const scenes = [
           "days": [
             180,
             196
-          ]
+          ],
+          "light": false
         },
         "offset": 11.316
       }

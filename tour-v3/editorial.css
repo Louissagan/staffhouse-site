@@ -151,3 +151,16 @@
 .tph-area b{font-size:11.5px;font-weight:700;color:#181816}
 .tph-row.is-active .tph-area b{color:#c83520}
 .tph-area span{font-size:10px;color:#78756e}
+
+/* v11 research stages: DAS zoom, nine-weathers tiles, inline Selection maps, demography highlights */
+.das-stage{position:relative;width:min(100cqw,calc(100cqh * 2200 / 1564));height:auto;aspect-ratio:2200/1564;background:#ffffff;overflow:hidden}
+.das-camera{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.weather-stage{position:relative;width:min(100cqw,calc(100cqh * 1920 / 1060));height:auto;aspect-ratio:1920/1060;background:#ffffff;overflow:hidden}
+.weather-cover{position:absolute;background:#ffffff;pointer-events:none;will-change:opacity}
+.sel-stage{position:relative;width:min(100cqw,calc(100cqh * 860 / 760));height:auto;aspect-ratio:860/760;background:#ffffff;overflow:hidden}
+.sel-camera{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.sel-camera svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.demo-stage{position:relative;width:min(100cqw,calc(100cqh * 2100 / 1220));height:auto;aspect-ratio:2100/1220;background:#ffffff;overflow:hidden}
+.das-stage[hidden],.weather-stage[hidden],.sel-stage[hidden],.demo-stage[hidden]{display:none!important}
+.das-camera img,.das-camera svg,.weather-stage img,.demo-stage img,.demo-stage svg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.das-camera svg,.demo-stage svg,.sel-camera svg{pointer-events:none}

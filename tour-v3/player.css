@@ -214,3 +214,4 @@
 #tour .tour-meta,#tour #tour-title{display:none!important}
 #tour:has(#tour-plate:not([hidden])):before{display:none!important}
 #tour .tour-description:not(:has(#tour-game:not([hidden]))){visibility:hidden}
+#tour:not([data-layout=research]):not([data-layout=chapter]):not([data-layout=document]):not([data-layout=plate]){background:transparent!important}

@@ -215,3 +215,11 @@
 #tour:has(#tour-plate:not([hidden])):before{display:none!important}
 #tour .tour-description:not(:has(#tour-game:not([hidden]))){visibility:hidden}
 #tour:not([data-layout=research]):not([data-layout=chapter]):not([data-layout=document]):not([data-layout=plate]){background:transparent!important}
+
+#trigger-train{
+  padding:2px 9px;border-radius:999px;border:1px solid rgba(167,61,41,.35);
+  background:rgba(200,75,49,.10);color:#9f2c19;font-size:11px;font-weight:650;
+  cursor:pointer;line-height:1.5;transition:background .15s,border-color .15s,transform .12s
+}
+#trigger-train:hover{background:rgba(200,75,49,.18);border-color:rgba(167,61,41,.6)}
+#trigger-train:active{transform:scale(.96)}

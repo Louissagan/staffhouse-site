@@ -794,7 +794,7 @@ export function createEditorialStage(tour) {
   // S01-03 Nine weathers poster: tiles of the 3x3 grid uncover one by one, then hold still
   const wxStage=element("div","weather-stage");
   wxStage.hidden=true;
-  const wxImg=element("img","");wxImg.src="tour-v3/renders/EXT05-9weathers.webp";wxImg.alt="The expressive high-tech envelope in nine Manchester weathers";
+  const wxImg=element("img","");wxImg.src="tour-v3/renders/EXT05-9weathers.webp?v=v12";wxImg.alt="The expressive high-tech envelope in nine Manchester weathers";
   const wxCovers=Array.from({length:9},(_,i)=>{
     const c=element("div","weather-cover");
     const col=i%3,row=Math.floor(i/3);

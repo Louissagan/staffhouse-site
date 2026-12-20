@@ -223,3 +223,6 @@
 }
 #trigger-train:hover{background:rgba(200,75,49,.18);border-color:rgba(167,61,41,.6)}
 #trigger-train:active{transform:scale(.96)}
+
+#tour[data-layout=plate]{background:#ffffff!important}
+#tour[data-layout=plate] #tour-plate{object-fit:contain!important;background:#ffffff;padding:clamp(50px,6vh,64px) clamp(20px,3vw,48px) clamp(118px,14vh,148px);box-sizing:border-box;transform:none!important}

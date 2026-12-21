@@ -4148,7 +4148,7 @@ const finChristmasTheme=(()=>{
   let warmLights=[];
   const origGeoCols=new Map();
   const tintedGeos=new Set();
-  let tAcc=0, lastChildCount=-1, detectedHero=null;
+  let tAcc=0, lastChildCount=-1;
 
   function isFreeView(){
     return ["free","mechanics","hall"].includes(new URLSearchParams(location.search).get("view"))
@@ -4156,10 +4156,10 @@ const finChristmasTheme=(()=>{
       && !(typeof Vt!=="undefined" && Vt && Vt.active);
   }
 
-  function makeGlowTex(inner, mid, outer){
+  function makeDotTex(inner, mid, outer){
     const c=document.createElement("canvas");c.width=c.height=64;
     const g=c.getContext("2d"), gr=g.createRadialGradient(32,32,0,32,32,32);
-    gr.addColorStop(0,inner);gr.addColorStop(.32,mid);gr.addColorStop(1,outer);
+    gr.addColorStop(0,inner);gr.addColorStop(.24,mid);gr.addColorStop(.62,outer);gr.addColorStop(1,"rgba(0,0,0,0)");
     g.fillStyle=gr;g.fillRect(0,0,64,64);
     const tx=new Uo(c);tx.needsUpdate=!0;return tx;
   }
@@ -4167,20 +4167,20 @@ const finChristmasTheme=(()=>{
   function ensureSnow(){
     if(builtSnow||!Nn)return;
     builtSnow=!0;
-    const N=1600, pos=new Float32Array(N*3), vel=new Float32Array(N*3);
+    const N=1450, pos=new Float32Array(N*3), vel=new Float32Array(N*3);
     for(let i=0;i<N;i++){
-      pos[i*3]=(Math.random()-.5)*72;
-      pos[i*3+1]=Math.random()*24+.25;
-      pos[i*3+2]=(Math.random()-.5)*72;
-      vel[i*3]=(Math.random()-.5)*.45;
-      vel[i*3+1]=-(.78+Math.random()*.95);
-      vel[i*3+2]=(Math.random()-.5)*.45;
+      pos[i*3]=(Math.random()-.5)*64;
+      pos[i*3+1]=Math.random()*22+.2;
+      pos[i*3+2]=(Math.random()-.5)*64;
+      vel[i*3]=(Math.random()-.5)*.28;
+      vel[i*3+1]=-(.42+Math.random()*.55);
+      vel[i*3+2]=(Math.random()-.5)*.28;
     }
     const geo=new yt;
     geo.setAttribute("position",new xt(pos,3));
     const mat=new va({
-      size:.38,map:makeGlowTex("rgba(255,255,255,1)","rgba(235,245,255,.82)","rgba(235,245,255,0)"),
-      transparent:!0,opacity:.90,depthWrite:!1,blending:2,sizeAttenuation:!0
+      size:.135,map:makeDotTex("rgba(255,255,255,.98)","rgba(235,244,255,.72)","rgba(235,244,255,0)"),
+      transparent:!0,opacity:.84,depthWrite:!1,sizeAttenuation:!0
     });
     snowPts=new Fo(geo,mat);
     snowPts.name="ChristmasSnow";
@@ -4199,36 +4199,36 @@ const finChristmasTheme=(()=>{
     const ctr=new R, sz=new R;
     box.getCenter(ctr);box.getSize(sz);
     bldgGrp=new tt;bldgGrp.name="ChristmasBuilding";
-    // Warm golden architectural interior lighting radiating through Staff House's curtain wall
+    // Subtle, physically restrained warm architectural interior lighting
     const lightSpecs=[
-      [ctr.x-sz.x*.22, box.min.y+sz.y*.26, ctr.z-sz.z*.12, 0xffa63b, 9.5, 22],
-      [ctr.x+sz.x*.22, box.min.y+sz.y*.24, ctr.z-sz.z*.10, 0xffb852, 8.5, 20],
-      [ctr.x-sz.x*.24, box.min.y+sz.y*.20, ctr.z+sz.z*.24, 0xff9f38, 7.5, 18],
-      [ctr.x, box.min.y+sz.y*.16, box.min.z-1.2, 0xffb655, 6.2, 16],
+      [ctr.x-sz.x*.20, box.min.y+sz.y*.22, ctr.z-sz.z*.12, 0xffb866, 3.8, 18],
+      [ctr.x+sz.x*.20, box.min.y+sz.y*.22, ctr.z-sz.z*.10, 0xffc278, 3.2, 17],
+      [ctr.x-sz.x*.24, box.min.y+sz.y*.20, ctr.z+sz.z*.22, 0xffb35c, 2.8, 15],
+      [ctr.x, box.min.y+sz.y*.14, box.min.z-0.8, 0xffbe6b, 2.4, 13],
     ];
     for(const[lx,ly,lz,col,inten,dist]of lightSpecs){
-      const pl=new us(col,inten,dist,1.45);
+      const pl=new us(col,inten,dist,1.6);
       pl.position.set(lx,ly,lz);
       bldgGrp.add(pl);
       warmLights.push(pl);
     }
-    // Delicate warm-gold architectural string lights along Staff House roof eave & ground canopy
+    // Ultra-fine warm champagne micro-LED architectural eave & canopy accents
     const lPos=[], lCol=[];
-    const warmHex=[0xffe6a8,0xffca66,0xfff5d6,0xffb347];
+    const warmHex=[0xfff0cc,0xffd88a,0xffe8b0,0xffcc70];
     const cTmp=new Be;
-    const yRoof=box.min.y+sz.y*.52, yCan=box.min.y+sz.y*.15;
-    const x0=box.min.x+sz.x*.06, x1=box.max.x-sz.x*.06;
-    const zN=box.min.z+sz.z*.04, zS=box.max.z-sz.z*.06;
-    for(let k=0;k<=36;k++){
-      const u=k/36, x=x0+(x1-x0)*u;
+    const yRoof=box.min.y+sz.y*.49, yCan=box.min.y+sz.y*.13;
+    const x0=box.min.x+sz.x*.07, x1=box.max.x-sz.x*.07;
+    const zN=box.min.z+sz.z*.04, zS=box.max.z-sz.z*.07;
+    for(let k=0;k<=42;k++){
+      const u=k/42, x=x0+(x1-x0)*u;
       for(const[yy,zz]of[[yRoof,zN],[yCan,zN]]){
         lPos.push(x,yy,zz);
         cTmp.setHex(warmHex[k%warmHex.length]);
         lCol.push(cTmp.r,cTmp.g,cTmp.b);
       }
     }
-    for(let k=0;k<=20;k++){
-      const u=k/20, z=zN+(zS-zN)*u;
+    for(let k=0;k<=22;k++){
+      const u=k/22, z=zN+(zS-zN)*u;
       lPos.push(x0,yRoof,z, x0,yCan,z);
       cTmp.setHex(warmHex[k%warmHex.length]);
       lCol.push(cTmp.r,cTmp.g,cTmp.b, cTmp.r,cTmp.g,cTmp.b);
@@ -4237,31 +4237,11 @@ const finChristmasTheme=(()=>{
     gL.setAttribute("position",new xt(lPos,3));
     gL.setAttribute("color",new xt(lCol,3));
     const mL=new va({
-      size:.28,vertexColors:!0,
-      map:makeGlowTex("rgba(255,250,225,1)","rgba(255,206,108,.88)","rgba(255,170,45,0)"),
-      transparent:!0,opacity:.95,depthWrite:!1,blending:2,sizeAttenuation:!0
+      size:.115,vertexColors:!0,
+      map:makeDotTex("rgba(255,250,232,1)","rgba(255,214,125,.75)","rgba(255,180,60,0)"),
+      transparent:!0,opacity:.82,depthWrite:!1,sizeAttenuation:!0
     });
     bldgGrp.add(new Fo(gL,mL));
-
-    // Soft warm amber hearth glow orbs inside Staff House's perimeter gallery & ground lobby
-    const wPos=[], wCol=[];
-    for(let fl=0;fl<3;fl++){
-      const fy=box.min.y+sz.y*(0.10+fl*0.14);
-      for(let k=0;k<7;k++){
-        const u=(k+.5)/7;
-        wPos.push(x0+(x1-x0)*u, fy, zN+sz.z*.12);
-        cTmp.setHex(fl===0?0xffb34c:0xffc970);
-        wCol.push(cTmp.r,cTmp.g,cTmp.b);
-      }
-    }
-    const gW=new yt;
-    gW.setAttribute("position",new xt(wPos,3));
-    gW.setAttribute("color",new xt(wCol,3));
-    bldgGrp.add(new Fo(gW,new va({
-      size:3.2,vertexColors:!0,
-      map:makeGlowTex("rgba(255,216,130,.50)","rgba(255,172,62,.24)","rgba(255,140,30,0)"),
-      transparent:!0,opacity:.78,depthWrite:!1,blending:2,sizeAttenuation:!0
-    })));
     Nn.add(bldgGrp);
   }
 
@@ -4304,7 +4284,6 @@ const finChristmasTheme=(()=>{
     });
 
     propsGrp=new tt;propsGrp.name="ChristmasPlaza";
-    // Target the iconic central North Plaza conifer directly in front of Staff House (-8.15, 12.1, -25.8)
     let hero=null, bestScore=1e9;
     for(const p of peaks){
       const dx=p[0]-(-8.15), dz=p[2]-(-25.8);
@@ -4312,91 +4291,77 @@ const finChristmasTheme=(()=>{
       if(d2<bestScore){bestScore=d2;hero=p;}
     }
     hero=hero||[-8.15,12.1,-25.8];
-    detectedHero=hero;
     const [hx,hy,hz]=hero;
-    const baseY=Math.max(1.2,hy-9.6);
+    const baseY=Math.max(2.4,hy-9.2);
 
-    // Sculpted 3D golden Christmas star + warm radiant halo crowning the hero conifer
+    // Compact, fine-scale brushed-gold 3D star ornament atop the central spruce
     const starGeo=new yt, sp=[], si=[];
     const addSpike=(dx,dy,dz)=>{
       const base=sp.length/3;
-      sp.push(dx,dy,dz, 0,0,.24, .24,0,0, 0,0,-.24, -.24,0,0);
+      sp.push(dx,dy,dz, 0,0,.09, .09,0,0, 0,0,-.09, -.09,0,0);
       si.push(base,base+1,base+2, base,base+2,base+3, base,base+3,base+4, base,base+4,base+1);
     };
-    const rBig=1.45, rMid=.86;
-    addSpike(0,rBig,0);addSpike(0,-rBig*.72,0);addSpike(rBig,0,0);addSpike(-rBig,0,0);
+    const rBig=.66, rMid=.35;
+    addSpike(0,rBig,0);addSpike(0,-rBig*.7,0);addSpike(rBig,0,0);addSpike(-rBig,0,0);
     addSpike(0,0,rBig);addSpike(0,0,-rBig);
     for(const sx of[-1,1])for(const sy of[-1,1])addSpike(sx*rMid,sy*rMid,0);
     starGeo.setAttribute("position",new xt(sp,3));starGeo.setIndex(si);starGeo.computeVertexNormals();
-    starMesh=new Qe(starGeo,new qt({color:0xffeb9e}));
-    starMesh.position.set(hx,hy+0.7,hz);
+    starMesh=new Qe(starGeo,new qt({color:0xf7dc8c}));
+    starMesh.position.set(hx,hy+0.32,hz);
     propsGrp.add(starMesh);
 
+    // Whisper-soft warm pinpoint halo around star (NOT a blown-out flash!)
     const haloGeo=new yt;
-    haloGeo.setAttribute("position",new xt([hx,hy+0.7,hz],3));
+    haloGeo.setAttribute("position",new xt([hx,hy+0.32,hz],3));
     starHalo=new Fo(haloGeo,new va({
-      size:4.8,map:makeGlowTex("rgba(255,252,218,1)","rgba(255,214,112,.76)","rgba(255,180,50,0)"),
-      transparent:!0,opacity:.96,depthWrite:!1,blending:2,sizeAttenuation:!0
+      size:.72,map:makeDotTex("rgba(255,248,215,.95)","rgba(255,212,115,.45)","rgba(255,180,50,0)"),
+      transparent:!0,opacity:.85,depthWrite:!1,sizeAttenuation:!0
     }));
     propsGrp.add(starHalo);
 
-    const treeGlow=new us(0xffc366,9.0,30,1.45);
-    treeGlow.position.set(hx,hy-2.5,hz);
+    // Gentle warm golden point light nested inside the spruce casting soft light onto snow
+    const treeGlow=new us(0xffc366,2.8,18,1.6);
+    treeGlow.position.set(hx,hy-3.2,hz);
     propsGrp.add(treeGlow);
-    const treeBaseGlow=new us(0xffab44,6.0,24,1.45);
-    treeBaseGlow.position.set(hx,baseY+1.5,hz);
+    const treeBaseGlow=new us(0xffb454,1.8,14,1.6);
+    treeBaseGlow.position.set(hx,baseY+1.2,hz);
     propsGrp.add(treeBaseGlow);
 
-    // Helical warm-gold, champagne & ruby-red Christmas fairy-light garland hugging the hero conifer
+    // Delicate pinpoint warm-white & champagne fairy lights nestled closely along the spruce silhouette
     const fPos=[], fCol=[];
     const cTmp=new Be;
-    const palette=[0xffe69c,0xffc75c,0xfff6d8,0xffe08a,0xe8483c,0xffd166];
-    const turns=10.5, count=260;
+    const palette=[0xfff3cc,0xffd166,0xffe69c,0xfff7e0,0xffbd4a,0xffe08a,0xfff3cc,0xffcf5c,0xd63d2e,0xffe8a6,0xffc452,0xfff6db];
+    const turns=11.0, count=210;
     for(let i=0;i<count;i++){
       const t=i/(count-1);
-      const y=baseY+0.4+t*(hy-baseY-0.5);
-      const rad=(1-t)*4.35+0.42;
+      const y=baseY+0.2+t*(hy-baseY-0.35);
+      // Tight conical silhouette following the real conifer branches with organic slight scatter
+      const jitter=Math.sin(i*7.3)*.18;
+      const rad=Math.max(.16,(1-t)*3.25+.18+jitter);
       const ang=t*turns*Math.PI*2;
       fPos.push(hx+Math.cos(ang)*rad, y, hz+Math.sin(ang)*rad);
       cTmp.setHex(palette[i%palette.length]);
       fCol.push(cTmp.r,cTmp.g,cTmp.b);
     }
-    // Delicate warm champagne accents on secondary North Plaza tree(s)
+    // Subtle pinpoint champagne lights on the secondary North Plaza tree
     for(const p of peaks){
       if(p===hero)continue;
-      const [px,py,pz]=p, pBase=Math.max(1.0,py-7.5);
-      for(let i=0;i<48;i++){
-        const t=i/47, ang=t*4.5*Math.PI*2, rad=(1-t)*2.9+0.4;
-        fPos.push(px+Math.cos(ang)*rad, pBase+t*(py-pBase), pz+Math.sin(ang)*rad);
-        cTmp.setHex(i%3===0?0xfff3d0:0xffcb68);
+      const [px,py,pz]=p, pBase=Math.max(2.0,py-7.2);
+      for(let i=0;i<56;i++){
+        const t=i/55, ang=t*5.5*Math.PI*2, rad=Math.max(.2,(1-t)*2.65+.22);
+        fPos.push(px+Math.cos(ang)*rad, pBase+t*(py-pBase-.2), pz+Math.sin(ang)*rad);
+        cTmp.setHex(i%3===0?0xfff3d4:0xffd27a);
         fCol.push(cTmp.r,cTmp.g,cTmp.b);
       }
-    }
-    // Warm architectural plaza bollard lanterns framing the North Plaza pathways
-    const lanternPts=[
-      [hx-9.5,0.6,hz-5.0],[hx+9.5,0.6,hz-5.0],
-      [hx-10.8,0.6,hz+6.2],[hx+10.8,0.6,hz+6.2],
-      [hx-5.5,0.6,hz-13.5],[hx+5.5,0.6,hz-13.5],
-    ];
-    for(const[lx,ly,lz]of lanternPts){
-      fPos.push(lx,ly+.95,lz);
-      cTmp.setHex(0xffd27a);
-      fCol.push(cTmp.r,cTmp.g,cTmp.b);
-      const post=new Qe(new cs(.12,.14,1.0,6),new qt({color:0x232933}));
-      post.position.set(lx,ly+.25,lz);
-      propsGrp.add(post);
-      const bulb=new Qe(new Ui(.34,.40,.34),new qt({color:0xffe8a8}));
-      bulb.position.set(lx,ly+.92,lz);
-      propsGrp.add(bulb);
     }
 
     const fg=new yt;
     fg.setAttribute("position",new xt(fPos,3));
     fg.setAttribute("color",new xt(fCol,3));
     const fm=new va({
-      size:1.12,vertexColors:!0,
-      map:makeGlowTex("rgba(255,252,232,1)","rgba(255,208,108,.92)","rgba(255,160,40,0)"),
-      transparent:!0,opacity:.98,depthWrite:!1,blending:2,sizeAttenuation:!0
+      size:.22,vertexColors:!0,
+      map:makeDotTex("rgba(255,252,238,1)","rgba(255,212,118,.82)","rgba(255,175,55,0)"),
+      transparent:!0,opacity:.92,depthWrite:!1,sizeAttenuation:!0
     });
     fairyPts=new Fo(fg,fm);
     propsGrp.add(fairyPts);
@@ -4440,15 +4405,15 @@ const finChristmasTheme=(()=>{
           if(isGreen){
             if(!isStandaloneTree&&!(nearHeroTree&&y>1.2)&&y<2.85){
               const t=.82;
-              nr=r+(0.89-r)*t; ng=g+(0.93-g)*t; nb=b+(0.98-b)*t;
-            } else if(ny>0.55){
-              const t=.22;
-              nr=r+(0.88-r)*t; ng=g+(0.92-g)*t; nb=b+(0.98-b)*t;
+              nr=r+(0.88-r)*t; ng=g+(0.92-g)*t; nb=b+(0.97-b)*t;
+            } else if(ny>0.58){
+              const t=.26;
+              nr=r+(0.88-r)*t; ng=g+(0.92-g)*t; nb=b+(0.97-b)*t;
             } else {
-              nr=r*.68; ng=g*.78; nb=b*.76;
+              nr=r*.64; ng=g*.74; nb=b*.72;
             }
           } else if(!isBrick&&ny>0.74&&r>.46&&g>.46&&b>.44){
-            const t=y<3.2?.36:.44;
+            const t=y<3.2?.34:.42;
             nr=r+(0.88-r)*t; ng=g+(0.92-g)*t; nb=b+(0.97-b)*t;
           }
           if(maxV>1){
@@ -4478,12 +4443,12 @@ const finChristmasTheme=(()=>{
       if(snowPts)snowPts.visible=!0;
       if(bldgGrp)bldgGrp.visible=!0;
       if(propsGrp)propsGrp.visible=!0;
-      if(Nn?.fog){Nn.fog.color.setHex(0x3a5070);Nn.fog.density=.0048;}
-      if(Wm){Wm.color.setHex(0x88b2e2);Wm.groundColor.setHex(0xd6e4f4);Wm.intensity=.70;}
-      if(Fn){Fn.color.setHex(0xcfe2ff);Fn.intensity=.96;}
-      if(Ec){Ec.color.setHex(0xffab44);Ec.intensity=5.2;Ec.distance=50;}
+      if(Nn?.fog){Nn.fog.color.setHex(0x3a5070);Nn.fog.density=.0046;}
+      if(Wm){Wm.color.setHex(0x84aee0);Wm.groundColor.setHex(0xd0dff2);Wm.intensity=.68;}
+      if(Fn){Fn.color.setHex(0xc8deff);Fn.intensity=.90;}
+      if(Ec){Ec.color.setHex(0xffb55c);Ec.intensity=3.4;Ec.distance=42;}
       if(to){to.visible=!1;}
-      if(ut)ut.toneMappingExposure=1.02;
+      if(ut)ut.toneMappingExposure=1.0;
       applied=!0;
     } else if(applied){
       applySnowTint(!1);
@@ -4522,20 +4487,20 @@ const finChristmasTheme=(()=>{
       if(snowPts&&snowVel){
         const pa=snowPts.geometry.attributes.position, a=pa.array;
         for(let i=0;i<a.length;i+=3){
-          a[i]+=snowVel[i]*dt+Math.sin(tAcc*.85+i*.13)*.22*dt;
+          a[i]+=snowVel[i]*dt+Math.sin(tAcc*.75+i*.13)*.12*dt;
           a[i+1]+=snowVel[i+1]*dt;
-          a[i+2]+=snowVel[i+2]*dt+Math.cos(tAcc*.7+i*.17)*.22*dt;
+          a[i+2]+=snowVel[i+2]*dt+Math.cos(tAcc*.62+i*.17)*.12*dt;
           if(a[i+1]<.1){
-            a[i]=(Math.random()-.5)*72;
-            a[i+1]=22+Math.random()*4;
-            a[i+2]=(Math.random()-.5)*72;
+            a[i]=(Math.random()-.5)*64;
+            a[i+1]=20+Math.random()*4;
+            a[i+2]=(Math.random()-.5)*64;
           }
         }
         pa.needsUpdate=!0;
       }
-      if(starMesh)starMesh.rotation.y=tAcc*.65;
-      if(starHalo)starHalo.material.size=4.6+Math.sin(tAcc*3.2)*.55;
-      if(fairyPts)fairyPts.material.opacity=.85+.14*Math.sin(tAcc*2.6);
+      if(starMesh)starMesh.rotation.y=tAcc*.45;
+      if(starHalo)starHalo.material.size=.70+Math.sin(tAcc*2.4)*.07;
+      if(fairyPts)fairyPts.material.opacity=.86+.10*Math.sin(tAcc*2.2);
       return!0;
     }
   };

@@ -9,7 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?atlas=fin-88e4b66b-v13">
   <link rel="stylesheet" href="tour-v3/editorial.css?v=v13">
-  <link rel="stylesheet" href="tour-v3/player.css?v=v15">
+  <link rel="stylesheet" href="tour-v3/player.css?v=v16">
   <style>@media(min-width:1000px){#core-key:not([hidden]){top:16px;bottom:auto;left:302px}}</style>
   <style id="power-style">
     .power-tools{display:flex;gap:8px;align-items:center}
@@ -391,14 +391,22 @@
           <span id="tour-clock"></span>
         </div>
         <div class="tour-controls">
-          <button type="button" id="tour-play">Play</button>
-          <button type="button" id="tour-chapters" aria-haspopup="dialog" aria-controls="tour-chapter-panel" aria-expanded="false">Chapters <span aria-hidden="true">⌃</span></button>
+          <button type="button" id="tour-play" aria-label="Play" title="Play / Pause (Space)"></button>
+          <button type="button" id="tour-chapters" aria-haspopup="dialog" aria-controls="tour-chapter-panel" aria-expanded="false" aria-label="Chapters" title="Chapters">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h12M4 10h12M4 14.5h8"/></svg>
+          </button>
           <div class="tour-secondary">
-            <button type="button" id="tour-prev" aria-label="Previous page" title="Previous page (Left arrow)">←</button>
-            <button type="button" id="tour-next" aria-label="Next page" title="Next page (Right arrow)">→</button>
-            <button type="button" id="tour-mode" aria-pressed="false">Continuous</button>
-            <button type="button" id="tour-sound" aria-pressed="false">Sound off</button>
-            <button type="button" id="tour-replay" aria-label="Replay from start" title="Restart">↻</button>
+            <button type="button" id="tour-prev" aria-label="Previous page" title="Previous page (←)">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v10"/><path d="M14.5 5.5L8.5 10l6 4.5V5.5z" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button type="button" id="tour-next" aria-label="Next page" title="Next page (→)">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5v10"/><path d="M5.5 5.5l6 4.5-6 4.5V5.5z" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button type="button" id="tour-mode" aria-pressed="false" aria-label="Continuous" title="Continuous playback"></button>
+            <button type="button" id="tour-sound" aria-pressed="true" aria-label="Sound on" title="Mute / Unmute (M)"></button>
+            <button type="button" id="tour-replay" aria-label="Restart" title="Restart from beginning">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.4-3.7L4 8.2"/><path d="M4 4.5v3.7h3.7"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -449,5 +457,5 @@
     <a href="https://demopage.space" class="project-site">demopage.space</a>
     <div><button id="language-toggle" type="button" aria-label="Switch to Chinese">EN</button><a href="mailto:louis_wangqi@163.com">louis_wangqi@163.com</a></div>
   </footer>
-  <script type="module" src="viewer.js?atlas=fin-v11-024f5cf020-v15"></script></script>
+  <script type="module" src="viewer.js?atlas=fin-v11-024f5cf020-v16"></script></script></script>
 </body></html>

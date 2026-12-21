@@ -153,7 +153,7 @@ export function createGuidedTour({paint, release}) {
     }
   }
   function stop(){
-    serial++;running=false;audio.pause();cancelAnimationFrame(frame);controls();
+    serial++;running=false;audio.pause();cancelAnimationFrame(frame);showChrome();controls();
   }
   function seek(value){
     time=Math.max(0,Math.min(duration,value));audio.currentTime=time;held=false;draw(true);
@@ -167,9 +167,9 @@ export function createGuidedTour({paint, release}) {
     time=Math.min(duration,audio.currentTime);draw();frame=requestAnimationFrame(tick);
   }
   async function startPlayback(){
-    if(!active||gallery.open||chapters.isOpen())return;
+    if(!active||gallery.open||drawings?.open||chapters.isOpen())return;
     if(time>=duration)seek(0);else if(held)seek(pageList[Math.min(pageIndex+1,pageList.length-1)].at);
-    const request=++serial;running=true;blocked=false;controls();
+    const request=++serial;running=true;blocked=false;controls();armIdle();
     try{
       await audio.play();
       if(request!==serial)return;
@@ -180,7 +180,44 @@ export function createGuidedTour({paint, release}) {
       if(!blocked&&error.name!=="AbortError")play.textContent="Retry audio";
     }
   }
-  function manual(ix){stop();seek(pageList[Math.max(0,Math.min(pageList.length-1,ix))].at);}
+  function manual(ix){
+    const was=running;
+    stop();seek(pageList[Math.max(0,Math.min(pageList.length-1,ix))].at);
+    if(was)startPlayback();
+  }
+  function scrubBy(delta){
+    const was=running;
+    stop();seek(time+delta);
+    if(was)startPlayback();
+  }
+  // Auto-hide top bar & bottom dock when pointer is idle during active playback
+  let idleTimer=0, overChrome=false;
+  function showChrome(){
+    clearTimeout(idleTimer);
+    tour.classList.remove("idle-ui");
+  }
+  function armIdle(){
+    clearTimeout(idleTimer);
+    if(!active||!running||overChrome||gallery.open||drawings?.open||chapters.isOpen())return;
+    idleTimer=setTimeout(()=>{
+      if(active&&running&&!overChrome&&!gallery.open&&!drawings?.open&&!chapters.isOpen()){
+        tour.classList.add("idle-ui");
+      }
+    },2400);
+  }
+  function pokeChrome(){
+    if(!active)return;
+    showChrome();
+    armIdle();
+  }
+  for(const el of [tour.querySelector(".tour-top"), tour.querySelector(".tour-dock")]){
+    if(!el)continue;
+    el.addEventListener("pointerenter",()=>{overChrome=true;showChrome();});
+    el.addEventListener("pointerleave",()=>{overChrome=false;armIdle();});
+  }
+  for(const ev of ["pointermove","pointerdown","wheel","touchstart"]){
+    window.addEventListener(ev,pokeChrome,{passive:true});
+  }
   function suspend(){if(running)resume=true;stop();}
   function restore(){if(resume&&active&&!document.hidden&&!gallery.open&&!drawings?.open&&!chapters.isOpen()){resume=false;startPlayback();}}
   audio.addEventListener("ended",()=>{stop();time=duration;held=false;draw();controls();});
@@ -204,9 +241,27 @@ export function createGuidedTour({paint, release}) {
   if(drawings)drawings.addEventListener("close",restore);
   document.addEventListener("visibilitychange",()=>{if(active){if(document.hidden)suspend();else restore();}});
   document.addEventListener("keydown",event=>{
-    if(!active||gallery.open||chapters.isOpen()||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.target.closest("input,select,textarea"))return;
-    if(event.key==="ArrowRight"||event.key==="ArrowLeft"){event.preventDefault();manual(pageIndex+(event.key==="ArrowRight"?1:-1));}
-    else if(event.code==="Space"&&!event.target.closest("button,a")){event.preventDefault();play.click();}
+    if(!active||gallery.open||drawings?.open||chapters.isOpen()||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey)return;
+    const tag=event.target?.tagName;
+    const isTextInput=(tag==="TEXTAREA"||tag==="SELECT"||(tag==="INPUT"&&event.target.type!=="range"));
+    if(isTextInput)return;
+    pokeChrome();
+    if(event.code==="Space"||event.key==="k"||event.key==="K"){
+      event.preventDefault();
+      if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.closest("#tour")){
+        document.activeElement.blur();
+      }
+      running?stop():startPlayback();
+    }
+    else if(event.key==="ArrowRight"||event.key==="ArrowLeft"){
+      if(event.target===range)return;
+      event.preventDefault();
+      if(event.shiftKey)scrubBy(event.key==="ArrowRight"?5:-5);
+      else manual(pageIndex+(event.key==="ArrowRight"?1:-1));
+    }
+    else if(event.key==="l"||event.key==="L"){event.preventDefault();scrubBy(5);}
+    else if(event.key==="j"||event.key==="J"){event.preventDefault();scrubBy(-5);}
+    else if(event.key==="m"||event.key==="M"){event.preventDefault();sound.click();}
     else if(event.key==="Escape")leave(false);
   });
   function open(){

@@ -258,3 +258,15 @@ body.xmas-theme #project-footer a,body.xmas-theme #project-footer button{color:r
 
 #tour[data-layout=plate]{background:#ffffff!important}
 #tour[data-layout=plate] #tour-plate{object-fit:contain!important;background:#ffffff;padding:clamp(50px,6vh,64px) clamp(20px,3vw,48px) clamp(118px,14vh,148px);box-sizing:border-box;transform:none!important}
+
+.motion-note-row{display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+body.operating:not(.studying) .motion-note-row{display:flex!important}
+body.operating:not(.studying) .motion-note-row .motion-note{margin-bottom:0!important;text-align:left!important}
+#facade-controls-back{
+  padding:2px 9px;border-radius:999px;border:1px solid rgba(22,22,21,.22);
+  background:rgba(22,22,21,.07);color:#161615;font-size:10.5px;font-weight:650;
+  cursor:pointer;line-height:1.45;white-space:nowrap;flex-shrink:0;
+  transition:background .15s,border-color .15s,color .15s
+}
+#facade-controls-back:hover{background:#161615;border-color:#161615;color:#faf9f6}
+.prog-preset-btn[aria-pressed=true]{background:#161615!important;color:#faf9f6!important}
